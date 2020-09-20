@@ -23,10 +23,46 @@ class _IndexState extends State<Index> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: GestureDetector(
+          onTap: () {/* Write listener code here */},
+          child: Icon(
+            Icons.skip_previous,
+            color: Colors.black, // add custom icons also
+          ),
+        ),
+        centerTitle: true,
+        title: Text(
+          "Sound App",
+          style: TextStyle(color: Colors.black),
+        ),
+        actions: [
+          // IconButton(
+          //   icon: Icon(
+          //     Icons.settings,
+          //     color: Colors.black,
+          //   ),
+          //   onPressed: () {
+          //     // do something
+          //   },
+          // ),
+          IconButton(
+            icon: Icon(
+              Icons.skip_next,
+              color: Colors.black,
+            ),
+            onPressed: () {
+              // do something
+            },
+          )
+        ],
+        backgroundColor: Colors.white38,
+        elevation: 0,
+      ),
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/background.jpg"),
+            image: AssetImage("assets/back.jpeg"),
             fit: BoxFit.cover,
           ),
         ),
@@ -39,28 +75,24 @@ class _IndexState extends State<Index> {
                     start = false;
                   });
                 })
-            : PageView(children: _animalsPages()
-                // [
-                //   AnimalList(animals: _animals,),
-                // ],
-
-                ),
+            : PageView(pageSnapping: true, children: _animalsPages()),
       ),
     );
   }
 
   List<Widget> _animalsPages() {
     // print(animals);
+    final countPerPage = 6;
     List widgets = new List<Widget>();
     // widgets.add(Text("aaaa"));
-    final pageCount = _animals.length / 6;
+    final pageCount = _animals.length / countPerPage;
 
     for (var i = 0; i < pageCount.ceil(); i++) {
       // _animalsPart.clear();
       List<Animal> _animalsPart = List<Animal>();
-      for (var j = 0; j < 6; j++) {
+      for (var j = 0; j < countPerPage; j++) {
         if (j + (i * 6) < _animals.length)
-          _animalsPart.add(_animals[j + (i * 6)]);
+          _animalsPart.add(_animals[j + (i * countPerPage)]);
       }
 
       final AnimalList _animalList = new AnimalList(

@@ -2,10 +2,9 @@ import 'dart:math';
 
 import 'package:animals_sounds/models/animals.dart';
 import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
-
-import 'dart:io' as io;
 
 class AnimalList extends StatefulWidget {
   AnimalList({Key key, this.animals}) : super(key: key);
@@ -15,9 +14,8 @@ class AnimalList extends StatefulWidget {
 }
 
 class _AnimalListState extends State<AnimalList> {
-  Tween<double> _tween = Tween(begin: 0.75, end: 2);
-                 AudioCache audioCache = AudioCache();
-
+  AudioCache audioCache = AudioCache();
+  AudioPlayer player = AudioPlayer();
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -33,68 +31,96 @@ class _AnimalListState extends State<AnimalList> {
       final width = MediaQuery.of(context).size.width - 40.5;
       final maxWith = width / 3;
       final minWith = width / 3;
+      final halfWith = (width / 2) - 50;
+
       final _firstWidth = random.nextInt(maxWith.floor()) + minWith;
       final _secWidth = width - _firstWidth;
 
       list.add(Row(
         children: [
-          Bounce(
-            duration: Duration(milliseconds: 600),
-            onPressed: () {
-                print("aaaaaaaa");
-                print(widget.animals[i].sound);
-                        print(widget.animals[i].name);
-                  audioCache.play(widget.animals[i].sound);
-            },
-            child: Container(
-              width: _firstWidth.roundToDouble(),
-              // height: 300.0,
-              padding: const EdgeInsets.all(0),
-              child: Column(
-                children: <Widget>[
-                  Image.asset(
-                    widget.animals[i].image,
-                    height: 200,
-                  ),
-                  Text(
-                    widget.animals[i].name,
-                    style:
-                        TextStyle(fontWeight: FontWeight.bold, fontSize: 20.0),
-                  ),
-                ],
+          Container(
+            padding: const EdgeInsets.all(20),
+            // color: Colors.amberAccent,
+            decoration: BoxDecoration(
+               color: Colors.white38,
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: Bounce(
+              duration: Duration(milliseconds: 600),
+              onPressed: () async {
+                if (player != null) player.stop();
+                player = await audioCache.play(widget.animals[i].sound);
+                // audioCache.play(widget.animals[i].sound);
+              },
+              child: Container(
+                width: halfWith, // _firstWidth.roundToDouble(),
+                // height: 300.0,
+                padding: const EdgeInsets.all(0),
+                child: Column(
+                  children: <Widget>[
+                    Image.asset(
+                      widget.animals[i].image,
+                      width: halfWith,
+                      height: halfWith,
+                    ),
+                    Text(
+                      widget.animals[i].name,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 20.0),
+                    ),
+                  ],
+                ),
+                // color: Colors.teal[100],
               ),
-              // color: Colors.teal[100],
             ),
           ),
+          SizedBox(
+            width: 20,
+          ),
+          Container(
+            padding: const EdgeInsets.all(20),
+            // color: Colors.amberAccent,
+            decoration: BoxDecoration(
+              color: Colors.white38,
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: Bounce(
+              duration: Duration(milliseconds: 600),
+              onPressed: () async {
+                if (player != null) player.stop();
+                player = await audioCache.play(widget.animals[i + 1].sound);
+              },
+              child: Container(
+                width: halfWith, //_secWidth,
 
-          // SizedBox(width: 20,),
-           Bounce(
-            duration: Duration(milliseconds: 600),
-            onPressed: () {
-              // audioCache.
-                audioCache.play(widget.animals[i + 1].sound);
-            },
-            child: Container(
-            width: _secWidth,
-            // height: 300.0,
-            padding: const EdgeInsets.all(0),
-            child: Column(
-              children: <Widget>[
-                Image.asset(
-                  widget.animals[i + 1].image,
-                  height: 200,
+                // height: 300.0,
+                padding: const EdgeInsets.all(0),
+                child: Column(
+                  children: <Widget>[
+                    Image.asset(
+                      widget.animals[i + 1].image,
+                      width: halfWith,
+                      height: halfWith,
+                    ),
+                    Text(
+                      widget.animals[i + 1].name,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 20.0),
+                    ),
+                  ],
                 ),
-                Text(
-                  widget.animals[i + 1].name,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.0),
-                ),
-              ],
+              ),
+              // color: Colors.teal,
             ),
-            ),
-            // color: Colors.teal,
-          )
+          ),
         ],
       ));
+
+      list.add(
+        SizedBox(
+          height: 20,
+        ),
+      );
     }
 
     return list;

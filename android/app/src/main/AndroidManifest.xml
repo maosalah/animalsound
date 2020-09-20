@@ -9,6 +9,10 @@
         android:name="io.flutter.app.FlutterApplication"
         android:label="animals_sounds"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+          android:name="com.google.android.gms.ads.APPLICATION_ID"
+          android:value="ca-app-pub-5934713698863992~6512096595"/>
+
         <activity
             android:name=".MainActivity"
             android:launchMode="singleTop"
