@@ -3,7 +3,10 @@ import 'dart:convert';
 
 import 'package:animals_sounds/models/animals.dart';
 import 'package:animals_sounds/screens/widget/AnimalList.dart';
+import 'package:animals_sounds/screens/widget/fancyButton.dart';
+import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class Index extends StatefulWidget {
   Index({Key key}) : super(key: key);
@@ -17,65 +20,80 @@ class _IndexState extends State<Index> {
   bool start = true;
   @override
   void initState() {
+    _getAllAnimals(context).then((animals) {
+      setState(() {
+        _animals = animals;
+      });
+
+      print("data -==-------------------");
+    });
+
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: GestureDetector(
-          onTap: () {/* Write listener code here */},
-          child: Icon(
-            Icons.skip_previous,
-            color: Colors.black, // add custom icons also
-          ),
-        ),
-        centerTitle: true,
-        title: Text(
-          "Sound App",
-          style: TextStyle(color: Colors.black),
-        ),
-        actions: [
-          // IconButton(
-          //   icon: Icon(
-          //     Icons.settings,
-          //     color: Colors.black,
-          //   ),
-          //   onPressed: () {
-          //     // do something
-          //   },
-          // ),
-          IconButton(
-            icon: Icon(
-              Icons.skip_next,
-              color: Colors.black,
-            ),
-            onPressed: () {
-              // do something
-            },
-          )
-        ],
-        backgroundColor: Colors.white38,
-        elevation: 0,
-      ),
       body: Container(
+        // height: MediaQuery.of(context).size.height,
         decoration: BoxDecoration(
+          //  border: Border.all(color: Colors.blueAccent)),
+          // border: Border.all(color: Colors.blueAccent)),
           image: DecorationImage(
-            image: AssetImage("assets/back.jpeg"),
+            image: AssetImage("assets/2697.jpg"),
             fit: BoxFit.cover,
           ),
         ),
-        child: start
-            ? FlatButton(
-                child: Text("start"),
-                onPressed: () async {
-                  _animals = await _getAllAnimals(context);
-                  setState(() {
-                    start = false;
-                  });
-                })
-            : PageView(pageSnapping: true, children: _animalsPages()),
+        child: Stack(children: [
+          Positioned(
+            top: 20,
+            left: 0,
+            width: MediaQuery.of(context).size.width,
+            height: 100,
+            child: Container(
+              height: 100,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  FancyButton(
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      color: Colors.white,
+                    ),
+                    size: 30,
+                    color: Colors.red,
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  Center(
+                      child: ShadowText(
+                    "Sounds",
+                         style: TextStyle(fontFamily: "PWChildren", fontSize: 40,fontWeight: FontWeight.bold,  color: Colors.black)
+
+                  )),
+                  FancyButton(
+                    child: Icon(
+                      Icons.volume_off,
+                      color: Colors.white,
+                    ),
+                    size: 30,
+                    color: Colors.blueGrey,
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 100,
+            left: 0,
+            width: MediaQuery.of(context).size.width,
+            height: MediaQuery.of(context).size.height - 100,
+            child: PageView(pageSnapping: true, children: _animalsPages()),
+          ),
+        ]),
       ),
     );
   }
@@ -97,6 +115,7 @@ class _IndexState extends State<Index> {
 
       final AnimalList _animalList = new AnimalList(
         animals: _animalsPart,
+        sound: "sound",
       );
       widgets.add(_animalList);
     }

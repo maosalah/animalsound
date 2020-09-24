@@ -7,8 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
 
 class AnimalList extends StatefulWidget {
-  AnimalList({Key key, this.animals}) : super(key: key);
+  AnimalList({Key key, this.animals, this.sound}) : super(key: key);
   final List<Animal> animals;
+  final String sound;
   @override
   _AnimalListState createState() => _AnimalListState();
 }
@@ -49,7 +50,10 @@ class _AnimalListState extends State<AnimalList> {
               duration: Duration(milliseconds: 600),
               onPressed: () async {
                 if (player != null) player.stop();
+                if(widget.sound =="sound")
                 player = await audioCache.play(widget.animals[i].sound);
+                else
+                 player = await audioCache.play(widget.animals[i].soundName);
                 // audioCache.play(widget.animals[i].sound);
               },
               child: Container(
@@ -88,7 +92,10 @@ class _AnimalListState extends State<AnimalList> {
               duration: Duration(milliseconds: 600),
               onPressed: () async {
                 if (player != null) player.stop();
-                player = await audioCache.play(widget.animals[i + 1].sound);
+                       if(widget.sound =="sound")
+                player = await audioCache.play(widget.animals[i+1].sound);
+                else
+                 player = await audioCache.play(widget.animals[i+1].soundName);
               },
               child: Container(
                 width: halfWith, //_secWidth,

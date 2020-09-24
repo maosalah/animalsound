@@ -1,0 +1,236 @@
+import 'package:animals_sounds/screens/index.dart';
+import 'package:animals_sounds/screens/name.dart';
+import 'package:animals_sounds/screens/puzzle.dart';
+import 'package:animals_sounds/screens/quiz.dart';
+import 'package:animals_sounds/screens/widget/fancyButton.dart';
+import 'package:animals_sounds/screens/widget/textShadaw.dart';
+import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'package:firebase_admob/firebase_admob.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+const String testDevice = "Mobile_id";
+
+class HomeScreen extends StatefulWidget {
+  HomeScreen({Key key}) : super(key: key);
+
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
+    testDevices: testDevice != null ? <String>[testDevice] : null,
+    keywords: <String>['game', 'kids'],
+    // contentUrl: 'http://foo.com/bar.html',
+    childDirected: true,
+    nonPersonalizedAds: true,
+  );
+  AudioCache audioCache = AudioCache();
+  AudioPlayer player = AudioPlayer();
+
+  void _playFile() async {
+    player =
+        await audioCache.play('audio/background.mp3'); // assign player here
+  }
+
+  void _stopFile() {
+    player?.stop(); // stop the file like this
+  }
+
+  BannerAd _bannerAd;
+
+  BannerAd createBannerAd() {
+    return BannerAd(
+      adUnitId: BannerAd.testAdUnitId,
+      size: AdSize.banner,
+      targetingInfo: targetingInfo,
+      listener: (MobileAdEvent event) {
+        print("BannerAd event $event");
+      },
+    );
+  }
+
+  @override
+  void initState() {
+    FirebaseAdMob.instance.initialize(appId: BannerAd.testAdUnitId);
+
+    _bannerAd = createBannerAd()
+      ..load()
+      ..show();
+    super.initState();
+
+    // RewardedVideoAd.instance.listener =
+    //     (RewardedVideoAdEvent event, {String rewardType, int rewardAmount}) {
+    //   print("RewardedVideoAd event $event");
+    //   if (event == RewardedVideoAdEvent.rewarded) {
+    //     setState(() {
+    //       _coins += rewardAmount;
+    //     });
+    //   }
+    // };
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    _playFile();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Container(
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.height,
+            decoration: BoxDecoration(
+              //  border: Border.all(color: Colors.blueAccent)),
+              // border: Border.all(color: Colors.blueAccent)),
+              image: DecorationImage(
+                image: AssetImage("assets/2697.jpg"),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    FancyButton(
+                      child: Icon(
+                        Icons.volume_mute,
+                        color: Colors.white,
+                      ),
+                      size: 30,
+                      color: Colors.blueGrey,
+                      onPressed: () {
+                        _playFile();
+                      },
+                    ),
+                    FancyButton(
+                      child: Icon(
+                        Icons.settings,
+                        color: Colors.white,
+                      ),
+                      size: 30,
+                      color: Colors.blueGrey,
+                      onPressed: () {
+                        _playFile();
+                      },
+                    ),
+                    FancyButton(
+                      child: Icon(
+                        Icons.volume_off,
+                        color: Colors.white,
+                      ),
+                      size: 30,
+                      color: Colors.blueGrey,
+                      onPressed: () {
+                        _stopFile();
+                      },
+                    ),
+                  ],
+                ),
+                ShadowText("Animals",
+                    style: TextStyle(
+                        fontFamily: "PWChildren",
+                        fontSize: 60,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.lightGreen )),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FancyButton(
+                      child: Text("Animal Sounds",
+                          style: TextStyle(
+                              fontFamily: "Chlorinh",
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                      size: 80,
+                      color: Colors.red,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Index()),
+                        );
+                      },
+                    ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    FancyButton(
+                      child: Text("Animal Names",
+                          style: TextStyle(
+                              fontFamily: "Chlorinh",
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                      size: 80,
+                      color: Colors.green,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => NameScreen()),
+                        );
+                      },
+                    ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    FancyButton(
+                      child: Text("Puzzle Game",
+                          style: TextStyle(
+                              fontFamily: "Chlorinh",
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                      size: 85,
+                      color: Colors.lightBlue,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => PuzzlePage()),
+                        );
+
+                        // Navigator.of(context).pop();
+                      },
+                    ),
+                    SizedBox(
+                      height: 40,
+                    ),
+                    FancyButton(
+                      child: Text("Drag Game",
+                          style: TextStyle(
+                              fontFamily: "Chlorinh",
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white)),
+                      size: 85,
+                      color: Colors.orange,
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => QuizPage()),
+                        );
+
+                        // Navigator.of(context).pop();
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            )),
+      ),
+    );
+  }
+}

@@ -1,0 +1,243 @@
+import 'dart:async';
+
+import 'package:animals_sounds/screens/widget/PuzzlePiece.dart';
+import 'package:animals_sounds/screens/widget/fancyButton.dart';
+import 'package:animals_sounds/screens/widget/textShadaw.dart';
+import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/material.dart';
+import 'package:explosion_animation/explosion_animation.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+int counter = 0;
+
+class PuzzlePage extends StatefulWidget {
+  final int rows = 3;
+  final int cols = 3;
+  String number;
+  PuzzlePage({Key key}) : super(key: key);
+
+  @override
+  _PuzzlePageState createState() => _PuzzlePageState();
+}
+
+var key = Explode.getKey();
+
+class _PuzzlePageState extends State<PuzzlePage> {
+  // File _image;
+  Image _image;
+   AudioCache audioCache = AudioCache();
+  AudioPlayer player = AudioPlayer();
+  List<Widget> pieces = [];
+
+  Future getImage() {
+    // var image = await ImagePicker.pickImage(source: source);
+    _image = Image.asset("assets/lion.jpg");
+
+    // if (image != null) {
+    //   setState(() {
+    //     _image = image;
+    //         print("0000000");
+    //     pieces.clear();
+    //   });
+
+    //   splitImage(Image.file(image));
+    splitImage(_image);
+    // }
+  }
+
+  // we need to find out the image size, to be used in the PuzzlePiece widget
+  Future<Size> getImageSize(Image image) async {
+    final Completer<Size> completer = Completer<Size>();
+    Size size;
+    image.image
+        .resolve(new ImageConfiguration())
+        .addListener(ImageStreamListener((ImageInfo info, bool _) {
+      size = Size(info.image.width.toDouble(), info.image.height.toDouble());
+
+      completer.complete(size);
+    }));
+
+
+    return await completer.future;
+  }
+
+  // here we will split the image into small pieces using the rows and columns defined above; each piece will be added to a stack
+  void splitImage(Image image) async {
+    // Size imageSize = await getImageSize(image);
+
+    getImageSize(image).then((imageSize) {
+      final imageWidth = MediaQuery.of(context).size.width;
+      final imageHeight = MediaQuery.of(context).size.height *
+          MediaQuery.of(context).size.width /
+          imageSize.width;
+
+      pieces = [];
+      setState(() {
+        counter = 0;
+      });
+      pieces.add(Positioned(
+          top: 0,
+          left: 0,
+          child: Container(
+            margin: const EdgeInsets.all(10.0),
+            // padding: const EdgeInsets.all(40.0),
+            decoration: BoxDecoration(
+                border: Border.all(color: Colors.white, width: 5)),
+            // color: Colors.grey,
+            width: MediaQuery.of(context).size.width - 20,
+            //  height:   277.44 - (92.48/3),
+            height:
+                imageHeight - (imageHeight / (widget.cols * widget.cols)) - 15,
+// ,
+            child: Opacity(
+              opacity: 0.2,
+              child: Image.asset(
+                "assets/lion.jpg",
+              ),
+            ),
+          )));
+      for (int x = 0; x < widget.rows; x++) {
+        for (int y = 0; y < widget.cols; y++) {
+          setState(() {
+            pieces.add(PuzzlePiece(
+                key: GlobalKey(),
+                image: image,
+                imageSize: imageSize,
+                row: x,
+                col: y,
+                maxRow: widget.rows,
+                maxCol: widget.cols,
+                incement: this.incement,
+                bringToTop: this.bringToTop,
+                sendToBack: this.sendToBack));
+          });
+        }
+      }
+    });
+  }
+
+  // when the pan of a piece starts, we need to bring it to the front of the stack
+  void incement(Widget widget) {
+    setState(() {
+      counter++;
+      // print("zzzzzz");
+      print(counter);
+      if (counter == 9) {
+
+          audioCache.play("audio/finish.mp3");
+
+       
+      }
+
+      // if (counter == 9)
+      // pieces.add(ExplodeView(
+      //   imagePath: 'assets/images/cong.png', // path where the image is stored
+      //   imagePosFromLeft: 120.0, // set x-coordinate for image
+      //   imagePosFromTop: 50,
+      // ));
+    });
+  }
+
+  // when the pan of a piece starts, we need to bring it to the front of the stack
+  void bringToTop(Widget widget) {
+    setState(() {
+      pieces.remove(widget);
+      pieces.add(widget);
+    });
+  }
+
+  // when a piece reaches its final position, it will be sent to the back of the stack to not get in the way of other, still movable, pieces
+  void sendToBack(Widget widget) {
+    setState(() {
+      pieces.remove(widget);
+      pieces.insert(1, widget);
+    });
+  }
+
+  @override
+  void initState() {
+    getImage();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        body: Container(
+            height: MediaQuery.of(context).size.height,
+            decoration: BoxDecoration(
+              //  border: Border.all(color: Colors.blueAccent)),
+              // border: Border.all(color: Colors.blueAccent)),
+              image: DecorationImage(
+                image: AssetImage("assets/2697.jpg"),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 20,
+                  left: 0,
+                  width: MediaQuery.of(context).size.width,
+                  height: 100,
+                            child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  FancyButton(
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      color: Colors.white,
+                    ),
+                    size: 30,
+                    color: Colors.red,
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  Center(
+                      child: ShadowText(
+                    "Puzzle",
+                    style: TextStyle(fontFamily: "PWChildren", fontSize: 40,fontWeight: FontWeight.bold,  color: Colors.black)
+                    
+                    //  GoogleFonts.butterflyKids(
+                    //   textStyle: TextStyle(
+                    //       fontSize: 30,
+                    //       fontWeight: FontWeight.bold,
+                    //       letterSpacing: .5),
+                    // ),
+                  )),
+                  FancyButton(
+                    child: Icon(
+                      Icons.volume_off,
+                      color: Colors.white,
+                    ),
+                    size: 30,
+                    color: Colors.blueGrey,
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+              ),
+              
+                Positioned(
+                  top: 100,
+                  left: 0,
+                  width: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.height - 100,
+                  child: SafeArea(
+                    child: new Center(
+                      child: Container(
+
+                          // color: Colors.grey,
+
+                          child: Stack(children: pieces)),
+                    ),
+                  ),
+                ),
+                // ),
+              ],
+            )));
+  }
+}
