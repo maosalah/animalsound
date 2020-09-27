@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import 'package:firebase_admob/firebase_admob.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 const String testDevice = "Mobile_id";
 
@@ -71,155 +72,175 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+
+DateTime currentBackPressTime;
+
+
+Future<bool> onWillPop() {
+    DateTime now = DateTime.now();
+    if (currentBackPressTime == null || 
+        now.difference(currentBackPressTime) > Duration(seconds: 2)) {
+      currentBackPressTime = now;
+      Fluttertoast.showToast(msg: "Swipe again to exit");
+      return Future.value(false);
+    }
+    return Future.value(true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Container(
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.height,
-            decoration: BoxDecoration(
-              //  border: Border.all(color: Colors.blueAccent)),
-              // border: Border.all(color: Colors.blueAccent)),
-              image: DecorationImage(
-                image: AssetImage("assets/2697.jpg"),
-                fit: BoxFit.cover,
+    return WillPopScope(
+      onWillPop: onWillPop,// () async => Navigator.of(context).userGestureInProgress,
+      child: Scaffold(
+        body: Center(
+          child: Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.height,
+              decoration: BoxDecoration(
+                //  border: Border.all(color: Colors.blueAccent)),
+                // border: Border.all(color: Colors.blueAccent)),
+                image: DecorationImage(
+                  image: AssetImage("assets/2697.jpg"),
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    FancyButton(
-                      child: Icon(
-                        Icons.volume_mute,
-                        color: Colors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      FancyButton(
+                        child: Icon(
+                          Icons.volume_mute,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.blueGrey,
+                        onPressed: () {
+                          _playFile();
+                        },
                       ),
-                      size: 30,
-                      color: Colors.blueGrey,
-                      onPressed: () {
-                        _playFile();
-                      },
-                    ),
-                    FancyButton(
-                      child: Icon(
-                        Icons.settings,
-                        color: Colors.white,
+                      FancyButton(
+                        child: Icon(
+                          Icons.settings,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.blueGrey,
+                        onPressed: () {
+                          _playFile();
+                        },
                       ),
-                      size: 30,
-                      color: Colors.blueGrey,
-                      onPressed: () {
-                        _playFile();
-                      },
-                    ),
-                    FancyButton(
-                      child: Icon(
-                        Icons.volume_off,
-                        color: Colors.white,
+                      FancyButton(
+                        child: Icon(
+                          Icons.volume_off,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.blueGrey,
+                        onPressed: () {
+                          _stopFile();
+                        },
                       ),
-                      size: 30,
-                      color: Colors.blueGrey,
-                      onPressed: () {
-                        _stopFile();
-                      },
-                    ),
-                  ],
-                ),
-                ShadowText("Animals",
-                    style: TextStyle(
-                        fontFamily: "CrushShine",
-                        fontSize: 60,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.lightGreen )),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FancyButton(
-                      child: Text("Animal Sounds",
-                          style: TextStyle(
-                              fontFamily: "Chlorinh",
-                              fontSize: 25,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
-                      size: 80,
-                      color: Colors.red,
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => Index()),
-                        );
-                      },
-                    ),
-                    SizedBox(
-                      height: 40,
-                    ),
-                    FancyButton(
-                      child: Text("Animal Names",
-                          style: TextStyle(
-                              fontFamily: "Chlorinh",
-                              fontSize: 25,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
-                      size: 80,
-                      color: Colors.green,
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => NameScreen()),
-                        );
-                      },
-                    ),
-                    SizedBox(
-                      height: 40,
-                    ),
-                    FancyButton(
-                      child: Text("Puzzle Game",
-                          style: TextStyle(
-                              fontFamily: "Chlorinh",
-                              fontSize: 25,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
-                      size: 85,
-                      color: Colors.lightBlue,
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => PuzzlePage()),
-                        );
+                    ],
+                  ),
+                  ShadowText("Animals",
+                      style: TextStyle(
+                          fontFamily: "CrushShine",
+                          fontSize: 60,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.lightGreen)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      FancyButton(
+                        child: Text("Animal Sounds",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 80,
+                        color: Colors.red,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Index()),
+                          );
+                        },
+                      ),
+                      SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Animal Names",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 80,
+                        color: Colors.green,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => NameScreen()),
+                          );
+                        },
+                      ),
+                      SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Puzzle Game",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 85,
+                        color: Colors.lightBlue,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => PuzzlePage()),
+                          );
 
-                        // Navigator.of(context).pop();
-                      },
-                    ),
-                    SizedBox(
-                      height: 40,
-                    ),
-                    FancyButton(
-                      child: Text("Drag Game",
-                          style: TextStyle(
-                              fontFamily: "Chlorinh",
-                              fontSize: 25,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
-                      size: 85,
-                      color: Colors.orange,
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => QuizPage()),
-                        );
+                          // Navigator.of(context).pop();
+                        },
+                      ),
+                      SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Drag Game",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 85,
+                        color: Colors.orange,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => QuizPage()),
+                          );
 
-                        // Navigator.of(context).pop();
-                      },
-                    ),
-                  ],
-                ),
-              ],
-            )),
+                          // Navigator.of(context).pop();
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              )),
+        ),
       ),
     );
   }
