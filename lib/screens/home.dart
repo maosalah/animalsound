@@ -1,3 +1,4 @@
+import 'package:animals_sounds/adManager.dart';
 import 'package:animals_sounds/screens/index.dart';
 import 'package:animals_sounds/screens/name.dart';
 import 'package:animals_sounds/screens/puzzle.dart';
@@ -10,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import 'package:firebase_admob/firebase_admob.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 const String testDevice = "Mobile_id";
 
@@ -56,22 +56,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    FirebaseAdMob.instance.initialize(appId: BannerAd.testAdUnitId);
+    FirebaseAdMob.instance.initialize(appId: AdManager.appId);
 
     _bannerAd = createBannerAd()
       ..load()
       ..show();
     super.initState();
-
-    // RewardedVideoAd.instance.listener =
-    //     (RewardedVideoAdEvent event, {String rewardType, int rewardAmount}) {
-    //   print("RewardedVideoAd event $event");
-    //   if (event == RewardedVideoAdEvent.rewarded) {
-    //     setState(() {
-    //       _coins += rewardAmount;
-    //     });
-    //   }
-    // };
   }
 
   @override
@@ -141,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 ShadowText("Animals",
                     style: TextStyle(
-                        fontFamily: "PWChildren",
+                        fontFamily: "CrushShine",
                         fontSize: 60,
                         fontWeight: FontWeight.bold,
                         color: Colors.lightGreen )),

@@ -4,8 +4,9 @@ class Animal{
   final String image; 
   final String sound; 
   final String soundName; 
+  final String imagePuzzle; 
 
-  Animal({this.id,this.name, this.image, this.sound, this.soundName});
+  Animal({this.id,this.name, this.image, this.sound, this.soundName, this.imagePuzzle});
 
   factory Animal.fromJson(Map<String,dynamic> json) {
     return Animal(
@@ -13,7 +14,10 @@ class Animal{
       name: json['name'], 
       image: json['image'], 
       sound: json['sound'],
-      soundName: json['sound_name']
+      soundName: json['sound_name'],
+      imagePuzzle: json['image_puzzle']
+
     );
   }
 }
+

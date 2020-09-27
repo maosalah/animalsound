@@ -88,7 +88,7 @@ class _FancyButtonState extends State<FancyButton> with TickerProviderStateMixin
   Widget build(BuildContext context) {
     final vertPadding = widget.size * 0.25;
     final horzPadding = widget.size * 0.50;
-    final radius = BorderRadius.circular(horzPadding * 0.5);
+    final radius = BorderRadius.circular(100);
 
     return Container(
       padding: widget.onPressed != null ?  EdgeInsets.only(bottom: 2, left: 0.5, right: 0.5) : null,

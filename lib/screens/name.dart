@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:convert';
 
+import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
 import 'package:animals_sounds/screens/widget/AnimalList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
@@ -20,7 +21,8 @@ class _NameScreenState extends State<NameScreen> {
   bool start = true;
   @override
   void initState() {
-    _getAllAnimals(context).then((animals) {
+      final Commun commun = new Commun();
+       commun.getAllAnimals(context).then((animals) {
       setState(() {
         _animals = animals;
       });
@@ -68,7 +70,7 @@ class _NameScreenState extends State<NameScreen> {
                 Center(
                   child: ShadowText("Names",
                       style: TextStyle(
-                          fontFamily: "PWChildren",
+                          fontFamily: "CrushShine",
                           fontSize: 40,
                           fontWeight: FontWeight.bold,
                           color: Colors.black)),
@@ -124,12 +126,5 @@ class _NameScreenState extends State<NameScreen> {
     return widgets;
   }
 
-  Future<List<Animal>> _getAllAnimals(BuildContext context) async {
-    String jsonString = await DefaultAssetBundle.of(context)
-        .loadString('assets/json/animals.json');
-
-    var raw = json.decode(jsonString)["animals"] as List;
-    return raw.map((tagJson) => Animal.fromJson(tagJson)).toList();
-    // (raw as List).map((e) => Animal.fromJson(e)).toList();
-  }
+ 
 }

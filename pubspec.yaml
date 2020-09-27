@@ -33,7 +33,7 @@ dependencies:
   explosion_animation: 1.0.3
   google_fonts: 1.1.0
 
-
+  flare_flutter: 2.0.6
   firebase_admob: ^0.9.3+4
 
   # The following adds the Cupertino Icons font to your application.
@@ -61,9 +61,12 @@ flutter:
     - assets/
     - assets/json/animals.json
     - assets/animals/
+    - assets/flr/
     - assets/audio/
+    - assets/puzzle/
     - assets/animals/sounds/
     - assets/animals/images/
+    
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
@@ -83,7 +86,11 @@ flutter:
     - family: PWChildren
       fonts:
         - asset: assets/font/PWChildren.ttf        
-        
+    - family: CrushShine
+      fonts:
+        - asset: assets/font/CrushShine.ttf           
+
+
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

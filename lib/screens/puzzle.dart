@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import "dart:math";
 
+import 'package:animals_sounds/models/animals.dart';
 import 'package:animals_sounds/screens/widget/PuzzlePiece.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
@@ -8,6 +11,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:explosion_animation/explosion_animation.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:animals_sounds/commun.dart';
 
 int counter = 0;
 
@@ -24,15 +28,20 @@ class PuzzlePage extends StatefulWidget {
 var key = Explode.getKey();
 
 class _PuzzlePageState extends State<PuzzlePage> {
-  // File _image;
+ List<Animal> _animals = List<Animal>();
   Image _image;
-   AudioCache audioCache = AudioCache();
+  AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer();
   List<Widget> pieces = [];
 
   Future getImage() {
+    final _random = new Random();
+
     // var image = await ImagePicker.pickImage(source: source);
-    _image = Image.asset("assets/lion.jpg");
+    // _image = Image.asset("assets/lion.jpg");
+
+    _image = Image.asset("assets/puzzle/i"+_random.nextInt(27).toString()+".jpg");
+    // _image  = Image.asset(_animals[_random.nextInt(_animals.length)].image);
 
     // if (image != null) {
     //   setState(() {
@@ -92,9 +101,11 @@ class _PuzzlePageState extends State<PuzzlePage> {
 // ,
             child: Opacity(
               opacity: 0.2,
-              child: Image.asset(
-                "assets/lion.jpg",
-              ),
+              child: _image
+              
+              // Image.asset(
+              //   "assets/lion.jpg",
+              // ),
             ),
           )));
       for (int x = 0; x < widget.rows; x++) {
@@ -127,7 +138,11 @@ class _PuzzlePageState extends State<PuzzlePage> {
 
           audioCache.play("audio/finish.mp3");
 
-       
+    Timer(
+        Duration(seconds: 3),
+        () =>    getImage());
+
+        // getImage()
       }
 
       // if (counter == 9)
@@ -157,9 +172,14 @@ class _PuzzlePageState extends State<PuzzlePage> {
 
   @override
   void initState() {
-    getImage();
+
+       getImage();
+ 
     super.initState();
   }
+
+  
+  
 
   @override
   Widget build(BuildContext context) {
@@ -199,7 +219,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
                   Center(
                       child: ShadowText(
                     "Puzzle",
-                    style: TextStyle(fontFamily: "PWChildren", fontSize: 40,fontWeight: FontWeight.bold,  color: Colors.black)
+                    style: TextStyle(fontFamily: "CrushShine", fontSize: 40,fontWeight: FontWeight.bold,  color: Colors.black)
                     
                     //  GoogleFonts.butterflyKids(
                     //   textStyle: TextStyle(
