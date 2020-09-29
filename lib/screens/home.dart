@@ -3,7 +3,6 @@ import 'package:animals_sounds/screens/index.dart';
 import 'package:animals_sounds/screens/name.dart';
 import 'package:animals_sounds/screens/puzzle.dart';
 import 'package:animals_sounds/screens/quiz.dart';
-import 'package:animals_sounds/screens/test.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
@@ -237,24 +236,7 @@ Future<bool> onWillPop() {
                           // Navigator.of(context).pop();
                         },
                       ),
-                                    FancyButton(
-                        child: Text("Test",
-                            style: TextStyle(
-                                fontFamily: "Chlorinh",
-                                fontSize: 25,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white)),
-                        size: 85,
-                        color: Colors.orange,
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => TestScreen()),
-                          );
-
-                          // Navigator.of(context).pop();
-                        },
-                      ),
+               
                     ],
                   ),
                 ],
