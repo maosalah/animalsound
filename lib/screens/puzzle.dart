@@ -10,6 +10,8 @@ import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:explosion_animation/explosion_animation.dart';
+import 'package:animals_sounds/screens/widget/AnimatedBalloon.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:animals_sounds/commun.dart';
 
@@ -28,6 +30,10 @@ class PuzzlePage extends StatefulWidget {
 var key = Explode.getKey();
 
 class _PuzzlePageState extends State<PuzzlePage> {
+
+    List<Widget> ballonAnimations = [];
+
+
  List<Animal> _animals = List<Animal>();
   Image _image;
   AudioCache audioCache = AudioCache();
@@ -36,24 +42,43 @@ class _PuzzlePageState extends State<PuzzlePage> {
 
   Future getImage() {
     final _random = new Random();
-
-    // var image = await ImagePicker.pickImage(source: source);
-    // _image = Image.asset("assets/lion.jpg");
-
     _image = Image.asset("assets/puzzle/i"+_random.nextInt(27).toString()+".jpg");
-    // _image  = Image.asset(_animals[_random.nextInt(_animals.length)].image);
 
-    // if (image != null) {
-    //   setState(() {
-    //     _image = image;
-    //         print("0000000");
-    //     pieces.clear();
-    //   });
-
-    //   splitImage(Image.file(image));
     splitImage(_image);
-    // }
+
   }
+
+    Widget getballons() {
+    final _random = new Random();
+    // List randoms = []
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+      setState(() {
+  ballonAnimations.clear();
+   });
+    for (var i = 0; i < 20; i++) {
+      final left = _random.nextDouble() * width;
+      final top = _random.nextDouble() * height * 2;
+
+      setState(() {
+        ballonAnimations.add(AnimatedBalloon(
+          key: GlobalKey(),
+          top: top,
+          left: left,
+          removeBalloon: this.removeBalloon,
+        ));
+      });
+    }
+
+  }
+
+  void removeBalloon(Widget widget) {
+    setState(() {
+      ballonAnimations.remove(widget);
+      // ballonAnimations.add(widget);
+    });
+  }
+
 
   // we need to find out the image size, to be used in the PuzzlePiece widget
   Future<Size> getImageSize(Image image) async {
@@ -73,10 +98,8 @@ class _PuzzlePageState extends State<PuzzlePage> {
 
   // here we will split the image into small pieces using the rows and columns defined above; each piece will be added to a stack
   void splitImage(Image image) async {
-    // Size imageSize = await getImageSize(image);
 
     getImageSize(image).then((imageSize) {
-      final imageWidth = MediaQuery.of(context).size.width;
       final imageHeight = MediaQuery.of(context).size.height *
           MediaQuery.of(context).size.width /
           imageSize.width;
@@ -98,14 +121,10 @@ class _PuzzlePageState extends State<PuzzlePage> {
             //  height:   277.44 - (92.48/3),
             height:
                 imageHeight - (imageHeight / (widget.cols * widget.cols)) - 15,
-// ,
             child: Opacity(
               opacity: 0.2,
               child: _image
-              
-              // Image.asset(
-              //   "assets/lion.jpg",
-              // ),
+
             ),
           )));
       for (int x = 0; x < widget.rows; x++) {
@@ -137,20 +156,15 @@ class _PuzzlePageState extends State<PuzzlePage> {
       if (counter == 9) {
 
           audioCache.play("audio/finish.mp3");
-
+getballons();
     Timer(
-        Duration(seconds: 3),
+        Duration(seconds: 15),
         () =>    getImage());
 
         // getImage()
       }
 
-      // if (counter == 9)
-      // pieces.add(ExplodeView(
-      //   imagePath: 'assets/images/cong.png', // path where the image is stored
-      //   imagePosFromLeft: 120.0, // set x-coordinate for image
-      //   imagePosFromTop: 50,
-      // ));
+
     });
   }
 
@@ -257,6 +271,11 @@ class _PuzzlePageState extends State<PuzzlePage> {
                   ),
                 ),
                 // ),
+
+                Stack(
+      children: ballonAnimations,
+    ),
+
               ],
             )));
   }

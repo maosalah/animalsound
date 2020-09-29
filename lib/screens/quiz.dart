@@ -29,6 +29,7 @@ class _QuizPageState extends State<QuizPage> {
   Animal selectedAnimal = new Animal();
   List<Color> color = [];
   bool start = false;
+  bool clickbale = true;
 
   final Commun commun = new Commun();
   final _random = new Random();
@@ -38,8 +39,9 @@ class _QuizPageState extends State<QuizPage> {
     controls.play("success");
   }
 
-  void restart() {
-    setState(() {
+  Future<void> restart() async {
+    setState(()  {
+                                   
       selectedAnimal = _animals[_random.nextInt(_animals.length)];
       _selectedAnimals.clear();
 
@@ -54,14 +56,18 @@ class _QuizPageState extends State<QuizPage> {
       color.add(Colors.white38);
       color.add(Colors.white38);
       start = false;
+      clickbale = true;
+
     });
+     if (player != null) player.stop();
+                        player = await audioCache.play(selectedAnimal.sound);
   }
 
   // bool start = true;
   @override
   void initState() {
     commun.getAllAnimals(context).then((animals) {
-      setState(() {
+      setState(() async {
         _animals = animals;
         selectedAnimal = _animals[_random.nextInt(_animals.length)];
 
@@ -70,6 +76,8 @@ class _QuizPageState extends State<QuizPage> {
         _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
         _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
         commun.shuffle(_selectedAnimals);
+        if (player != null) player.stop();
+                        player = await audioCache.play(selectedAnimal.sound);
       });
     });
     color.add(Colors.white38);
@@ -85,49 +93,52 @@ class _QuizPageState extends State<QuizPage> {
     // for (var item in _selectedAnimals) {
     for (var i = 0; i < _selectedAnimals.length; i++) {
       options.add(
-        Container(
-          padding: const EdgeInsets.all(20),
+        Bounce(
+          duration: Duration(milliseconds: 300),
+          onPressed: () {
+            setState(() {
+              if (clickbale) {
+                clickbale = false;
+                if (_selectedAnimals[i].name == selectedAnimal.name) {
+                  _playSuccessAnimation();
+                  color[i] = Colors.green;
+                  start = true;
 
-          // color: Colors.amberAccent,
-          decoration: BoxDecoration(
-            color: color[i], //Colors.white38,
-            borderRadius: BorderRadius.circular(5),
-            border: Border.all(color: Colors.black, width: 5),
-          ),
-          child: Bounce(
-              duration: Duration(milliseconds: 600),
-              onPressed: () {
-                setState(() {
-                  if (_selectedAnimals[i].name == selectedAnimal.name) {
-                    _playSuccessAnimation();
-                    color[i] = Colors.green;
-                    start = true;
-
-                    switch (_random.nextInt(3)) {
-                      case 0:
-                        audioCache.play("audio/4331.mp3");
-                        break;
-                      case 1:
-                        audioCache.play("audio/4457.mp3");
-                        break;
-                      case 2:
-                        audioCache.play("audio/success.mp3");
-                        break;
-                      case 3:
-                        audioCache.play("audio/2989.mp3");
-                        break;
-                      default:
-                        audioCache.play("audio/success.mp3");
-                    }
-
-                    Timer(Duration(seconds: 3), () => restart());
-                  } else {
-                    color[i] = Colors.red;
-                    audioCache.play("audio/error.mp3");
-                    Timer(Duration(seconds: 2), () => restart());
+                  switch (_random.nextInt(3)) {
+                    case 0:
+                      audioCache.play("audio/4331.mp3");
+                      break;
+                    case 1:
+                      audioCache.play("audio/4457.mp3");
+                      break;
+                    case 2:
+                      audioCache.play("audio/success.mp3");
+                      break;
+                    case 3:
+                      audioCache.play("audio/2989.mp3");
+                      break;
+                    default:
+                      audioCache.play("audio/success.mp3");
                   }
-                });
-              },
+
+                  Timer(Duration(seconds: 3), () => restart());
+                } else {
+                  color[i] = Colors.red;
+                  audioCache.play("audio/error.mp3");
+                  Timer(Duration(seconds: 2), () => restart());
+                }
+              }
+            });
+          },
+          child: Container(
+              padding: const EdgeInsets.all(20),
+
+              // color: Colors.amberAccent,
+              decoration: BoxDecoration(
+                color: color[i], //Colors.white38,
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: Colors.black, width: 5),
+              ),
               child: Image.asset(_selectedAnimals[i].image)),
         ),
       );
@@ -199,8 +210,7 @@ class _QuizPageState extends State<QuizPage> {
               // height: MediaQuery.of(context).size.height - 100,
               child: Container(
                 padding: const EdgeInsets.all(20),
-                child: 
-                Column(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -216,13 +226,18 @@ class _QuizPageState extends State<QuizPage> {
                     //   },
                     // ),
                     Center(
-                        child: ShadowText(selectedAnimal.name != null ? selectedAnimal.name : "",
+                        child: ShadowText(
+                            selectedAnimal.name != null
+                                ? selectedAnimal.name
+                                : "",
                             style: TextStyle(
                                 fontFamily: "CrushShine",
                                 fontSize: 50,
                                 // fontWeight: FontWeight.bold,
                                 color: Colors.green))),
-                                SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     FancyButton(
                       child: Icon(
                         Icons.play_arrow,
@@ -231,12 +246,14 @@ class _QuizPageState extends State<QuizPage> {
                       ),
                       size: 30,
                       color: Colors.blueGrey,
-                      onPressed: () {},
+                      onPressed: () async {
+                        if (player != null) player.stop();
+                        player = await audioCache.play(selectedAnimal.sound);
+                      },
                     ),
                   ],
                 ),
-                ),
-                
+              ),
             ),
             Positioned(
               top: 250,

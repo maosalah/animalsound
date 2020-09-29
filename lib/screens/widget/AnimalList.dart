@@ -39,14 +39,8 @@ class _AnimalListState extends State<AnimalList> {
 
       list.add(Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            // color: Colors.amberAccent,
-            decoration: BoxDecoration(
-               color: Colors.white38,
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Bounce(
+          
+          Bounce(
               duration: Duration(milliseconds: 600),
               onPressed: () async {
                 if (player != null) player.stop();
@@ -56,6 +50,14 @@ class _AnimalListState extends State<AnimalList> {
                  player = await audioCache.play(widget.animals[i].soundName);
                 // audioCache.play(widget.animals[i].sound);
               },
+         child: Container(
+            padding: const EdgeInsets.all(20),
+            // color: Colors.amberAccent,
+            decoration: BoxDecoration(
+               color: Colors.white38,
+              borderRadius: BorderRadius.circular(5),
+            ),
+           
               child: Container(
                 width: halfWith, // _firstWidth.roundToDouble(),
                 // height: 300.0,
