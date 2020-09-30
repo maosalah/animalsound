@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import "dart:math";
 
 import 'package:animals_sounds/models/animals.dart';
@@ -12,16 +11,14 @@ import 'package:flutter/material.dart';
 import 'package:explosion_animation/explosion_animation.dart';
 import 'package:animals_sounds/screens/widget/AnimatedBalloon.dart';
 
-import 'package:google_fonts/google_fonts.dart';
-import 'package:animals_sounds/commun.dart';
-
 int counter = 0;
 
 class PuzzlePage extends StatefulWidget {
-  final int rows = 3;
-  final int cols = 3;
+
+  final  rows;
+  final  cols;
   String number;
-  PuzzlePage({Key key}) : super(key: key);
+  PuzzlePage({Key key, this.rows, this.cols}) : super(key: key);
 
   @override
   _PuzzlePageState createState() => _PuzzlePageState();
@@ -30,32 +27,32 @@ class PuzzlePage extends StatefulWidget {
 var key = Explode.getKey();
 
 class _PuzzlePageState extends State<PuzzlePage> {
+  List<Widget> ballonAnimations = [];
 
-    List<Widget> ballonAnimations = [];
-
-
- List<Animal> _animals = List<Animal>();
+  List<Animal> _animals = List<Animal>();
   Image _image;
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer();
   List<Widget> pieces = [];
 
   Future getImage() {
+
+      audioCache.play("audio/finish.mp3");
     final _random = new Random();
-    _image = Image.asset("assets/puzzle/i"+_random.nextInt(27).toString()+".jpg");
+    _image = Image.asset(
+        "assets/puzzle/i" + _random.nextInt(27).toString() + ".jpg");
 
     splitImage(_image);
-
   }
 
-    Widget getballons() {
+  Widget getballons() {
     final _random = new Random();
-    // List randoms = []
+
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-      setState(() {
-  ballonAnimations.clear();
-   });
+    setState(() {
+      ballonAnimations.clear();
+    });
     for (var i = 0; i < 20; i++) {
       final left = _random.nextDouble() * width;
       final top = _random.nextDouble() * height * 2;
@@ -69,7 +66,6 @@ class _PuzzlePageState extends State<PuzzlePage> {
         ));
       });
     }
-
   }
 
   void removeBalloon(Widget widget) {
@@ -78,7 +74,6 @@ class _PuzzlePageState extends State<PuzzlePage> {
       // ballonAnimations.add(widget);
     });
   }
-
 
   // we need to find out the image size, to be used in the PuzzlePiece widget
   Future<Size> getImageSize(Image image) async {
@@ -92,13 +87,11 @@ class _PuzzlePageState extends State<PuzzlePage> {
       completer.complete(size);
     }));
 
-
     return await completer.future;
   }
 
   // here we will split the image into small pieces using the rows and columns defined above; each piece will be added to a stack
   void splitImage(Image image) async {
-
     getImageSize(image).then((imageSize) {
       final imageHeight = MediaQuery.of(context).size.height *
           MediaQuery.of(context).size.width /
@@ -120,12 +113,8 @@ class _PuzzlePageState extends State<PuzzlePage> {
             width: MediaQuery.of(context).size.width - 20,
             //  height:   277.44 - (92.48/3),
             height:
-                imageHeight - (imageHeight / (widget.cols * widget.cols)) - 15,
-            child: Opacity(
-              opacity: 0.2,
-              child: _image
-
-            ),
+                imageHeight - (imageHeight / ((9))) - 15,
+            child: Opacity(opacity: 0.2, child: _image),
           )));
       for (int x = 0; x < widget.rows; x++) {
         for (int y = 0; y < widget.cols; y++) {
@@ -148,23 +137,18 @@ class _PuzzlePageState extends State<PuzzlePage> {
   }
 
   // when the pan of a piece starts, we need to bring it to the front of the stack
-  void incement(Widget widget) {
+  void incement(Widget widgets) {
     setState(() {
       counter++;
       // print("zzzzzz");
       print(counter);
-      if (counter == 9) {
-
-          audioCache.play("audio/finish.mp3");
-getballons();
-    Timer(
-        Duration(seconds: 15),
-        () =>    getImage());
+      if (counter == (widget.rows * widget.cols)) {
+        audioCache.play("audio/finish.mp3");
+        getballons();
+        Timer(Duration(seconds: 15), () => getImage());
 
         // getImage()
       }
-
-
     });
   }
 
@@ -186,14 +170,16 @@ getballons();
 
   @override
   void initState() {
+    getImage();
 
-       getImage();
- 
     super.initState();
   }
 
-  
-  
+ @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -215,46 +201,49 @@ getballons();
                   left: 0,
                   width: MediaQuery.of(context).size.width,
                   height: 100,
-                            child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  FancyButton(
-                    child: Icon(
-                      Icons.arrow_back_ios,
-                      color: Colors.white,
-                    ),
-                    size: 30,
-                    color: Colors.red,
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      FancyButton(
+                        child: Icon(
+                          Icons.arrow_back_ios,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.red,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                      Center(
+                          child: ShadowText("Puzzle",
+                              style: TextStyle(
+                                  fontFamily: "CrushShine",
+                                  fontSize: 40,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black)
+
+                              //  GoogleFonts.butterflyKids(
+                              //   textStyle: TextStyle(
+                              //       fontSize: 30,
+                              //       fontWeight: FontWeight.bold,
+                              //       letterSpacing: .5),
+                              // ),
+                              )),
+                      FancyButton(
+                        child: Icon(
+                          Icons.volume_off,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.blueGrey,
+                        onPressed: () {},
+                      ),
+                    ],
                   ),
-                  Center(
-                      child: ShadowText(
-                    "Puzzle",
-                    style: TextStyle(fontFamily: "CrushShine", fontSize: 40,fontWeight: FontWeight.bold,  color: Colors.black)
-                    
-                    //  GoogleFonts.butterflyKids(
-                    //   textStyle: TextStyle(
-                    //       fontSize: 30,
-                    //       fontWeight: FontWeight.bold,
-                    //       letterSpacing: .5),
-                    // ),
-                  )),
-                  FancyButton(
-                    child: Icon(
-                      Icons.volume_off,
-                      color: Colors.white,
-                    ),
-                    size: 30,
-                    color: Colors.blueGrey,
-                    onPressed: () {},
-                  ),
-                ],
-              ),
-              ),
-              
+                ),
+
                 Positioned(
                   top: 100,
                   left: 0,
@@ -273,9 +262,8 @@ getballons();
                 // ),
 
                 Stack(
-      children: ballonAnimations,
-    ),
-
+                  children: ballonAnimations,
+                ),
               ],
             )));
   }

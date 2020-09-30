@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
 import 'package:animals_sounds/screens/widget/AnimalList.dart';
+import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:flutter/material.dart';
@@ -114,11 +115,11 @@ class _NameScreenState extends State<NameScreen> {
           _animalsPart.add(_animals[j + (i * countPerPage)]);
       }
 
-      final AnimalList _animalList = new AnimalList(
+      final AnimalNameList _animalNameList = new AnimalNameList(
         animals: _animalsPart,
         sound: "names",
       );
-      widgets.add(_animalList);
+      widgets.add(_animalNameList);
     }
 
     print(widgets.length);

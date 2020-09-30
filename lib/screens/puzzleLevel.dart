@@ -1,0 +1,173 @@
+import 'package:animals_sounds/screens/puzzle.dart';
+import 'package:animals_sounds/screens/widget/fancyButton.dart';
+import 'package:animals_sounds/screens/widget/textShadaw.dart';
+import 'package:flutter/material.dart';
+
+class PuzzleLevel extends StatefulWidget {
+  PuzzleLevel({Key key}) : super(key: key);
+
+  @override
+  _PuzzleLevelState createState() => _PuzzleLevelState();
+}
+
+class _PuzzleLevelState extends State<PuzzleLevel> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+       child: Scaffold(
+        body: Center(
+          child: Container(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.height,
+              decoration: BoxDecoration(
+                //  border: Border.all(color: Colors.blueAccent)),
+                // border: Border.all(color: Colors.blueAccent)),
+                image: DecorationImage(
+                  image: AssetImage("assets/2697.jpg"),
+                  fit: BoxFit.cover,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      FancyButton(
+                        child: Icon(
+                          Icons.arrow_back_ios,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.red,
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                      Center(
+                          child: ShadowText("Puzzle",
+                              style: TextStyle(
+                                  fontFamily: "CrushShine",
+                                  fontSize: 40,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black)
+
+                              //  GoogleFonts.butterflyKids(
+                              //   textStyle: TextStyle(
+                              //       fontSize: 30,
+                              //       fontWeight: FontWeight.bold,
+                              //       letterSpacing: .5),
+                              // ),
+                              )),
+                      FancyButton(
+                        child: Icon(
+                          Icons.volume_off,
+                          color: Colors.white,
+                        ),
+                        size: 30,
+                        color: Colors.blueGrey,
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                  ShadowText("Level",
+                      style: TextStyle(
+                          fontFamily: "CrushShine",
+                          fontSize: 60,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.lightBlue)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      FancyButton(
+                        child: Text("Easy",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 80,
+                        color: Colors.red,
+                        onPressed: () {
+                
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 2, rows: 2,)),
+                          );
+                        },
+                      ),
+                      SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Normal",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 80,
+                        color: Colors.green,
+                        onPressed: () {
+                  
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 2, rows: 3,)),
+                          );
+                        },
+                      ),
+                      SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Hard",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 85,
+                        color: Colors.lightBlue,
+                        onPressed: () {
+                        
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 3, rows: 3,)),
+                          );
+                        },
+                      ),
+                      SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Very Hard",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 85,
+                        color: Colors.orange,
+                        onPressed: () {
+
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 4, rows: 4,)),
+                          );
+
+                          // Navigator.of(context).pop();
+                        },
+                      ),
+               
+                    ],
+                  ),
+                ],
+              )),
+        ),
+      ),
+    );
+  }
+}

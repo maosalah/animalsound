@@ -6,8 +6,9 @@ import 'package:animals_sounds/models/animals.dart';
 import 'package:animals_sounds/screens/widget/AnimalList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
+import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class Index extends StatefulWidget {
   Index({Key key}) : super(key: key);
@@ -17,6 +18,10 @@ class Index extends StatefulWidget {
 }
 
 class _IndexState extends State<Index> {
+
+  AudioCache audioCache = AudioCache();
+  AudioPlayer player = AudioPlayer();
+  
   List<Animal> _animals = List<Animal>();
   bool start = true;
   @override
@@ -31,6 +36,12 @@ class _IndexState extends State<Index> {
     });
 
     super.initState();
+  }
+
+ @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
   }
 
   @override
@@ -118,6 +129,10 @@ class _IndexState extends State<Index> {
       final AnimalList _animalList = new AnimalList(
         animals: _animalsPart,
         sound: "sound",
+        player: this.player,
+        audioCache: this.audioCache,
+        stopPlayer: this.stopPlayer,
+        startPlay: this.startPlay,
       );
       widgets.add(_animalList);
     }
@@ -126,5 +141,15 @@ class _IndexState extends State<Index> {
 
     return widgets;
   }
+
+  void stopPlayer(){
+    if (player != null) player.stop();
+  }
+
+  Future<void> startPlay(String name) async {
+      this.stopPlayer();
+    player = await audioCache.play(name);
+  }
+
 
 }

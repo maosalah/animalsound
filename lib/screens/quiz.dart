@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
+import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
@@ -12,6 +13,7 @@ import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
 import 'package:flare_flutter/flare_actor.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 class QuizPage extends StatefulWidget {
   @override
@@ -30,9 +32,90 @@ class _QuizPageState extends State<QuizPage> {
   List<Color> color = [];
   bool start = false;
   bool clickbale = true;
+  FlutterTts flutterTts = FlutterTts();
+  dynamic languages;
+  dynamic voices;
+  String language;
+  double volume = 1;
+  double pitch = 1.0;
+  double rate = 1;
+  TtsState ttsState = TtsState.stopped;
 
   final Commun commun = new Commun();
   final _random = new Random();
+
+  Future _speak(String name) async {
+    await flutterTts.setVolume(volume);
+    await flutterTts.setSpeechRate(rate);
+    await flutterTts.setPitch(pitch);
+    await flutterTts.setVoice("en-us-x-sfg#female_2-local");
+
+    if (name != null) {
+      if (name.isNotEmpty) {
+        var result = await flutterTts.speak(name);
+        if (result == 1) setState(() => ttsState = TtsState.playing);
+      }
+    }
+  }
+
+  Future _stop() async {
+    var result = await flutterTts.stop();
+    if (result == 1) setState(() => ttsState = TtsState.stopped);
+  }
+
+  initTts() {
+    flutterTts = FlutterTts();
+
+    _getLanguages();
+
+    _getVoices();
+    flutterTts.setStartHandler(() {
+      setState(() {
+        print("Playing");
+        ttsState = TtsState.playing;
+      });
+    });
+
+    flutterTts.setCompletionHandler(() {
+      setState(() {
+        print("Complete");
+        ttsState = TtsState.stopped;
+      });
+    });
+
+    flutterTts.setCancelHandler(() {
+      setState(() {
+        print("Cancel");
+        ttsState = TtsState.stopped;
+      });
+    });
+
+    flutterTts.setErrorHandler((msg) {
+      setState(() {
+        print("error: $msg");
+        ttsState = TtsState.stopped;
+      });
+    });
+  }
+
+  Future _getLanguages() async {
+    languages = await flutterTts.getLanguages;
+    if (languages != null) setState(() => languages);
+  }
+
+  Future _getVoices() async {
+    voices = await flutterTts.getVoices;
+    if (voices != null) setState(() => voices);
+  }
+
+  Future _getEngines() async {
+    var engines = await flutterTts.getEngines;
+    if (engines != null) {
+      for (dynamic engine in engines) {
+        print(engine);
+      }
+    }
+  }
 
   void _playSuccessAnimation() {
     // Use the controls to trigger an animation.
@@ -40,8 +123,7 @@ class _QuizPageState extends State<QuizPage> {
   }
 
   Future<void> restart() async {
-    setState(()  {
-                                   
+    setState(() {
       selectedAnimal = _animals[_random.nextInt(_animals.length)];
       _selectedAnimals.clear();
 
@@ -57,17 +139,17 @@ class _QuizPageState extends State<QuizPage> {
       color.add(Colors.white38);
       start = false;
       clickbale = true;
-
     });
-     if (player != null) player.stop();
-                        player = await audioCache.play(selectedAnimal.sound);
+    if (player != null) player.stop();
+    player = await audioCache.play(selectedAnimal.sound);
   }
 
   // bool start = true;
   @override
   void initState() {
+    initTts();
     commun.getAllAnimals(context).then((animals) {
-      setState(() async {
+      setState(() {
         _animals = animals;
         selectedAnimal = _animals[_random.nextInt(_animals.length)];
 
@@ -76,16 +158,28 @@ class _QuizPageState extends State<QuizPage> {
         _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
         _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
         commun.shuffle(_selectedAnimals);
-        if (player != null) player.stop();
-                        player = await audioCache.play(selectedAnimal.sound);
       });
     });
+//     setState(()  {
+
+//        if (player != null) player.stop();
+//        if(selectedAnimal !=null)
+//                            audioCache.play(selectedAnimal.sound).then((_p){
+// player = _p;
+//                           });
+//    });
     color.add(Colors.white38);
     color.add(Colors.white38);
     color.add(Colors.white38);
     color.add(Colors.white38);
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
   }
 
   List<Widget> quizOption(List<Animal> _selectedAnimals) {
@@ -96,31 +190,33 @@ class _QuizPageState extends State<QuizPage> {
         Bounce(
           duration: Duration(milliseconds: 300),
           onPressed: () {
-            setState(() {
+              if (player != null) player.stop();
+
+            setState(()  {
               if (clickbale) {
                 clickbale = false;
                 if (_selectedAnimals[i].name == selectedAnimal.name) {
-                  _playSuccessAnimation();
+              
                   color[i] = Colors.green;
                   start = true;
-
+                
                   switch (_random.nextInt(3)) {
                     case 0:
-                      audioCache.play("audio/4331.mp3");
+                       audioCache.play("audio/4331.mp3");
                       break;
                     case 1:
-                      audioCache.play("audio/4457.mp3");
+                   audioCache.play("audio/4457.mp3");
                       break;
                     case 2:
-                      audioCache.play("audio/success.mp3");
+                       audioCache.play("audio/success.mp3");
                       break;
                     case 3:
-                      audioCache.play("audio/2989.mp3");
+                     audioCache.play("audio/2989.mp3");
                       break;
                     default:
-                      audioCache.play("audio/success.mp3");
+                     audioCache.play("audio/success.mp3");
                   }
-
+    _playSuccessAnimation();
                   Timer(Duration(seconds: 3), () => restart());
                 } else {
                   color[i] = Colors.red;
@@ -214,17 +310,6 @@ class _QuizPageState extends State<QuizPage> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // FancyButton(
-                    //   child: Icon(
-                    //     Icons.play_arrow,
-                    //     color: Colors.white,
-                    //   ),
-                    //   size: 30,
-                    //   color: Colors.red,
-                    //   onPressed: () {
-                    //     Navigator.pop(context);
-                    //   },
-                    // ),
                     Center(
                         child: ShadowText(
                             selectedAnimal.name != null
@@ -238,25 +323,43 @@ class _QuizPageState extends State<QuizPage> {
                     SizedBox(
                       height: 20,
                     ),
-                    FancyButton(
-                      child: Icon(
-                        Icons.play_arrow,
-                        color: Colors.white,
-                        size: 40,
-                      ),
-                      size: 30,
-                      color: Colors.blueGrey,
-                      onPressed: () async {
-                        if (player != null) player.stop();
-                        player = await audioCache.play(selectedAnimal.sound);
-                      },
-                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        FancyButton(
+                          child: Icon(
+                            Icons.child_care,
+                            color: Colors.white,
+                          ),
+                          size: 30,
+                          color: Colors.red,
+                          onPressed: () {
+                            _speak(selectedAnimal.name);
+                          },
+                        ),
+                        FancyButton(
+                          child: Icon(
+                            Icons.play_arrow,
+                            color: Colors.white,
+                            size: 40,
+                          ),
+                          size: 60,
+                          color: Colors.pinkAccent,
+                          onPressed: () async {
+                            if (player != null) player.stop();
+                            player =
+                                await audioCache.play(selectedAnimal.sound);
+                          },
+                        ),
+                      ],
+                    )
                   ],
                 ),
               ),
             ),
             Positioned(
-              top: 250,
+              top: 270,
               left: 0,
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height - 300,

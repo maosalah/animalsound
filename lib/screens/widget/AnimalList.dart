@@ -7,16 +7,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
 
 class AnimalList extends StatefulWidget {
-  AnimalList({Key key, this.animals, this.sound}) : super(key: key);
-  final List<Animal> animals;
+  AnimalList({Key key, this.animals, this.sound, this.audioCache, this.player, this.stopPlayer, this.startPlay}) : super(key: key);
+  AudioCache audioCache ;
+  AudioPlayer player ;
+  final Function  stopPlayer;
+  final Function  startPlay;
+  
+    final List<Animal> animals;
   final String sound;
   @override
   _AnimalListState createState() => _AnimalListState();
 }
 
 class _AnimalListState extends State<AnimalList> {
-  AudioCache audioCache = AudioCache();
-  AudioPlayer player = AudioPlayer();
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -43,11 +47,11 @@ class _AnimalListState extends State<AnimalList> {
           Bounce(
               duration: Duration(milliseconds: 600),
               onPressed: () async {
-                if (player != null) player.stop();
-                if(widget.sound =="sound")
-                player = await audioCache.play(widget.animals[i].sound);
-                else
-                 player = await audioCache.play(widget.animals[i].soundName);
+                // if (widget.player != null) widget.player.stop();
+                // if(widget.sound =="sound")
+                //   widget.stopPlayer();
+                // widget.player = await widget.audioCache.play(widget.animals[i].sound);
+   widget.startPlay(widget.animals[i].sound);
                 // audioCache.play(widget.animals[i].sound);
               },
          child: Container(
@@ -72,7 +76,7 @@ class _AnimalListState extends State<AnimalList> {
                     Text(
                       widget.animals[i].name,
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 20.0),
+                          fontWeight: FontWeight.bold, fontSize: 18.0),
                     ),
                   ],
                 ),
@@ -83,23 +87,21 @@ class _AnimalListState extends State<AnimalList> {
           SizedBox(
             width: 20,
           ),
-          Container(
+           Bounce(
+              duration: Duration(milliseconds: 600),
+              onPressed: () async {
+    
+                 widget.startPlay(widget.animals[i+1].sound);
+     
+              },
+              child:Container(
             padding: const EdgeInsets.all(20),
             // color: Colors.amberAccent,
             decoration: BoxDecoration(
               color: Colors.white38,
               borderRadius: BorderRadius.circular(5),
             ),
-            child: Bounce(
-              duration: Duration(milliseconds: 600),
-              onPressed: () async {
-                if (player != null) player.stop();
-                       if(widget.sound =="sound")
-                player = await audioCache.play(widget.animals[i+1].sound);
-                else
-                 player = await audioCache.play(widget.animals[i+1].soundName);
-              },
-              child: Container(
+            child: Container(
                 width: halfWith, //_secWidth,
 
                 // height: 300.0,
@@ -114,7 +116,7 @@ class _AnimalListState extends State<AnimalList> {
                     Text(
                       widget.animals[i + 1].name,
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 20.0),
+                          fontWeight: FontWeight.bold, fontSize: 18.0),
                     ),
                   ],
                 ),

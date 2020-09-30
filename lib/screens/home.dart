@@ -2,6 +2,7 @@ import 'package:animals_sounds/adManager.dart';
 import 'package:animals_sounds/screens/index.dart';
 import 'package:animals_sounds/screens/name.dart';
 import 'package:animals_sounds/screens/puzzle.dart';
+import 'package:animals_sounds/screens/puzzleLevel.dart';
 import 'package:animals_sounds/screens/quiz.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
@@ -9,6 +10,7 @@ import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:wakelock/wakelock.dart';
 
 import 'package:firebase_admob/firebase_admob.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -58,6 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     FirebaseAdMob.instance.initialize(appId: AdManager.appId);
+    Wakelock.enable();
 
     _bannerAd = createBannerAd()
       ..load()
@@ -131,7 +134,7 @@ Future<bool> onWillPop() {
                         size: 30,
                         color: Colors.blueGrey,
                         onPressed: () {
-                          _playFile();
+                   
                         },
                       ),
                       FancyButton(
@@ -209,7 +212,7 @@ Future<bool> onWillPop() {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => PuzzlePage()),
+                                builder: (context) => PuzzleLevel()),
                           );
 
                           // Navigator.of(context).pop();
