@@ -1,4 +1,5 @@
 import 'package:animals_sounds/adManager.dart';
+import 'package:animals_sounds/screens/draggame.dart';
 import 'package:animals_sounds/screens/index.dart';
 import 'package:animals_sounds/screens/name.dart';
 import 'package:animals_sounds/screens/puzzle.dart';
@@ -222,7 +223,7 @@ Future<bool> onWillPop() {
                         height: 40,
                       ),
                       FancyButton(
-                        child: Text("Drag Game",
+                        child: Text("Quiz Game",
                             style: TextStyle(
                                 fontFamily: "Chlorinh",
                                 fontSize: 25,
@@ -236,9 +237,31 @@ Future<bool> onWillPop() {
                             MaterialPageRoute(builder: (context) => QuizPage()),
                           );
 
-                          // Navigator.of(context).pop();
                         },
                       ),
+
+                               SizedBox(
+                        height: 40,
+                      ),
+                      FancyButton(
+                        child: Text("Drag Game",
+                            style: TextStyle(
+                                fontFamily: "Chlorinh",
+                                fontSize: 25,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        size: 85,
+                        color: Colors.orange,
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => ColorGame()),
+                          );
+
+                        },
+                      ),
+               
+
                
                     ],
                   ),
