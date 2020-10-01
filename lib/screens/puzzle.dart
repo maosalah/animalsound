@@ -37,7 +37,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
 
   Future getImage() {
 
-      audioCache.play("audio/finish.mp3");
+      audioCache.play("audio/start.mp3");
     final _random = new Random();
     _image = Image.asset(
         "assets/puzzle/i" + _random.nextInt(27).toString() + ".jpg");

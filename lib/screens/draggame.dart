@@ -1,11 +1,15 @@
+
 import 'dart:math';
 
 import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
+import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+
 
 AudioCache plyr = AudioCache();
 
@@ -15,15 +19,47 @@ class ColorGame extends StatefulWidget {
   createState() => ColorGameState();
 }
 
+
+
 class ColorGameState extends State<ColorGame> {
   /// Map to keep track of score
   final Map<String, bool> score = {};
   List<Animal> _animals = List<Animal>();
+  FlutterTts flutterTts = FlutterTts();
+  dynamic languages;
+  dynamic voices;
+  String language;
+  double volume = 1;
+  double pitch = 1.0;
+  double rate = 1;
+  TtsState ttsState = TtsState.stopped;
 
   /// Choices for game
   final Map choices = {};
   List<Widget> choicesDrag = [];
   List<Widget> choicesOptions = [];
+
+
+
+Future _speak(String name) async{
+    await flutterTts.setVolume(volume);
+    await flutterTts.setSpeechRate(rate);
+    await flutterTts.setPitch(pitch);
+    await flutterTts.setVoice("en-us-x-sfg#female_2-local");
+
+     if (name != null) {
+      if (name.isNotEmpty) {
+    var result = await flutterTts.speak(name);
+    if (result == 1) setState(() => ttsState = TtsState.playing);
+      }
+    }
+}
+
+Future _stop() async{
+    var result = await flutterTts.stop();
+    if (result == 1) setState(() => ttsState = TtsState.stopped);
+}
+
 
   @override
   void initState() {
@@ -41,9 +77,68 @@ class ColorGameState extends State<ColorGame> {
       _dragableList();
       // score.clear();
     });
-
+      
+ initTts();
     super.initState();
   }
+
+   initTts() {
+    flutterTts = FlutterTts();
+
+    _getLanguages();
+
+  _getVoices();
+    flutterTts.setStartHandler(() {
+      setState(() {
+        print("Playing");
+        ttsState = TtsState.playing;
+      });
+    });
+
+    flutterTts.setCompletionHandler(() {
+      setState(() {
+        print("Complete");
+        ttsState = TtsState.stopped;
+      });
+    });
+
+    flutterTts.setCancelHandler(() {
+      setState(() {
+        print("Cancel");
+        ttsState = TtsState.stopped;
+      });
+    });
+
+
+    flutterTts.setErrorHandler((msg) {
+      setState(() {
+        print("error: $msg");
+        ttsState = TtsState.stopped;
+      });
+    });
+  }
+
+  Future _getLanguages() async {
+    languages = await flutterTts.getLanguages;
+    if (languages != null) setState(() => languages);
+  }
+
+    Future _getVoices() async {
+    voices = await flutterTts.getVoices;
+    if (voices != null) setState(() => voices);
+  }
+
+
+  Future _getEngines() async {
+    var engines = await flutterTts.getEngines;
+    if (engines != null) {
+      for (dynamic engine in engines) {
+        print(engine);
+      }
+    }
+  }
+
+
 
   // Random seed to shuffle order of items.
   int seed = 0;
@@ -231,11 +326,19 @@ class ColorGameState extends State<ColorGame> {
           return Container(
             height: 80,
             width: 200,
-            child: Image.asset(
+            child:
+            //  
+             InkWell(
+          onTap: () {
+_speak(getfilename(choices[emoji]));
+
+          },
+          child: Image.asset(
               choices[emoji],
               height: 50,
               width: 100,
               color: Colors.brown,
+            ),
             ),
           );
         }
@@ -250,14 +353,20 @@ class ColorGameState extends State<ColorGame> {
           {
             newGame();
           }
-          // plyr.play('success.mp3');
+          plyr.play('audio/su.mp3');
         });
       },
       onLeave: (data) {},
     );
   }
 
+String getfilename(String file){
+
+String basename = file.split('/').last.split('.').first;
+return basename;
+}
 void newGame(){
+   plyr.play("audio/start.mp3");
                _animals.shuffle();
 
                 choices.clear();
