@@ -20,7 +20,7 @@ class Index extends StatefulWidget {
 class _IndexState extends State<Index> {
 
   AudioCache audioCache = AudioCache();
-  AudioPlayer player = AudioPlayer();
+  AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
   
   List<Animal> _animals = List<Animal>();
   bool start = true;

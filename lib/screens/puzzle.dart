@@ -34,6 +34,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer();
   List<Widget> pieces = [];
+AnimationController _controller;
 
   Future getImage() {
 
@@ -114,7 +115,20 @@ class _PuzzlePageState extends State<PuzzlePage> {
             //  height:   277.44 - (92.48/3),
             height:
                 imageHeight - (imageHeight / ((9))) - 15,
-            child: Opacity(opacity: 0.2, child: _image),
+            child: 
+            // Opacity(opacity: 0.4, child: _image),
+            
+            CustomPaint(
+            painter: ShapesPainter( 
+
+               maxRow: widget.rows,
+               maxCol: widget.cols,
+                // progress:   _controller.value,
+
+                ),
+            child:Opacity(opacity: 0.4, child: _image),
+          ),
+            
           )));
       for (int x = 0; x < widget.rows; x++) {
         for (int y = 0; y < widget.cols; y++) {
@@ -224,12 +238,6 @@ class _PuzzlePageState extends State<PuzzlePage> {
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black)
 
-                              //  GoogleFonts.butterflyKids(
-                              //   textStyle: TextStyle(
-                              //       fontSize: 30,
-                              //       fontWeight: FontWeight.bold,
-                              //       letterSpacing: .5),
-                              // ),
                               )),
                       FancyButton(
                         child: Icon(
@@ -267,4 +275,115 @@ class _PuzzlePageState extends State<PuzzlePage> {
               ],
             )));
   }
+}
+
+Path getPiecePath(Size size, int row, int col, int maxRow, int maxCol) {
+  final width = size.width / maxCol;
+  final height = size.height / maxRow;
+  final offsetX = col * width;
+  final offsetY = row * height;
+  final bumpSize = height / 4;
+  
+
+  var path = Path();
+  path.moveTo(offsetX, offsetY);
+
+  if (row == 0) {
+    // top side piece
+    path.lineTo(offsetX + width, offsetY);
+  } else {
+    // top bump
+    path.lineTo(offsetX + width / 3, offsetY);
+    path.cubicTo(
+        offsetX + width / 6,
+        offsetY - bumpSize,
+        offsetX + width / 6 * 5,
+        offsetY - bumpSize,
+        offsetX + width / 3 * 2,
+        offsetY);
+    path.lineTo(offsetX + width, offsetY);
+  }
+
+  if (col == maxCol - 1) {
+    // right side piece
+    path.lineTo(offsetX + width, offsetY + height);
+  } else {
+    // right bump
+    path.lineTo(offsetX + width, offsetY + height / 3);
+    path.cubicTo(
+        offsetX + width - bumpSize,
+        offsetY + height / 6,
+        offsetX + width - bumpSize,
+        offsetY + height / 6 * 5,
+        offsetX + width,
+        offsetY + height / 3 * 2);
+    path.lineTo(offsetX + width, offsetY + height);
+  }
+
+  if (row == maxRow - 1) {
+    // bottom side piece
+    path.lineTo(offsetX, offsetY + height);
+  } else {
+    // bottom bump
+    path.lineTo(offsetX + width / 3 * 2, offsetY + height);
+    path.cubicTo(
+        offsetX + width / 6 * 5,
+        offsetY + height - bumpSize,
+        offsetX + width / 6,
+        offsetY + height - bumpSize,
+        offsetX + width / 3,
+        offsetY + height);
+    path.lineTo(offsetX, offsetY + height);
+  }
+
+  if (col == 0) {
+    // left side piece
+    path.close();
+  } else {
+    // left bump
+    path.lineTo(offsetX, offsetY + height / 3 * 2);
+    path.cubicTo(
+        offsetX - bumpSize,
+        offsetY + height / 6 * 5,
+        offsetX - bumpSize,
+        offsetY + height / 6,
+        offsetX,
+        offsetY + height / 3);
+    path.close();
+  }
+
+  return path;
+}
+
+class ShapesPainter extends CustomPainter {
+
+  final int maxRow;
+  final int maxCol;
+//  final double progress;
+
+  ShapesPainter( {this.maxRow, this.maxCol});
+
+// this is the path used to clip the image and, then, to draw a border around it; here we actually draw the puzzle piece
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()
+      // ..color = Color(0x80FFFFFF)\;
+      ..color = Colors.black26
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.0;
+    for (var i = 0; i < maxRow; i++) {
+          for (var j = 0; j < maxCol; j++) {
+          canvas.drawPath(getPiecePath(size, i,j, maxRow, maxCol), paint);
+    }
+     }
+
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) {
+    return true;
+  }
+
+
 }

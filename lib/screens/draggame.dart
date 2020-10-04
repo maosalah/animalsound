@@ -1,5 +1,5 @@
-
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
@@ -10,7 +10,6 @@ import 'package:audioplayers/audio_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
-
 AudioCache plyr = AudioCache();
 
 class ColorGame extends StatefulWidget {
@@ -18,8 +17,6 @@ class ColorGame extends StatefulWidget {
 
   createState() => ColorGameState();
 }
-
-
 
 class ColorGameState extends State<ColorGame> {
   /// Map to keep track of score
@@ -34,32 +31,33 @@ class ColorGameState extends State<ColorGame> {
   double rate = 1;
   TtsState ttsState = TtsState.stopped;
 
+  double gItemHeight = 0;
+  double gItemWidth = 0;
+
   /// Choices for game
   final Map choices = {};
   List<Widget> choicesDrag = [];
+  List<Widget> choicesDragShow = [];
   List<Widget> choicesOptions = [];
 
-
-
-Future _speak(String name) async{
+  Future _speak(String name) async {
     await flutterTts.setVolume(volume);
     await flutterTts.setSpeechRate(rate);
     await flutterTts.setPitch(pitch);
     await flutterTts.setVoice("en-us-x-sfg#female_2-local");
 
-     if (name != null) {
+    if (name != null) {
       if (name.isNotEmpty) {
-    var result = await flutterTts.speak(name);
-    if (result == 1) setState(() => ttsState = TtsState.playing);
+        var result = await flutterTts.speak(name);
+        if (result == 1) setState(() => ttsState = TtsState.playing);
       }
     }
-}
+  }
 
-Future _stop() async{
+  Future _stop() async {
     var result = await flutterTts.stop();
     if (result == 1) setState(() => ttsState = TtsState.stopped);
-}
-
+  }
 
   @override
   void initState() {
@@ -77,17 +75,17 @@ Future _stop() async{
       _dragableList();
       // score.clear();
     });
-      
- initTts();
+
+    initTts();
     super.initState();
   }
 
-   initTts() {
+  initTts() {
     flutterTts = FlutterTts();
 
     _getLanguages();
 
-  _getVoices();
+    _getVoices();
     flutterTts.setStartHandler(() {
       setState(() {
         print("Playing");
@@ -109,7 +107,6 @@ Future _stop() async{
       });
     });
 
-
     flutterTts.setErrorHandler((msg) {
       setState(() {
         print("error: $msg");
@@ -123,11 +120,10 @@ Future _stop() async{
     if (languages != null) setState(() => languages);
   }
 
-    Future _getVoices() async {
+  Future _getVoices() async {
     voices = await flutterTts.getVoices;
     if (voices != null) setState(() => voices);
   }
-
 
   Future _getEngines() async {
     var engines = await flutterTts.getEngines;
@@ -138,13 +134,18 @@ Future _stop() async{
     }
   }
 
-
-
   // Random seed to shuffle order of items.
   int seed = 0;
 
   @override
   Widget build(BuildContext context) {
+    var size = MediaQuery.of(context).size;
+
+    final double itemHeight = (size.height - 24) / 5;
+    final double itemWidth = size.width / 2;
+    gItemHeight = itemHeight;
+    gItemWidth = itemWidth;
+    print(itemWidth / itemHeight);
     return Scaffold(
       body: Container(
           // height: MediaQuery.of(context).size.height,
@@ -156,9 +157,7 @@ Future _stop() async{
               fit: BoxFit.cover,
             ),
           ),
-          child:
-             
-              Column(
+          child: Column(
             children: [
               SizedBox(
                 height: 20,
@@ -208,32 +207,28 @@ Future _stop() async{
               Expanded(
                 // padding: const EdgeInsets.all(20),
                 child: Container(
-                       padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                       Flexible(
-                     
-                       fit: FlexFit.tight,
-                        
+                      Flexible(
+                        fit: FlexFit.tight,
+
                         // flex: Flex,
-                        child:Container(
-                        height: 500,
-                        child:
-                         GridView.count(
-                           childAspectRatio: 1.2,
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 20,
-                          mainAxisSpacing: 20,
-                          children: choicesOptions
-                        ),
+                        child: Container(
+                          height: 500,
+                          child: GridView.count(
+                              childAspectRatio: (itemWidth / itemHeight),
+                              shrinkWrap: true,
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 20,
+                              mainAxisSpacing: 20,
+                              children: choicesOptions),
                         ),
                       ),
                       Flexible(
-                        
-                      //  fit: FlexFit.tight,
-                        child: Stack(
-                            children: choicesDrag),
+                        //  fit: FlexFit.tight,
+                        child: Stack(children: choicesDragShow),
                       ),
                     ],
                   ),
@@ -248,20 +243,22 @@ Future _stop() async{
   }
 
   void removeImage() {
+    choicesDragShow.clear();
     setState(() {
       choicesDrag.removeLast();
+      if(choicesDrag.length>0)
+        choicesDragShow.add(choicesDrag.last);
     });
   }
 
-
-  List<Widget> _getoptionList(){
-  setState(() {
+  List<Widget> _getoptionList() {
+    setState(() {
       choicesOptions.clear();
-     choicesOptions=  choices.keys
-                              .map((emoji) => _buildDragTarget(emoji))
-                              .toList()
-                                ..shuffle(Random(seed));
-                          });
+      choicesOptions = choices.keys
+          .map((emoji) => _buildDragTarget(emoji))
+          .toList()
+            ..shuffle(Random(seed));
+    });
   }
 
   List<Widget> _dragableList() {
@@ -275,32 +272,38 @@ Future _stop() async{
             padding: const EdgeInsets.all(5),
             height: 150,
             width: 150,
-              decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-             border: Border.all(color: Colors.brown, width: 5),
-            ),
+            // decoration: BoxDecoration(
+            //   color: Colors.white,
+            //   borderRadius: BorderRadius.circular(20),
+            //   border: Border.all(color: Colors.brown, width: 5),
+            // ),
             child: Draggable<String>(
               data: emoji,
               child: Image.asset(
                 choices[emoji],
-                height: 150,
-                width: 150,
+                height: gItemHeight,
+                width: gItemWidth,
               ),
               feedback: Image.asset(
                 choices[emoji],
-                height: 50,
-                width: 100,
+                  height: gItemHeight,
+                width: gItemWidth,
               ),
-              childWhenDragging: Image.asset(
-                choices[emoji],
-                height: 50,
-                width: 100,
-              ),
+              childWhenDragging: 
+              Container(),
+              // Image.asset(
+              //   choices[emoji],
+              //   height: 50,
+              //   width: 100,
+              // ),
             ),
           ),
         );
       }).toList();
+
+          choicesDrag.shuffle();
+      
+              choicesDragShow.add(choicesDrag.last);
     });
   }
 
@@ -310,47 +313,79 @@ Future _stop() async{
         if (score[emoji] == true) {
           return Container(
             // color: Colors.white,
-               decoration: BoxDecoration(
-              color: Colors.white38,
+            decoration: BoxDecoration(
+              // color: Colors.white38,
               borderRadius: BorderRadius.circular(5),
             ),
             child: Image.asset(
               choices[emoji],
             ),
             alignment: Alignment.center,
-            height: 80,
-            width: 200,
+            // height: 80,
+            // width: 200,
           );
         } else {
           // return Container(color: choices[emoji], height: 80, width: 200);
           return Container(
-            height: 80,
-            width: 200,
+            // height: 80,
+            // width: 200,
+             width: gItemWidth/1.2,
+                      height: gItemHeight/1.2,
             child:
-            //  
-             InkWell(
-          onTap: () {
-_speak(getfilename(choices[emoji]));
+                //
+                InkWell(
+              onTap: () {
+                _speak(getfilename(choices[emoji]));
+              },
+              child: Stack(
+                children: [
+                  Positioned( 
+                      top:0,
+                      left:0,
+                      child: Image.asset(choices[emoji], color: Colors.brown, width: gItemWidth/1.2 +2,     height: gItemHeight/1.2 +2,),),
+                   Positioned( 
+                      top:2,
+                      left:2,
+                      child:ClipRect(
+                    child:Image.asset(
+                      choices[emoji],
+                      color: Color(0xFFf4bb80),
+                      width: gItemWidth/1.2 -2,
+                      height: gItemHeight/1.2 -2,
+                    ),
+                    ),
+                    // child: BackdropFilter(
+                    //   filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 0.0),
+                    //   child: Image.asset(
+                    //     choices[emoji],
+                    //     color: Color(0xFFf4bb80),
+                    //     width: 100,
+                    //   ),
+                    // ),
+                  ),
+                ],
+              ),
+            ),
 
-          },
-          child: Image.asset(
-              choices[emoji],
-              height: 50,
-              width: 100,
-              color: Colors.brown,
-            ),
-            ),
+            // Image.asset(
+            //     choices[emoji],
+            //     height: 50,
+            //     width: 100,
+            //     color: Colors.brown[300],
+            //   ),
+            //   ),
           );
         }
       },
       onWillAccept: (data) => data == emoji,
       onAccept: (data) {
         setState(() {
+                          _speak(getfilename(choices[emoji]));
+
           score[emoji] = true;
           removeImage();
 
-          if(score.length == 4)
-          {
+          if (score.length == 4) {
             newGame();
           }
           plyr.play('audio/su.mp3');
@@ -360,21 +395,21 @@ _speak(getfilename(choices[emoji]));
     );
   }
 
-String getfilename(String file){
+  String getfilename(String file) {
+    String basename = file.split('/').last.split('.').first;
+    return basename;
+  }
 
-String basename = file.split('/').last.split('.').first;
-return basename;
-}
-void newGame(){
-   plyr.play("audio/start.mp3");
-               _animals.shuffle();
+  void newGame() {
+    plyr.play("audio/start.mp3");
+    _animals.shuffle();
 
-                choices.clear();
-                for (var i = 0; i < 4; i++) {
-                  choices[_animals[i].image] = _animals[i].image;
-                }
-                  _getoptionList();
-                  _dragableList();
-                  score.clear();
-}
+    choices.clear();
+    for (var i = 0; i < 4; i++) {
+      choices[_animals[i].image] = _animals[i].image;
+    }
+    _getoptionList();
+    _dragableList();
+    score.clear();
+  }
 }

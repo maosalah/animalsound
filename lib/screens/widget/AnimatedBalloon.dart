@@ -109,7 +109,7 @@ class _AnimatedBalloonState extends State<AnimatedBalloon>
         ),
         onTap: () async {
           controls.play("pop");
-          Timer(Duration(milliseconds: 200), () =>    
+          Timer(Duration(milliseconds: 350), () =>    
           widget.removeBalloon(widget));
             // if (player != null) player.stop();
                         player = await audioCache.play("audio/balloonpop.mp3");
