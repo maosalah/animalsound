@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 
@@ -7,6 +8,7 @@ import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
+import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -30,10 +32,10 @@ class ColorGameState extends State<ColorGame> {
   double pitch = 1.0;
   double rate = 1;
   TtsState ttsState = TtsState.stopped;
-
+  ConfettiController _controller;
   double gItemHeight = 0;
   double gItemWidth = 0;
-
+  bool start= false;
   /// Choices for game
   final Map choices = {};
   List<Widget> choicesDrag = [];
@@ -61,6 +63,10 @@ class ColorGameState extends State<ColorGame> {
 
   @override
   void initState() {
+           _controller = new ConfettiController(
+      duration: new Duration(seconds: 4),
+    );
+
     final Commun commun = new Commun();
     commun.getAllAnimals(context).then((animals) {
       setState(() {
@@ -77,7 +83,16 @@ class ColorGameState extends State<ColorGame> {
     });
 
     initTts();
+ 
+
     super.initState();
+  }
+
+    @override
+  void dispose() {
+    // player.dispose();
+    // _controller.dispose();
+    super.dispose();
   }
 
   initTts() {
@@ -146,7 +161,11 @@ class ColorGameState extends State<ColorGame> {
     gItemHeight = itemHeight;
     gItemWidth = itemWidth;
     print(itemWidth / itemHeight);
-    return Scaffold(
+    return 
+    Stack(children: [
+
+
+    Scaffold(
       body: Container(
           // height: MediaQuery.of(context).size.height,
           decoration: BoxDecoration(
@@ -239,15 +258,44 @@ class ColorGameState extends State<ColorGame> {
           // ],
           // ),
           ),
-    );
+      
+    )    ,
+
+          
+      if (start)
+              Positioned(
+                top: 250,
+                left: MediaQuery.of(context).size.width / 2,
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height - 300,
+                child: ConfettiWidget(
+                  blastDirectionality: BlastDirectionality.explosive,
+                  confettiController: _controller,
+                  particleDrag: 0.05,
+                  emissionFrequency: 0.05,
+                  numberOfParticles: 60,
+                  gravity: 0.1,
+                  shouldLoop: false,
+                  colors: [
+                    Colors.green,
+                    Colors.red,
+                    Colors.yellow,
+                    Colors.blue,
+                    Colors.cyan,
+                    Colors.indigoAccent,
+                  ],
+                ),
+              ),
+              
+    ]
+    ,);;
   }
 
   void removeImage() {
     choicesDragShow.clear();
     setState(() {
       choicesDrag.removeLast();
-      if(choicesDrag.length>0)
-        choicesDragShow.add(choicesDrag.last);
+      if (choicesDrag.length > 0) choicesDragShow.add(choicesDrag.last);
     });
   }
 
@@ -286,11 +334,13 @@ class ColorGameState extends State<ColorGame> {
               ),
               feedback: Image.asset(
                 choices[emoji],
-                  height: gItemHeight,
+                height: gItemHeight,
                 width: gItemWidth,
               ),
-              childWhenDragging: 
-              Container(),
+              childWhenDragging: Container(),
+              onDraggableCanceled: (velocity,offset){
+                     plyr.play('audio/errorQuiz.mp3');
+              },
               // Image.asset(
               //   choices[emoji],
               //   height: 50,
@@ -301,9 +351,9 @@ class ColorGameState extends State<ColorGame> {
         );
       }).toList();
 
-          choicesDrag.shuffle();
-      
-              choicesDragShow.add(choicesDrag.last);
+      choicesDrag.shuffle();
+
+      choicesDragShow.add(choicesDrag.last);
     });
   }
 
@@ -329,8 +379,8 @@ class ColorGameState extends State<ColorGame> {
           return Container(
             // height: 80,
             // width: 200,
-             width: gItemWidth/1.2,
-                      height: gItemHeight/1.2,
+            width: gItemWidth / 1.2,
+            height: gItemHeight / 1.2,
             child:
                 //
                 InkWell(
@@ -339,20 +389,26 @@ class ColorGameState extends State<ColorGame> {
               },
               child: Stack(
                 children: [
-                  Positioned( 
-                      top:0,
-                      left:0,
-                      child: Image.asset(choices[emoji], color: Colors.brown, width: gItemWidth/1.2 +2,     height: gItemHeight/1.2 +2,),),
-                   Positioned( 
-                      top:2,
-                      left:2,
-                      child:ClipRect(
-                    child:Image.asset(
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    child: Image.asset(
                       choices[emoji],
-                      color: Color(0xFFf4bb80),
-                      width: gItemWidth/1.2 -2,
-                      height: gItemHeight/1.2 -2,
+                      color: Colors.brown,
+                      width: gItemWidth / 1.2 + 2,
+                      height: gItemHeight / 1.2 + 2,
                     ),
+                  ),
+                  Positioned(
+                    top: 2,
+                    left: 2,
+                    child: ClipRect(
+                      child: Image.asset(
+                        choices[emoji],
+                        color: Color(0xFFf4bb80),
+                        width: gItemWidth / 1.2 - 2,
+                        height: gItemHeight / 1.2 - 2,
+                      ),
                     ),
                     // child: BackdropFilter(
                     //   filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 0.0),
@@ -377,21 +433,36 @@ class ColorGameState extends State<ColorGame> {
           );
         }
       },
+      
       onWillAccept: (data) => data == emoji,
       onAccept: (data) {
+
         setState(() {
-                          _speak(getfilename(choices[emoji]));
+          _speak(getfilename(choices[emoji]));
 
           score[emoji] = true;
           removeImage();
 
           if (score.length == 4) {
-            newGame();
-          }
-          plyr.play('audio/su.mp3');
+              plyr.play('audio/final.mp3');
+              start = true;
+                  _controller.play();
+
+
+ Timer(Duration(seconds: 3), () => newGame());
+
+            // newGame();
+        
+
+          
+          }else
+          plyr.play('audio/fit.mp3');
         });
       },
-      onLeave: (data) {},
+      onLeave: (data) {
+
+      
+      },
     );
   }
 
@@ -401,6 +472,9 @@ class ColorGameState extends State<ColorGame> {
   }
 
   void newGame() {
+
+      start = false;
+
     plyr.play("audio/start.mp3");
     _animals.shuffle();
 

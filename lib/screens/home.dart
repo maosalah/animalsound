@@ -177,26 +177,26 @@ Future<bool> onWillPop() {
                           );
                         },
                       ),
-                      SizedBox(
-                        height: 40,
-                      ),
-                      FancyButton(
-                        child: Text("Animal Names",
-                            style: TextStyle(
-                                fontFamily: "Chlorinh",
-                                fontSize: 25,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white)),
-                        size: 80,
-                        color: Colors.green,
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => NameScreen()),
-                          );
-                        },
-                      ),
+                      // SizedBox(
+                      //   height: 40,
+                      // ),
+                      // FancyButton(
+                      //   child: Text("Animal Names",
+                      //       style: TextStyle(
+                      //           fontFamily: "Chlorinh",
+                      //           fontSize: 25,
+                      //           fontWeight: FontWeight.bold,
+                      //           color: Colors.white)),
+                      //   size: 80,
+                      //   color: Colors.green,
+                      //   onPressed: () {
+                      //     Navigator.push(
+                      //       context,
+                      //       MaterialPageRoute(
+                      //           builder: (context) => NameScreen()),
+                      //     );
+                      //   },
+                      // ),
                       SizedBox(
                         height: 40,
                       ),
@@ -251,7 +251,7 @@ Future<bool> onWillPop() {
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white)),
                         size: 85,
-                        color: Colors.orange,
+                        color: Colors.purple,
                         onPressed: () {
                           Navigator.push(
                             context,

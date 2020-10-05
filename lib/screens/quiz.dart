@@ -8,6 +8,7 @@ import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:confetti/confetti.dart';
 import 'package:flare_flutter/flare_controller.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ class QuizPage extends StatefulWidget {
 class _QuizPageState extends State<QuizPage> {
   final FlareControls controls = FlareControls();
   FlareCompletedCallback callback;
+  ConfettiController _controller;
 
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer();
@@ -127,10 +129,14 @@ class _QuizPageState extends State<QuizPage> {
       selectedAnimal = _animals[_random.nextInt(_animals.length)];
       _selectedAnimals.clear();
 
-      _selectedAnimals.add(selectedAnimal);
-      _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
-      _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
-      _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
+    _animals.shuffle();
+
+        selectedAnimal = _animals[0];
+
+        _selectedAnimals.add(selectedAnimal);
+        _selectedAnimals.add(_animals[1]);
+        _selectedAnimals.add(_animals[2]);
+        _selectedAnimals.add(_animals[3]);
       commun.shuffle(_selectedAnimals);
       color.clear();
       color.add(Colors.white38);
@@ -151,74 +157,85 @@ class _QuizPageState extends State<QuizPage> {
     commun.getAllAnimals(context).then((animals) {
       setState(() {
         _animals = animals;
-        selectedAnimal = _animals[_random.nextInt(_animals.length)];
+        _animals.shuffle();
 
+        selectedAnimal = _animals[0];
+ if (player != null) player.stop();
+    audioCache.play(selectedAnimal.sound).then((_player){
+      player = _player;
+    });
         _selectedAnimals.add(selectedAnimal);
-        _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
-        _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
-        _selectedAnimals.add(_animals[_random.nextInt(_animals.length)]);
+        _selectedAnimals.add(_animals[1]);
+        _selectedAnimals.add(_animals[2]);
+        _selectedAnimals.add(_animals[3]);
         commun.shuffle(_selectedAnimals);
       });
     });
-//     setState(()  {
 
-//        if (player != null) player.stop();
-//        if(selectedAnimal !=null)
-//                            audioCache.play(selectedAnimal.sound).then((_p){
-// player = _p;
-//                           });
-//    });
     color.add(Colors.white38);
     color.add(Colors.white38);
     color.add(Colors.white38);
     color.add(Colors.white38);
-
+    _controller = new ConfettiController(
+      duration: new Duration(seconds: 4),
+    );
+    
+ 
+  //  });
     super.initState();
   }
 
   @override
   void dispose() {
     player.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
   List<Widget> quizOption(List<Animal> _selectedAnimals) {
     List<Widget> options = [];
+    int rightValue = 0;
     // for (var item in _selectedAnimals) {
     for (var i = 0; i < _selectedAnimals.length; i++) {
+        if (_selectedAnimals[i].name == selectedAnimal.name) 
+          rightValue = i;
       options.add(
         Bounce(
           duration: Duration(milliseconds: 300),
           onPressed: () {
-              if (player != null) player.stop();
+            if (player != null) player.stop();
 
-            setState(()  {
+            setState(() {
               if (clickbale) {
                 clickbale = false;
                 if (_selectedAnimals[i].name == selectedAnimal.name) {
-              
                   color[i] = Colors.green;
                   start = true;
-                
+                  _controller.play();
+
                   switch (_random.nextInt(3)) {
                     case 0:
-                       audioCache.play("audio/4331.mp3");
+                      audioCache.play("audio/4331.mp3");
                       break;
                     case 1:
-                   audioCache.play("audio/4457.mp3");
+                      audioCache.play("audio/4457.mp3");
                       break;
                     case 2:
-                       audioCache.play("audio/success.mp3");
+                      audioCache.play("audio/success.mp3");
                       break;
                     case 3:
-                     audioCache.play("audio/2989.mp3");
+                      audioCache.play("audio/2989.mp3");
                       break;
                     default:
-                     audioCache.play("audio/success.mp3");
+                      audioCache.play("audio/success.mp3");
                   }
-    _playSuccessAnimation();
+                  _playSuccessAnimation();
                   Timer(Duration(seconds: 3), () => restart());
                 } else {
+                  // selectedAnimal
+
+                  color[rightValue] = Colors.green;
+
                   color[i] = Colors.red;
                   audioCache.play("audio/error.mp3");
                   Timer(Duration(seconds: 2), () => restart());
@@ -328,11 +345,17 @@ class _QuizPageState extends State<QuizPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         FancyButton(
-                          child: Icon(
-                            Icons.child_care,
-                            color: Colors.white,
-                          ),
-                          size: 30,
+                          child: Image.asset(
+                      "assets/speak.png",
+                      width: 40,
+                      color: Colors.white,
+                    ),
+                          
+                          // Icon(
+                          //   Icons.child_care,
+                          //   color: Colors.white,
+                          // ),
+                          size: 60,
                           color: Colors.red,
                           onPressed: () {
                             _speak(selectedAnimal.name);
@@ -376,18 +399,42 @@ class _QuizPageState extends State<QuizPage> {
             if (start)
               Positioned(
                 top: 250,
-                left: 0,
+                left: MediaQuery.of(context).size.width / 2,
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height - 300,
-                child: FlareActor(
-                  "assets/flr/explode.flr",
-                  alignment: Alignment.center,
-                  fit: BoxFit.contain,
-                  animation: "explode",
-                  controller: controls,
-                  callback: callback,
+                child: ConfettiWidget(
+                  blastDirectionality: BlastDirectionality.explosive,
+                  confettiController: _controller,
+                  particleDrag: 0.05,
+                  emissionFrequency: 0.05,
+                  numberOfParticles: 60,
+                  gravity: 0.1,
+                  shouldLoop: false,
+                  colors: [
+                    Colors.green,
+                    Colors.red,
+                    Colors.yellow,
+                    Colors.blue,
+                    Colors.cyan,
+                    Colors.indigoAccent,
+                  ],
                 ),
-              )
+              ),
+
+            // Positioned(
+            //   top: 250,
+            //   left: 0,
+            //   width: MediaQuery.of(context).size.width,
+            //   height: MediaQuery.of(context).size.height - 300,
+            //   child: FlareActor(
+            //     "assets/flr/explode.flr",
+            //     alignment: Alignment.center,
+            //     fit: BoxFit.contain,
+            //     animation: "explode",
+            //     controller: controls,
+            //     callback: callback,
+            //   ),
+            // )
           ],
         ),
       ),

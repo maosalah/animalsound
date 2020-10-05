@@ -1,10 +1,13 @@
 import 'dart:math';
 
 import 'package:animals_sounds/models/animals.dart';
+import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
+import 'package:animals_sounds/extention/string_extension.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 class AnimalList extends StatefulWidget {
   AnimalList(
@@ -28,6 +31,107 @@ class AnimalList extends StatefulWidget {
 }
 
 class _AnimalListState extends State<AnimalList> {
+
+  FlutterTts flutterTts = FlutterTts();
+  dynamic languages;
+  dynamic voices;
+  String language;
+  double volume = 1;
+  double pitch = 1.0;
+  double rate = 1;
+  TtsState ttsState = TtsState.stopped;
+  // bool speak= false;
+
+
+
+Future _speak(String name) async{
+    await flutterTts.setVolume(volume);
+    await flutterTts.setSpeechRate(rate);
+    await flutterTts.setPitch(pitch);
+    await flutterTts.setVoice("en-us-x-sfg#female_2-local");
+
+     if (name != null) {
+      if (name.isNotEmpty) {
+    var result = await flutterTts.speak(name);
+    if (result == 1) setState(() => ttsState = TtsState.playing);
+      }
+    }
+}
+
+Future _stop() async{
+    var result = await flutterTts.stop();
+    if (result == 1) setState(() => ttsState = TtsState.stopped);
+}
+
+
+
+
+  @override
+  void initState() {
+      
+ initTts();
+    super.initState();
+  }
+
+  initTts() {
+    flutterTts = FlutterTts();
+
+    _getLanguages();
+
+  _getVoices();
+    flutterTts.setStartHandler(() {
+      setState(() {
+        print("Playing");
+        ttsState = TtsState.playing;
+      });
+    });
+
+    flutterTts.setCompletionHandler(() {
+      setState(() {
+        print("Complete");
+        ttsState = TtsState.stopped;
+      });
+    });
+
+    flutterTts.setCancelHandler(() {
+      setState(() {
+        print("Cancel");
+        ttsState = TtsState.stopped;
+      });
+    });
+
+
+    flutterTts.setErrorHandler((msg) {
+      setState(() {
+        print("error: $msg");
+        ttsState = TtsState.stopped;
+      });
+    });
+  }
+
+  Future _getLanguages() async {
+    languages = await flutterTts.getLanguages;
+    if (languages != null) setState(() => languages);
+  }
+
+    Future _getVoices() async {
+    voices = await flutterTts.getVoices;
+    if (voices != null) setState(() => voices);
+  }
+
+
+  Future _getEngines() async {
+    var engines = await flutterTts.getEngines;
+    if (engines != null) {
+      for (dynamic engine in engines) {
+        print(engine);
+      }
+    }
+  }
+
+
+
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -44,6 +148,7 @@ class _AnimalListState extends State<AnimalList> {
       final maxWith = width / 3;
       final minWith = width / 3;
       final halfWith = (width / 2) - 50;
+      final halfHeight =halfWith * 1.5;
 
       final _firstWidth = random.nextInt(maxWith.floor()) + minWith;
       final _secWidth = width - _firstWidth;
@@ -57,6 +162,14 @@ class _AnimalListState extends State<AnimalList> {
               // if(widget.sound =="sound")
               //   widget.stopPlayer();
               // widget.player = await widget.audioCache.play(widget.animals[i].sound);
+
+              print("---------------");
+              print(widget.animals[i+1].sound);
+              print("---------------");
+
+                if(widget.sound=="speak")
+                       _speak(widget.animals[i].name);
+                      else
               widget.startPlay(widget.animals[i].sound);
               // audioCache.play(widget.animals[i].sound);
             },
@@ -77,12 +190,12 @@ class _AnimalListState extends State<AnimalList> {
                     Image.asset(
                       widget.animals[i].image,
                       width: halfWith,
-                      height: halfWith,
+                      height: halfHeight,
                     ),
                     Text(
-                      widget.animals[i].name,
+                      widget.animals[i].name.capitalize(),
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 18.0),
+                          fontWeight: FontWeight.bold, fontSize: 16.0),
                     ),
                   ],
                 ),
@@ -96,6 +209,9 @@ class _AnimalListState extends State<AnimalList> {
           Bounce(
             duration: Duration(milliseconds: 600),
             onPressed: () async {
+                      if(widget.sound=="speak")
+                       _speak(widget.animals[i+1].name);
+                      else
               widget.startPlay(widget.animals[i + 1].sound);
             },
             child: Container(
@@ -115,12 +231,13 @@ class _AnimalListState extends State<AnimalList> {
                     Image.asset(
                       widget.animals[i + 1].image,
                       width: halfWith,
-                      height: halfWith,
+                      height: halfHeight,
                     ),
                     Text(
-                      widget.animals[i + 1].name,
+              
+                      widget.animals[i + 1].name.capitalize(),
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 18.0),
+                          fontWeight: FontWeight.bold, fontSize: 16.0),
                     ),
                   ],
                 ),
