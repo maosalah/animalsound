@@ -1,11 +1,22 @@
 import 'package:animals_sounds/screens/puzzle.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
+import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
 class PuzzleLevel extends StatefulWidget {
-  PuzzleLevel({Key key}) : super(key: key);
-
+  PuzzleLevel(
+      {Key key,
+      this.mainAudioCache,
+      this.mainPlayer,
+      this.startPlayer,
+      this.stopPlayer})
+      : super(key: key);
+  final AudioPlayer mainPlayer;
+  final AudioCache mainAudioCache;
+  Function stopPlayer;
+  Function startPlayer;
   @override
   _PuzzleLevelState createState() => _PuzzleLevelState();
 }
@@ -14,7 +25,7 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
   @override
   Widget build(BuildContext context) {
     return Container(
-       child: Scaffold(
+      child: Scaffold(
         body: Center(
           child: Container(
               height: MediaQuery.of(context).size.height,
@@ -31,7 +42,7 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                   Row(
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
@@ -63,12 +74,25 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                               )),
                       FancyButton(
                         child: Icon(
-                          Icons.volume_off,
+                          (widget.mainPlayer.state.toString() ==
+                                  "AudioPlayerState.PLAYING")
+                              ? Icons.volume_up
+                              : Icons.volume_off,
                           color: Colors.white,
                         ),
                         size: 30,
                         color: Colors.blueGrey,
-                        onPressed: () {},
+                        onPressed: () {
+                          if (widget.mainPlayer.state.toString() ==
+                              "AudioPlayerState.PLAYING")
+                            widget.stopPlayer();
+                          else
+                            widget.startPlayer();
+
+                          setState(() {
+                            widget.mainPlayer.state = widget.mainPlayer.state;
+                          });
+                        },
                       ),
                     ],
                   ),
@@ -92,10 +116,17 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         size: 80,
                         color: Colors.red,
                         onPressed: () {
-                
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 2, rows: 2,)),
+                            MaterialPageRoute(
+                                builder: (context) => PuzzlePage(
+                                      cols: 2,
+                                      rows: 2,
+                                      mainAudioCache: widget.mainAudioCache,
+                                      mainPlayer: widget.mainPlayer,
+                                      startPlayer: widget.startPlayer,
+                                      stopPlayer: widget.stopPlayer,
+                                    )),
                           );
                         },
                       ),
@@ -112,10 +143,17 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         size: 80,
                         color: Colors.green,
                         onPressed: () {
-                  
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 2, rows: 3,)),
+                            MaterialPageRoute(
+                                builder: (context) => PuzzlePage(
+                                      cols: 2,
+                                      rows: 3,
+                                      mainAudioCache: widget.mainAudioCache,
+                                      mainPlayer: widget.mainPlayer,
+                                      startPlayer: widget.startPlayer,
+                                      stopPlayer: widget.stopPlayer,
+                                    )),
                           );
                         },
                       ),
@@ -132,10 +170,17 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         size: 85,
                         color: Colors.lightBlue,
                         onPressed: () {
-                        
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 3, rows: 3,)),
+                            MaterialPageRoute(
+                                builder: (context) => PuzzlePage(
+                                      cols: 3,
+                                      rows: 3,
+                                      mainAudioCache: widget.mainAudioCache,
+                                      mainPlayer: widget.mainPlayer,
+                                      startPlayer: widget.startPlayer,
+                                      stopPlayer: widget.stopPlayer,
+                                    )),
                           );
                         },
                       ),
@@ -152,16 +197,22 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         size: 85,
                         color: Colors.orange,
                         onPressed: () {
-
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => PuzzlePage(cols: 4, rows: 4,)),
+                            MaterialPageRoute(
+                                builder: (context) => PuzzlePage(
+                                      cols: 4,
+                                      rows: 4,
+                                      mainAudioCache: widget.mainAudioCache,
+                                      mainPlayer: widget.mainPlayer,
+                                      startPlayer: widget.startPlayer,
+                                      stopPlayer: widget.stopPlayer,
+                                    )),
                           );
 
                           // Navigator.of(context).pop();
                         },
                       ),
-               
                     ],
                   ),
                 ],

@@ -14,11 +14,24 @@ import 'package:animals_sounds/screens/widget/AnimatedBalloon.dart';
 int counter = 0;
 
 class PuzzlePage extends StatefulWidget {
-
-  final  rows;
-  final  cols;
+  final rows;
+  final cols;
   String number;
-  PuzzlePage({Key key, this.rows, this.cols}) : super(key: key);
+
+  final AudioPlayer mainPlayer;
+  final AudioCache mainAudioCache;
+  Function stopPlayer;
+  Function startPlayer;
+
+  PuzzlePage(
+      {Key key,
+      this.rows,
+      this.cols,
+      this.mainAudioCache,
+      this.mainPlayer,
+      this.startPlayer,
+      this.stopPlayer})
+      : super(key: key);
 
   @override
   _PuzzlePageState createState() => _PuzzlePageState();
@@ -32,13 +45,12 @@ class _PuzzlePageState extends State<PuzzlePage> {
   List<Animal> _animals = List<Animal>();
   Image _image;
   AudioCache audioCache = AudioCache();
-  AudioPlayer player = AudioPlayer();
+  AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
   List<Widget> pieces = [];
-AnimationController _controller;
+  AnimationController _controller;
 
   Future getImage() {
-
-      audioCache.play("audio/start.mp3");
+    audioCache.play("audio/start.mp3");
     final _random = new Random();
     _image = Image.asset(
         "assets/puzzle/i" + _random.nextInt(27).toString() + ".jpg");
@@ -113,22 +125,18 @@ AnimationController _controller;
             // color: Colors.grey,
             width: MediaQuery.of(context).size.width - 20,
             //  height:   277.44 - (92.48/3),
-            height:
-                imageHeight - (imageHeight / ((9))) - 15,
-            child: 
-            // Opacity(opacity: 0.4, child: _image),
-            
-            CustomPaint(
-            painter: ShapesPainter( 
+            height: imageHeight - (imageHeight / ((9))) - 15,
+            child:
+                // Opacity(opacity: 0.4, child: _image),
 
-               maxRow: widget.rows,
-               maxCol: widget.cols,
+                CustomPaint(
+              painter: ShapesPainter(
+                maxRow: widget.rows,
+                maxCol: widget.cols,
                 // progress:   _controller.value,
-
-                ),
-            child:Opacity(opacity: 0.4, child: _image),
-          ),
-            
+              ),
+              child: Opacity(opacity: 0.4, child: _image),
+            ),
           )));
       for (int x = 0; x < widget.rows; x++) {
         for (int y = 0; y < widget.cols; y++) {
@@ -189,7 +197,7 @@ AnimationController _controller;
     super.initState();
   }
 
- @override
+  @override
   void dispose() {
     player.dispose();
     super.dispose();
@@ -236,17 +244,27 @@ AnimationController _controller;
                                   fontFamily: "CrushShine",
                                   fontSize: 40,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black)
-
-                              )),
+                                  color: Colors.black))),
                       FancyButton(
                         child: Icon(
-                          Icons.volume_off,
+                          (widget.mainPlayer.state.toString() ==
+                                  "AudioPlayerState.PLAYING")
+                              ? Icons.volume_up
+                              : Icons.volume_off,
                           color: Colors.white,
                         ),
                         size: 30,
                         color: Colors.blueGrey,
-                        onPressed: () {},
+                        onPressed: () {
+                          if (widget.mainPlayer.state.toString() ==
+                              "AudioPlayerState.PLAYING")
+                            widget.stopPlayer();
+                          else
+                            widget.startPlayer();
+                          setState(() {
+                            widget.mainPlayer.state = widget.mainPlayer.state;
+                          });
+                        },
                       ),
                     ],
                   ),
@@ -283,7 +301,6 @@ Path getPiecePath(Size size, int row, int col, int maxRow, int maxCol) {
   final offsetX = col * width;
   final offsetY = row * height;
   final bumpSize = height / 4;
-  
 
   var path = Path();
   path.moveTo(offsetX, offsetY);
@@ -356,12 +373,11 @@ Path getPiecePath(Size size, int row, int col, int maxRow, int maxCol) {
 }
 
 class ShapesPainter extends CustomPainter {
-
   final int maxRow;
   final int maxCol;
 //  final double progress;
 
-  ShapesPainter( {this.maxRow, this.maxCol});
+  ShapesPainter({this.maxRow, this.maxCol});
 
 // this is the path used to clip the image and, then, to draw a border around it; here we actually draw the puzzle piece
 
@@ -373,17 +389,14 @@ class ShapesPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.0;
     for (var i = 0; i < maxRow; i++) {
-          for (var j = 0; j < maxCol; j++) {
-          canvas.drawPath(getPiecePath(size, i,j, maxRow, maxCol), paint);
+      for (var j = 0; j < maxCol; j++) {
+        canvas.drawPath(getPiecePath(size, i, j, maxRow, maxCol), paint);
+      }
     }
-     }
-
   }
 
   @override
   bool shouldRepaint(CustomPainter oldDelegate) {
     return true;
   }
-
-
 }

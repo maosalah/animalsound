@@ -8,6 +8,7 @@ import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -15,8 +16,17 @@ import 'package:flutter_tts/flutter_tts.dart';
 AudioCache plyr = AudioCache();
 
 class ColorGame extends StatefulWidget {
-  ColorGame({Key key}) : super(key: key);
-
+  ColorGame(
+      {Key key,
+      this.mainAudioCache,
+      this.mainPlayer,
+      this.startPlayer,
+      this.stopPlayer})
+      : super(key: key);
+  final AudioPlayer mainPlayer;
+  final AudioCache mainAudioCache;
+  Function stopPlayer;
+  Function startPlayer;
   createState() => ColorGameState();
 }
 
@@ -35,7 +45,8 @@ class ColorGameState extends State<ColorGame> {
   ConfettiController _controller;
   double gItemHeight = 0;
   double gItemWidth = 0;
-  bool start= false;
+  bool start = false;
+
   /// Choices for game
   final Map choices = {};
   List<Widget> choicesDrag = [];
@@ -63,7 +74,7 @@ class ColorGameState extends State<ColorGame> {
 
   @override
   void initState() {
-           _controller = new ConfettiController(
+    _controller = new ConfettiController(
       duration: new Duration(seconds: 4),
     );
 
@@ -83,12 +94,11 @@ class ColorGameState extends State<ColorGame> {
     });
 
     initTts();
- 
 
     super.initState();
   }
 
-    @override
+  @override
   void dispose() {
     // player.dispose();
     // _controller.dispose();
@@ -161,134 +171,143 @@ class ColorGameState extends State<ColorGame> {
     gItemHeight = itemHeight;
     gItemWidth = itemWidth;
     print(itemWidth / itemHeight);
-    return 
-    Stack(children: [
+    return Stack(
+      children: [
+        Scaffold(
+          body: Container(
+              // height: MediaQuery.of(context).size.height,
+              decoration: BoxDecoration(
+                //  border: Border.all(color: Colors.blueAccent)),
+                // border: Border.all(color: Colors.blueAccent)),
+                image: DecorationImage(
+                  image: AssetImage("assets/2697.jpg"),
+                  fit: BoxFit.cover,
+                ),
+              ),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    // top: 20,
+                    // left: 0,
+                    width: MediaQuery.of(context).size.width,
+                    height: 100,
+                    child: Container(
+                      height: 100,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          FancyButton(
+                            child: Icon(
+                              Icons.arrow_back_ios,
+                              color: Colors.white,
+                            ),
+                            size: 30,
+                            color: Colors.red,
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                          ),
+                          Center(
+                              child: ShadowText("Drag Game",
+                                  style: TextStyle(
+                                      fontFamily: "Chlorinh",
+                                      fontSize: 40,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black))),
+                          FancyButton(
+                            child: Icon(
+                              (widget.mainPlayer.state.toString() ==
+                                      "AudioPlayerState.PLAYING")
+                                  ? Icons.volume_up
+                                  : Icons.volume_off,
+                              color: Colors.white,
+                            ),
+                            size: 30,
+                            color: Colors.blueGrey,
+                            onPressed: () {
+                              if (widget.mainPlayer.state.toString() ==
+                                  "AudioPlayerState.PLAYING")
+                                widget.stopPlayer();
+                              else
+                                widget.startPlayer();
 
+                              setState(() {
+                                widget.mainPlayer.state =
+                                    widget.mainPlayer.state;
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    // padding: const EdgeInsets.all(20),
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            fit: FlexFit.tight,
 
-    Scaffold(
-      body: Container(
-          // height: MediaQuery.of(context).size.height,
-          decoration: BoxDecoration(
-            //  border: Border.all(color: Colors.blueAccent)),
-            // border: Border.all(color: Colors.blueAccent)),
-            image: DecorationImage(
-              image: AssetImage("assets/2697.jpg"),
-              fit: BoxFit.cover,
+                            // flex: Flex,
+                            child: Container(
+                              height: 500,
+                              child: GridView.count(
+                                  childAspectRatio: (itemWidth / itemHeight),
+                                  shrinkWrap: true,
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: 20,
+                                  mainAxisSpacing: 20,
+                                  children: choicesOptions),
+                            ),
+                          ),
+                          Flexible(
+                            //  fit: FlexFit.tight,
+                            child: Stack(children: choicesDragShow),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              )
+              // ],
+              // ),
+              ),
+        ),
+        if (start)
+          Positioned(
+            top: 250,
+            left: MediaQuery.of(context).size.width / 2,
+            width: MediaQuery.of(context).size.width,
+            height: MediaQuery.of(context).size.height - 300,
+            child: ConfettiWidget(
+              blastDirectionality: BlastDirectionality.explosive,
+              confettiController: _controller,
+              particleDrag: 0.05,
+              emissionFrequency: 0.05,
+              numberOfParticles: 60,
+              gravity: 0.1,
+              shouldLoop: false,
+              colors: [
+                Colors.green,
+                Colors.red,
+                Colors.yellow,
+                Colors.blue,
+                Colors.cyan,
+                Colors.indigoAccent,
+              ],
             ),
           ),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 20,
-              ),
-              Container(
-                // top: 20,
-                // left: 0,
-                width: MediaQuery.of(context).size.width,
-                height: 100,
-                child: Container(
-                  height: 100,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      FancyButton(
-                        child: Icon(
-                          Icons.arrow_back_ios,
-                          color: Colors.white,
-                        ),
-                        size: 30,
-                        color: Colors.red,
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                      ),
-                      Center(
-                          child: ShadowText("Drag Game",
-                              style: TextStyle(
-                                  fontFamily: "Chlorinh",
-                                  fontSize: 40,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black))),
-                      FancyButton(
-                        child: Icon(
-                          Icons.volume_off,
-                          color: Colors.white,
-                        ),
-                        size: 30,
-                        color: Colors.blueGrey,
-                        onPressed: () {},
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                // padding: const EdgeInsets.all(20),
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Flexible(
-                        fit: FlexFit.tight,
-
-                        // flex: Flex,
-                        child: Container(
-                          height: 500,
-                          child: GridView.count(
-                              childAspectRatio: (itemWidth / itemHeight),
-                              shrinkWrap: true,
-                              crossAxisCount: 2,
-                              crossAxisSpacing: 20,
-                              mainAxisSpacing: 20,
-                              children: choicesOptions),
-                        ),
-                      ),
-                      Flexible(
-                        //  fit: FlexFit.tight,
-                        child: Stack(children: choicesDragShow),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          )
-          // ],
-          // ),
-          ),
-      
-    )    ,
-
-          
-      if (start)
-              Positioned(
-                top: 250,
-                left: MediaQuery.of(context).size.width / 2,
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height - 300,
-                child: ConfettiWidget(
-                  blastDirectionality: BlastDirectionality.explosive,
-                  confettiController: _controller,
-                  particleDrag: 0.05,
-                  emissionFrequency: 0.05,
-                  numberOfParticles: 60,
-                  gravity: 0.1,
-                  shouldLoop: false,
-                  colors: [
-                    Colors.green,
-                    Colors.red,
-                    Colors.yellow,
-                    Colors.blue,
-                    Colors.cyan,
-                    Colors.indigoAccent,
-                  ],
-                ),
-              ),
-              
-    ]
-    ,);;
+      ],
+    );
+    ;
   }
 
   void removeImage() {
@@ -338,8 +357,8 @@ class ColorGameState extends State<ColorGame> {
                 width: gItemWidth,
               ),
               childWhenDragging: Container(),
-              onDraggableCanceled: (velocity,offset){
-                     plyr.play('audio/errorQuiz.mp3');
+              onDraggableCanceled: (velocity, offset) {
+                plyr.play('audio/errorQuiz.mp3');
               },
               // Image.asset(
               //   choices[emoji],
@@ -433,10 +452,8 @@ class ColorGameState extends State<ColorGame> {
           );
         }
       },
-      
       onWillAccept: (data) => data == emoji,
       onAccept: (data) {
-
         setState(() {
           _speak(getfilename(choices[emoji]));
 
@@ -444,25 +461,19 @@ class ColorGameState extends State<ColorGame> {
           removeImage();
 
           if (score.length == 4) {
-              plyr.play('audio/final.mp3');
-              start = true;
-                  _controller.play();
+            plyr.play('audio/final.mp3');
+            start = true;
+            _controller.play();
 
-
- Timer(Duration(seconds: 3), () => newGame());
+            Timer(Duration(seconds: 3), () => newGame());
 
             // newGame();
-        
 
-          
-          }else
-          plyr.play('audio/fit.mp3');
+          } else
+            plyr.play('audio/fit.mp3');
         });
       },
-      onLeave: (data) {
-
-      
-      },
+      onLeave: (data) {},
     );
   }
 
@@ -472,8 +483,7 @@ class ColorGameState extends State<ColorGame> {
   }
 
   void newGame() {
-
-      start = false;
+    start = false;
 
     plyr.play("audio/start.mp3");
     _animals.shuffle();

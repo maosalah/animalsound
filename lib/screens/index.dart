@@ -11,14 +11,23 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
 class Index extends StatefulWidget {
-  Index({Key key}) : super(key: key);
-
+  Index(
+      {Key key,
+      this.mainAudioCache,
+      this.mainPlayer,
+      this.startPlayer,
+      this.stopPlayer})
+      : super(key: key);
+  final AudioPlayer mainPlayer;
+  final AudioCache mainAudioCache;
+  Function stopPlayer;
+  Function startPlayer;
   @override
   _IndexState createState() => _IndexState();
 }
 
 class _IndexState extends State<Index> {
-      List allWidgets = new List<Widget>();
+  List allWidgets = new List<Widget>();
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
   bool speak = false;
@@ -32,10 +41,7 @@ class _IndexState extends State<Index> {
         _animals = animals;
         _animalsPages();
       });
-
-
     });
-
 
     super.initState();
   }
@@ -45,8 +51,6 @@ class _IndexState extends State<Index> {
     player.dispose();
     super.dispose();
   }
-
-  
 
   @override
   Widget build(BuildContext context) {
@@ -93,12 +97,25 @@ class _IndexState extends State<Index> {
                               color: Colors.black))),
                   FancyButton(
                     child: Icon(
-                      Icons.volume_off,
+                      (widget.mainPlayer.state.toString() ==
+                              "AudioPlayerState.PLAYING")
+                          ? Icons.volume_up
+                          : Icons.volume_off,
                       color: Colors.white,
                     ),
                     size: 30,
                     color: Colors.blueGrey,
-                    onPressed: () {},
+                    onPressed: () {
+                      if (widget.mainPlayer.state.toString() ==
+                          "AudioPlayerState.PLAYING")
+                        widget.stopPlayer();
+                      else
+                        widget.startPlayer();
+
+                      setState(() {
+                        widget.mainPlayer.state = widget.mainPlayer.state;
+                      });
+                    },
                   ),
                 ],
               ),
@@ -141,7 +158,7 @@ class _IndexState extends State<Index> {
                     //   color: Colors.white,
                     // ),
                     size: 40,
-                    color: speak?Colors.purpleAccent:Colors.purple,
+                    color: speak ? Colors.purpleAccent : Colors.purple,
                     onPressed: () {
                       setState(() {
                         speak = !speak;
@@ -172,7 +189,6 @@ class _IndexState extends State<Index> {
     // widgets.add(Text("aaaa"));
     final pageCount = _animals.length / countPerPage;
 
-
     for (var i = 0; i < pageCount.ceil(); i++) {
       // _animalsPart.clear();
       List<Animal> _animalsPart = List<Animal>();
@@ -183,22 +199,19 @@ class _IndexState extends State<Index> {
 
       final AnimalList _animalList = new AnimalList(
         animals: _animalsPart,
-        sound: speak?"speak":"sound",
+        sound: speak ? "speak" : "sound",
         player: this.player,
         audioCache: this.audioCache,
         stopPlayer: this.stopPlayer,
         startPlay: this.startPlay,
       );
 
-        
-  
       widgets.add(_animalList);
-        
     }
 
-      setState(() {
-        allWidgets = widgets;
-      });
+    setState(() {
+      allWidgets = widgets;
+    });
 
     // return widgets;
   }

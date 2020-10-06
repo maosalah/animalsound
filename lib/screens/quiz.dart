@@ -17,6 +17,18 @@ import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 class QuizPage extends StatefulWidget {
+  QuizPage(
+      {Key key,
+      this.mainAudioCache,
+      this.mainPlayer,
+      this.startPlayer,
+      this.stopPlayer})
+      : super(key: key);
+  final AudioPlayer mainPlayer;
+  final AudioCache mainAudioCache;
+  Function stopPlayer;
+  Function startPlayer;
+
   @override
   _QuizPageState createState() => _QuizPageState();
 }
@@ -27,7 +39,7 @@ class _QuizPageState extends State<QuizPage> {
   ConfettiController _controller;
 
   AudioCache audioCache = AudioCache();
-  AudioPlayer player = AudioPlayer();
+  AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
   List<Animal> _animals = List<Animal>();
   List<Animal> _selectedAnimals = List<Animal>();
   Animal selectedAnimal = new Animal();
@@ -129,14 +141,14 @@ class _QuizPageState extends State<QuizPage> {
       selectedAnimal = _animals[_random.nextInt(_animals.length)];
       _selectedAnimals.clear();
 
-    _animals.shuffle();
+      _animals.shuffle();
 
-        selectedAnimal = _animals[0];
+      selectedAnimal = _animals[0];
 
-        _selectedAnimals.add(selectedAnimal);
-        _selectedAnimals.add(_animals[1]);
-        _selectedAnimals.add(_animals[2]);
-        _selectedAnimals.add(_animals[3]);
+      _selectedAnimals.add(selectedAnimal);
+      _selectedAnimals.add(_animals[1]);
+      _selectedAnimals.add(_animals[2]);
+      _selectedAnimals.add(_animals[3]);
       commun.shuffle(_selectedAnimals);
       color.clear();
       color.add(Colors.white38);
@@ -160,10 +172,10 @@ class _QuizPageState extends State<QuizPage> {
         _animals.shuffle();
 
         selectedAnimal = _animals[0];
- if (player != null) player.stop();
-    audioCache.play(selectedAnimal.sound).then((_player){
-      player = _player;
-    });
+        if (player != null) player.stop();
+        audioCache.play(selectedAnimal.sound).then((_player) {
+          player = _player;
+        });
         _selectedAnimals.add(selectedAnimal);
         _selectedAnimals.add(_animals[1]);
         _selectedAnimals.add(_animals[2]);
@@ -179,9 +191,8 @@ class _QuizPageState extends State<QuizPage> {
     _controller = new ConfettiController(
       duration: new Duration(seconds: 4),
     );
-    
- 
-  //  });
+
+    //  });
     super.initState();
   }
 
@@ -197,8 +208,7 @@ class _QuizPageState extends State<QuizPage> {
     int rightValue = 0;
     // for (var item in _selectedAnimals) {
     for (var i = 0; i < _selectedAnimals.length; i++) {
-        if (_selectedAnimals[i].name == selectedAnimal.name) 
-          rightValue = i;
+      if (_selectedAnimals[i].name == selectedAnimal.name) rightValue = i;
       options.add(
         Bounce(
           duration: Duration(milliseconds: 300),
@@ -305,12 +315,25 @@ class _QuizPageState extends State<QuizPage> {
                                 color: Colors.black))),
                     FancyButton(
                       child: Icon(
-                        Icons.volume_off,
+                        (widget.mainPlayer.state.toString() ==
+                                "AudioPlayerState.PLAYING")
+                            ? Icons.volume_up
+                            : Icons.volume_off,
                         color: Colors.white,
                       ),
                       size: 30,
                       color: Colors.blueGrey,
-                      onPressed: () {},
+                      onPressed: () {
+                        if (widget.mainPlayer.state.toString() ==
+                            "AudioPlayerState.PLAYING")
+                          widget.stopPlayer();
+                        else
+                          widget.startPlayer();
+
+                        setState(() {
+                          widget.mainPlayer.state = widget.mainPlayer.state;
+                        });
+                      },
                     ),
                   ],
                 ),
@@ -346,11 +369,11 @@ class _QuizPageState extends State<QuizPage> {
                       children: [
                         FancyButton(
                           child: Image.asset(
-                      "assets/speak.png",
-                      width: 40,
-                      color: Colors.white,
-                    ),
-                          
+                            "assets/speak.png",
+                            width: 40,
+                            color: Colors.white,
+                          ),
+
                           // Icon(
                           //   Icons.child_care,
                           //   color: Colors.white,

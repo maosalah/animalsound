@@ -33,12 +33,13 @@ class _HomeScreenState extends State<HomeScreen> {
     childDirected: true,
     nonPersonalizedAds: true,
   );
-  AudioCache audioCache = AudioCache();
-  AudioPlayer player = AudioPlayer();
+  static AudioPlayer player = AudioPlayer();
+  AudioCache audioCache = AudioCache(fixedPlayer: player);
 
   void _playFile() async {
     player =
-        await audioCache.play('audio/background.mp3'); // assign player here
+        await audioCache.loop('audio/background.mp3'); // assign player here
+    player.setVolume(0.05);
   }
 
   void _stopFile() {
@@ -76,13 +77,11 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  DateTime currentBackPressTime;
 
-DateTime currentBackPressTime;
-
-
-Future<bool> onWillPop() {
+  Future<bool> onWillPop() {
     DateTime now = DateTime.now();
-    if (currentBackPressTime == null || 
+    if (currentBackPressTime == null ||
         now.difference(currentBackPressTime) > Duration(seconds: 2)) {
       currentBackPressTime = now;
       Fluttertoast.showToast(msg: "Swipe again to exit");
@@ -94,7 +93,8 @@ Future<bool> onWillPop() {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: onWillPop,// () async => Navigator.of(context).userGestureInProgress,
+      onWillPop:
+          onWillPop, // () async => Navigator.of(context).userGestureInProgress,
       child: Scaffold(
         body: Center(
           child: Container(
@@ -118,45 +118,72 @@ Future<bool> onWillPop() {
                     children: [
                       FancyButton(
                         child: Icon(
-                          Icons.volume_mute,
+                          (player.state.toString() ==
+                                  "AudioPlayerState.PLAYING")
+                              ? Icons.volume_up
+                              : Icons.volume_off,
                           color: Colors.white,
                         ),
                         size: 30,
                         color: Colors.blueGrey,
                         onPressed: () {
-                          _playFile();
+                          if (player.state.toString() ==
+                              "AudioPlayerState.PLAYING")
+                            _stopFile();
+                          else
+                            _playFile();
                         },
                       ),
-                      FancyButton(
-                        child: Icon(
-                          Icons.settings,
-                          color: Colors.white,
-                        ),
-                        size: 30,
-                        color: Colors.blueGrey,
-                        onPressed: () {
-                   
-                        },
-                      ),
-                      FancyButton(
-                        child: Icon(
-                          Icons.volume_off,
-                          color: Colors.white,
-                        ),
-                        size: 30,
-                        color: Colors.blueGrey,
-                        onPressed: () {
-                          _stopFile();
-                        },
-                      ),
+                      // FancyButton(
+                      //   child: Icon(
+                      //     Icons.settings,
+                      //     color: Colors.white,
+                      //   ),
+                      //   size: 30,
+                      //   color: Colors.blueGrey,
+                      //   onPressed: () {
+
+                      //   },
+                      // ),
+                      // FancyButton(
+                      //   child: Icon(
+                      //     Icons.volume_off,
+                      //     color: Colors.white,
+                      //   ),
+                      //   size: 30,
+                      //   color: Colors.blueGrey,
+                      //   onPressed: () {
+                      //     _stopFile();
+                      //   },
+                      // ),
                     ],
                   ),
-                  ShadowText("Animals",
-                      style: TextStyle(
-                          fontFamily: "CrushShine",
-                          fontSize: 60,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.lightGreen)),
+                  Column(children: [
+                  ShadowText(
+                    "Animals",
+                    style: TextStyle(
+                        fontFamily: "CrushShine",
+                        fontSize: 50,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.lightGreen),
+                  ),
+                  ShadowText(
+                    "Sound",
+                    style: TextStyle(
+                        fontFamily: "CrushShine",
+                        fontSize: 50,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.pink),
+                  ),
+                  ],),
+                  //           ShadowText(
+                  //   "Sounds",
+                  //   style: TextStyle(
+                  //       fontFamily: "CrushShine",
+                  //       fontSize: 60,
+                  //       fontWeight: FontWeight.bold,
+                  //       color: Colors.lightGreen),
+                  // ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -173,7 +200,13 @@ Future<bool> onWillPop() {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => Index()),
+                            MaterialPageRoute(
+                                builder: (context) => Index(
+                                      mainAudioCache: audioCache,
+                                      mainPlayer: player,
+                                      startPlayer: _playFile,
+                                      stopPlayer: _stopFile,
+                                    )),
                           );
                         },
                       ),
@@ -213,7 +246,12 @@ Future<bool> onWillPop() {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => PuzzleLevel()),
+                                builder: (context) => PuzzleLevel(
+                                      mainAudioCache: audioCache,
+                                      mainPlayer: player,
+                                      startPlayer: _playFile,
+                                      stopPlayer: _stopFile,
+                                    )),
                           );
 
                           // Navigator.of(context).pop();
@@ -234,13 +272,18 @@ Future<bool> onWillPop() {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => QuizPage()),
+                            MaterialPageRoute(
+                                builder: (context) => QuizPage(
+                                      mainAudioCache: audioCache,
+                                      mainPlayer: player,
+                                      startPlayer: _playFile,
+                                      stopPlayer: _stopFile,
+                                    )),
                           );
-
                         },
                       ),
 
-                               SizedBox(
+                      SizedBox(
                         height: 40,
                       ),
                       FancyButton(
@@ -255,14 +298,16 @@ Future<bool> onWillPop() {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => ColorGame()),
+                            MaterialPageRoute(
+                                builder: (context) => ColorGame(
+                                      mainAudioCache: audioCache,
+                                      mainPlayer: player,
+                                      startPlayer: _playFile,
+                                      stopPlayer: _stopFile,
+                                    )),
                           );
-
                         },
                       ),
-               
-
-               
                     ],
                   ),
                 ],
