@@ -1,4 +1,4 @@
-package com.example.animals_sounds
+package com.dyworx.animals_sounds
 
 import io.flutter.embedding.android.FlutterActivity
 
