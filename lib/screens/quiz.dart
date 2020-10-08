@@ -9,13 +9,13 @@ import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:confetti/confetti.dart';
-import 'package:flare_flutter/flare_controller.dart';
 import 'package:flare_flutter/flare_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
 import 'package:flare_flutter/flare_actor.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+// ignore: must_be_immutable
 class QuizPage extends StatefulWidget {
   QuizPage(
       {Key key,
@@ -72,10 +72,6 @@ class _QuizPageState extends State<QuizPage> {
     }
   }
 
-  Future _stop() async {
-    var result = await flutterTts.stop();
-    if (result == 1) setState(() => ttsState = TtsState.stopped);
-  }
 
   initTts() {
     flutterTts = FlutterTts();
@@ -122,14 +118,6 @@ class _QuizPageState extends State<QuizPage> {
     if (voices != null) setState(() => voices);
   }
 
-  Future _getEngines() async {
-    var engines = await flutterTts.getEngines;
-    if (engines != null) {
-      for (dynamic engine in engines) {
-        print(engine);
-      }
-    }
-  }
 
   void _playSuccessAnimation() {
     // Use the controls to trigger an animation.

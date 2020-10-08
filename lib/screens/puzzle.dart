@@ -1,7 +1,7 @@
 import 'dart:async';
 import "dart:math";
 
-import 'package:animals_sounds/models/animals.dart';
+
 import 'package:animals_sounds/screens/widget/PuzzlePiece.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
@@ -42,14 +42,12 @@ var key = Explode.getKey();
 class _PuzzlePageState extends State<PuzzlePage> {
   List<Widget> ballonAnimations = [];
 
-  List<Animal> _animals = List<Animal>();
   Image _image;
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
   List<Widget> pieces = [];
-  AnimationController _controller;
 
-  Future getImage() {
+ getImage() {
     audioCache.play("audio/start.mp3");
     final _random = new Random();
     _image = Image.asset(
@@ -58,7 +56,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
     splitImage(_image);
   }
 
-  Widget getballons() {
+ getballons() {
     final _random = new Random();
 
     final width = MediaQuery.of(context).size.width;
@@ -110,22 +108,39 @@ class _PuzzlePageState extends State<PuzzlePage> {
           MediaQuery.of(context).size.width /
           imageSize.width;
 
+     final widg = MediaQuery.of(context).size.width ;
+
       pieces = [];
       setState(() {
         counter = 0;
       });
-      pieces.add(Positioned(
+
+
+
+print("---++++++++++---___---___---___---___---___---___");
+print(widg);
+print("---++++++++++---___---___---___---___---___---___");
+
+      pieces.add(
+        Positioned(
           top: 0,
           left: 0,
           child: Container(
-            margin: const EdgeInsets.all(10.0),
+             margin: const EdgeInsets.all(15.0),
+            // margin: const EdgeInsets.all(10.0),
             // padding: const EdgeInsets.all(40.0),
             decoration: BoxDecoration(
-                border: Border.all(color: Colors.white, width: 5)),
+                border: Border.all(color: Colors.red, width: 5)),
             // color: Colors.grey,
-            width: MediaQuery.of(context).size.width - 20,
-            //  height:   277.44 - (92.48/3),
-            height: imageHeight - (imageHeight / ((9))) - 15,
+            // width: MediaQuery.of(context).size.width - 20,
+            // //  height:   277.44 - (92.48/3),
+            // height: imageHeight - (imageHeight / ((9))) - 15,
+
+            width: widg,
+            // height: (MediaQuery.of(context).size.height) *
+            //     MediaQuery.of(context).size.width /
+            //     imageSize.width,
+
             child:
                 // Opacity(opacity: 0.4, child: _image),
 
@@ -137,7 +152,9 @@ class _PuzzlePageState extends State<PuzzlePage> {
               ),
               child: Opacity(opacity: 0.4, child: _image),
             ),
-          )));
+          ),
+        ),
+      );
       for (int x = 0; x < widget.rows; x++) {
         for (int y = 0; y < widget.cols; y++) {
           setState(() {

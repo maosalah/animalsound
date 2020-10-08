@@ -15,6 +15,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 AudioCache plyr = AudioCache();
 
+// ignore: must_be_immutable
 class ColorGame extends StatefulWidget {
   ColorGame(
       {Key key,
@@ -67,10 +68,10 @@ class ColorGameState extends State<ColorGame> {
     }
   }
 
-  Future _stop() async {
-    var result = await flutterTts.stop();
-    if (result == 1) setState(() => ttsState = TtsState.stopped);
-  }
+  // Future _stop() async {
+  //   var result = await flutterTts.stop();
+  //   if (result == 1) setState(() => ttsState = TtsState.stopped);
+  // }
 
   @override
   void initState() {
@@ -150,14 +151,14 @@ class ColorGameState extends State<ColorGame> {
     if (voices != null) setState(() => voices);
   }
 
-  Future _getEngines() async {
-    var engines = await flutterTts.getEngines;
-    if (engines != null) {
-      for (dynamic engine in engines) {
-        print(engine);
-      }
-    }
-  }
+  // Future _getEngines() async {
+  //   var engines = await flutterTts.getEngines;
+  //   if (engines != null) {
+  //     for (dynamic engine in engines) {
+  //       print(engine);
+  //     }
+  //   }
+  // }
 
   // Random seed to shuffle order of items.
   int seed = 0;
@@ -307,7 +308,7 @@ class ColorGameState extends State<ColorGame> {
           ),
       ],
     );
-    ;
+    
   }
 
   void removeImage() {
@@ -318,7 +319,8 @@ class ColorGameState extends State<ColorGame> {
     });
   }
 
-  List<Widget> _getoptionList() {
+  // ignore: missing_return
+   _getoptionList() {
     setState(() {
       choicesOptions.clear();
       choicesOptions = choices.keys
@@ -328,7 +330,7 @@ class ColorGameState extends State<ColorGame> {
     });
   }
 
-  List<Widget> _dragableList() {
+   _dragableList() {
     setState(() {
       choicesDrag.clear();
       choicesDrag = choices.keys.map((emoji) {

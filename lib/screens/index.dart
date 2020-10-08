@@ -1,5 +1,4 @@
-import 'dart:collection';
-import 'dart:convert';
+
 
 import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
@@ -10,6 +9,7 @@ import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
+// ignore: must_be_immutable
 class Index extends StatefulWidget {
   Index(
       {Key key,
@@ -162,6 +162,7 @@ class _IndexState extends State<Index> {
                     onPressed: () {
                       setState(() {
                         speak = !speak;
+                        stopPlayer();
                         _animalsPages();
                       });
                     },
@@ -182,7 +183,7 @@ class _IndexState extends State<Index> {
     );
   }
 
-  List<Widget> _animalsPages() {
+ _animalsPages() {
     // print(animals);
     final countPerPage = 4;
     List widgets = new List<Widget>();

@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:animals_sounds/models/animals.dart';
 import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_bounce/flutter_bounce.dart';
 import 'package:animals_sounds/extention/string_extension.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+// ignore: must_be_immutable
 class AnimalList extends StatefulWidget {
   AnimalList(
       {Key key,
@@ -58,10 +58,6 @@ Future _speak(String name) async{
     }
 }
 
-Future _stop() async{
-    var result = await flutterTts.stop();
-    if (result == 1) setState(() => ttsState = TtsState.stopped);
-}
 
 
 
@@ -120,14 +116,6 @@ Future _stop() async{
   }
 
 
-  Future _getEngines() async {
-    var engines = await flutterTts.getEngines;
-    if (engines != null) {
-      for (dynamic engine in engines) {
-        print(engine);
-      }
-    }
-  }
 
 
 
@@ -143,15 +131,10 @@ Future _stop() async{
     List<Widget> list = new List();
 
     for (var i = 0; i < widget.animals.length; i += 2) {
-      Random random = new Random();
       final width = MediaQuery.of(context).size.width - 40.5;
-      final maxWith = width / 3;
-      final minWith = width / 3;
       final halfWith = (width / 2) - 50;
       final halfHeight =halfWith * 1.5;
 
-      final _firstWidth = random.nextInt(maxWith.floor()) + minWith;
-      final _secWidth = width - _firstWidth;
 
       list.add(Row(
         children: [

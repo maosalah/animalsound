@@ -25,11 +25,7 @@ class _AnimatedBalloonState extends State<AnimatedBalloon>
   AudioPlayer player = AudioPlayer();
   AnimationController _controller;
   Animation<double> _animationFloatUp;
-  Animation<double> _animationGrowSize;
 
-  double _balloonHeight;
-  double _balloonWidth;
-  double _balloonLeftLocation = 0.0;
   double _balloonBottomLocation;
   
   @override
@@ -44,10 +40,7 @@ class _AnimatedBalloonState extends State<AnimatedBalloon>
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    _balloonHeight = MediaQuery.of(context).size.height / 2;
-    _balloonWidth = MediaQuery.of(context).size.height / 3;
     _balloonBottomLocation = MediaQuery.of(context).size.height + widget.top;
-    _balloonLeftLocation = MediaQuery.of(context).size.width;
 
     _animationFloatUp =
         Tween(begin: _balloonBottomLocation, end: -600.0).animate(
@@ -64,9 +57,6 @@ class _AnimatedBalloonState extends State<AnimatedBalloon>
     }
   }
 
-  void _playSuccessAnimation() {
-    controls.play("pop");
-  }
 
   @override
   void dispose() {

@@ -1,8 +1,8 @@
 import 'package:animals_sounds/adManager.dart';
+import 'package:animals_sounds/globals/bgm.dart';
 import 'package:animals_sounds/screens/draggame.dart';
 import 'package:animals_sounds/screens/index.dart';
-import 'package:animals_sounds/screens/name.dart';
-import 'package:animals_sounds/screens/puzzle.dart';
+
 import 'package:animals_sounds/screens/puzzleLevel.dart';
 import 'package:animals_sounds/screens/quiz.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
@@ -10,7 +10,7 @@ import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
+
 import 'package:wakelock/wakelock.dart';
 
 import 'package:firebase_admob/firebase_admob.dart';
@@ -50,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   BannerAd createBannerAd() {
     return BannerAd(
-      adUnitId: BannerAd.testAdUnitId,
+      adUnitId: "ca-app-pub-5934713698863992/5199014923",
       size: AdSize.banner,
       targetingInfo: targetingInfo,
       listener: (MobileAdEvent event) {
@@ -61,12 +61,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    FirebaseAdMob.instance.initialize(appId: AdManager.appId);
+    FirebaseAdMob.instance.initialize(appId: "ca-app-pub-5934713698863992~6512096595");
     Wakelock.enable();
 
     _bannerAd = createBannerAd()
       ..load()
       ..show();
+
+      BGM.player = player;
     super.initState();
   }
 
@@ -132,6 +134,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             _stopFile();
                           else
                             _playFile();
+
+  setState(() {
+                        player.state = player.state;
+                      });                            
                         },
                       ),
                       // FancyButton(

@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "animals_sounds",
+            "name": "Animals Sounds",
             "request": "launch",
             "type": "dart"
         }

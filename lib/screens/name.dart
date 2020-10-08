@@ -1,14 +1,13 @@
-import 'dart:collection';
-import 'dart:convert';
+
 
 import 'package:animals_sounds/commun.dart';
 import 'package:animals_sounds/models/animals.dart';
-import 'package:animals_sounds/screens/widget/AnimalList.dart';
+
 import 'package:animals_sounds/screens/widget/AnimalNameList.dart';
 import 'package:animals_sounds/screens/widget/fancyButton.dart';
 import 'package:animals_sounds/screens/widget/textShadaw.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 
 class NameScreen extends StatefulWidget {
   NameScreen({Key key}) : super(key: key);

@@ -54,6 +54,12 @@ class PuzzlePieceState extends State<PuzzlePiece> {
     final pieceWidth = imageWidth / widget.maxCol;
     final pieceHeight = imageHeight / widget.maxRow;
 
+print("---___---___---___---___---___---___---___");
+
+print(imageWidth);
+print("---___---___---___---___---___---___---___");
+
+
     if (top == null) {
       top = MediaQuery.of(context).size.height -
           (imageHeight - pieceHeight) -
@@ -70,6 +76,8 @@ class PuzzlePieceState extends State<PuzzlePiece> {
       left: left,
       width: imageWidth,
       child: new Container(
+         decoration: BoxDecoration(
+                border: Border.all(color: Colors.black, width: 5)),
         margin: const EdgeInsets.all(15.0),
         child: GestureDetector(
           onTap: () {
