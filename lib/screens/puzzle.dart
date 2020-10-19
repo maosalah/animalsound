@@ -115,12 +115,6 @@ class _PuzzlePageState extends State<PuzzlePage> {
         counter = 0;
       });
 
-
-
-print("---++++++++++---___---___---___---___---___---___");
-print(widg);
-print("---++++++++++---___---___---___---___---___---___");
-
       pieces.add(
         Positioned(
           top: 0,
@@ -129,14 +123,14 @@ print("---++++++++++---___---___---___---___---___---___");
              margin: const EdgeInsets.all(15.0),
             // margin: const EdgeInsets.all(10.0),
             // padding: const EdgeInsets.all(40.0),
-            decoration: BoxDecoration(
-                border: Border.all(color: Colors.red, width: 5)),
+            // decoration: BoxDecoration(
+            //     border: Border.all(color: Colors.red, width: 5)),
             // color: Colors.grey,
             // width: MediaQuery.of(context).size.width - 20,
             // //  height:   277.44 - (92.48/3),
             // height: imageHeight - (imageHeight / ((9))) - 15,
 
-            width: widg,
+            width: widg-30,
             // height: (MediaQuery.of(context).size.height) *
             //     MediaQuery.of(context).size.width /
             //     imageSize.width,

@@ -54,10 +54,6 @@ class PuzzlePieceState extends State<PuzzlePiece> {
     final pieceWidth = imageWidth / widget.maxCol;
     final pieceHeight = imageHeight / widget.maxRow;
 
-print("---___---___---___---___---___---___---___");
-
-print(imageWidth);
-print("---___---___---___---___---___---___---___");
 
 
     if (top == null) {
