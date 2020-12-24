@@ -19,7 +19,9 @@ class BGM {
   }
 
   static void resume() {
-    player.resume();
+
+    // if(player != null)
+    // player.resume();
   }
 
   static void attachWidgetBindingListener() {

@@ -85,7 +85,7 @@ class ColorGameState extends State<ColorGame> {
         _animals = animals;
         _animals.shuffle();
 
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < 12; i++) {
           choices[_animals[i].image] = _animals[i].image;
         }
       });
@@ -181,7 +181,7 @@ class ColorGameState extends State<ColorGame> {
                 //  border: Border.all(color: Colors.blueAccent)),
                 // border: Border.all(color: Colors.blueAccent)),
                 image: DecorationImage(
-                  image: AssetImage("assets/2697.jpg"),
+                  image: AssetImage("assets/matchin.jpg"),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -213,9 +213,9 @@ class ColorGameState extends State<ColorGame> {
                             },
                           ),
                           Center(
-                              child: ShadowText("Drag Game",
+                              child: ShadowText("Matching",
                                   style: TextStyle(
-                                      fontFamily: "Chlorinh",
+                                      // fontFamily: "Chlorinh",
                                       fontSize: 40,
                                       fontWeight: FontWeight.bold,
                                       color: Colors.black))),
@@ -253,22 +253,23 @@ class ColorGameState extends State<ColorGame> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Flexible(
-                            fit: FlexFit.tight,
+                          Container(
+                            // fit: FlexFit.tight,
 
                             // flex: Flex,
-                            child: Container(
-                              height: 500,
-                              child: GridView.count(
-                                  childAspectRatio: (itemWidth / itemHeight),
-                                  shrinkWrap: true,
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 20,
-                                  mainAxisSpacing: 20,
-                                  children: choicesOptions),
-                            ),
+                            // child: Container(
+
+                            height: size.height / 2 + 20,
+                            child: GridView.count(
+                                childAspectRatio: (itemWidth / itemHeight),
+                                shrinkWrap: true,
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                                children: choicesOptions),
+                            // ),
                           ),
-                          Flexible(
+                          Expanded(
                             //  fit: FlexFit.tight,
                             child: Stack(children: choicesDragShow),
                           ),
@@ -308,19 +309,18 @@ class ColorGameState extends State<ColorGame> {
           ),
       ],
     );
-    
   }
 
   void removeImage() {
-    choicesDragShow.clear();
-    setState(() {
-      choicesDrag.removeLast();
-      if (choicesDrag.length > 0) choicesDragShow.add(choicesDrag.last);
-    });
+    choicesDragShow.removeLast();
+    // setState(() {
+    //   choicesDrag.removeLast();
+    //   if (choicesDrag.length > 0) choicesDragShow.add(choicesDrag.last);
+    // });
   }
 
   // ignore: missing_return
-   _getoptionList() {
+  _getoptionList() {
     setState(() {
       choicesOptions.clear();
       choicesOptions = choices.keys
@@ -330,43 +330,61 @@ class ColorGameState extends State<ColorGame> {
     });
   }
 
-   _dragableList() {
+  _dragableList() {
     setState(() {
       choicesDrag.clear();
       choicesDrag = choices.keys.map((emoji) {
         return Positioned(
-          top: 50,
-          left: 100,
+          top: Random().nextInt(20) + 40.0,
+          left: Random().nextInt(20) + 90.0,
           child: Container(
-            padding: const EdgeInsets.all(5),
-            height: 150,
-            width: 150,
             // decoration: BoxDecoration(
             //   color: Colors.white,
             //   borderRadius: BorderRadius.circular(20),
             //   border: Border.all(color: Colors.brown, width: 5),
             // ),
-            child: Draggable<String>(
-              data: emoji,
-              child: Image.asset(
-                choices[emoji],
-                height: gItemHeight,
-                width: gItemWidth,
+            child: Transform.rotate(
+              angle: (Random().nextInt(3) - 3.0) / 10,
+              child: Draggable<String>(
+                data: emoji,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.orange[50],
+                    borderRadius: BorderRadius.circular(5),
+                       border: Border.all(color: Colors.white, width: 3),
+                  ),
+                  padding: const EdgeInsets.all(5),
+                  height: 100,
+                  width: 100,
+                  child: Image.asset(
+                    choices[emoji],
+                    height: gItemHeight,
+                    width: gItemWidth,
+                  ),
+                ),
+                feedback: Container(
+                  decoration: BoxDecoration(
+                     color: Colors.orange[50],
+                    borderRadius: BorderRadius.circular(5),
+                       border: Border.all(color: Colors.white, width: 3),
+                  ),
+                  child: Image.asset(
+                    choices[emoji],
+                    height: 100,
+                    width: 100,
+                  ),
+                ),
+                childWhenDragging: Container(),
+
+                onDraggableCanceled: (velocity, offset) {
+                  plyr.play('audio/errorQuiz.mp3');
+                },
+                // Image.asset(
+                //   choices[emoji],
+                //   height: 50,
+                //   width: 100,
+                // ),
               ),
-              feedback: Image.asset(
-                choices[emoji],
-                height: gItemHeight,
-                width: gItemWidth,
-              ),
-              childWhenDragging: Container(),
-              onDraggableCanceled: (velocity, offset) {
-                plyr.play('audio/errorQuiz.mp3');
-              },
-              // Image.asset(
-              //   choices[emoji],
-              //   height: 50,
-              //   width: 100,
-              // ),
             ),
           ),
         );
@@ -374,7 +392,8 @@ class ColorGameState extends State<ColorGame> {
 
       choicesDrag.shuffle();
 
-      choicesDragShow.add(choicesDrag.last);
+      // choicesDragShow.add(choicesDrag.last);
+      choicesDragShow.insertAll(0, choicesDrag);
     });
   }
 
@@ -382,11 +401,16 @@ class ColorGameState extends State<ColorGame> {
     return DragTarget<String>(
       builder: (BuildContext context, List<String> incoming, List rejected) {
         if (score[emoji] == true) {
-          return Container(
+          return    InkWell(
+              onTap: () {
+                _speak(getfilename(choices[emoji]));
+              },
+              child:Container(
             // color: Colors.white,
             decoration: BoxDecoration(
-              // color: Colors.white38,
-              borderRadius: BorderRadius.circular(5),
+          color: Colors.orange[50],
+                    borderRadius: BorderRadius.circular(5),
+                       border: Border.all(color: Colors.white, width: 3),
             ),
             child: Image.asset(
               choices[emoji],
@@ -394,14 +418,21 @@ class ColorGameState extends State<ColorGame> {
             alignment: Alignment.center,
             // height: 80,
             // width: 200,
+              ),
           );
         } else {
           // return Container(color: choices[emoji], height: 80, width: 200);
           return Container(
             // height: 80,
             // width: 200,
-            width: gItemWidth / 1.2,
-            height: gItemHeight / 1.2,
+            padding: const EdgeInsets.all(5),
+            // color: Colors.amberAccent,
+            decoration: BoxDecoration(
+              color: Colors.white38,
+              borderRadius: BorderRadius.circular(5),
+            ),
+            width: gItemWidth / 2,
+            height: gItemHeight / 2,
             child:
                 //
                 InkWell(
@@ -411,34 +442,18 @@ class ColorGameState extends State<ColorGame> {
               child: Stack(
                 children: [
                   Positioned(
-                    top: 0,
-                    left: 0,
-                    child: Image.asset(
-                      choices[emoji],
-                      color: Colors.brown,
-                      width: gItemWidth / 1.2 + 2,
-                      height: gItemHeight / 1.2 + 2,
-                    ),
-                  ),
-                  Positioned(
-                    top: 2,
-                    left: 2,
+                    top: 1,
+                    left: 1,
                     child: ClipRect(
-                      child: Image.asset(
-                        choices[emoji],
-                        color: Color(0xFFf4bb80),
-                        width: gItemWidth / 1.2 - 2,
-                        height: gItemHeight / 1.2 - 2,
+                      child: Opacity(
+                        opacity: 0.5,
+                        child: Image.asset(
+                          choices[emoji],
+                          width: gItemWidth / 2,
+                          height: gItemHeight / 2,
+                        ),
                       ),
                     ),
-                    // child: BackdropFilter(
-                    //   filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 0.0),
-                    //   child: Image.asset(
-                    //     choices[emoji],
-                    //     color: Color(0xFFf4bb80),
-                    //     width: 100,
-                    //   ),
-                    // ),
                   ),
                 ],
               ),
@@ -462,7 +477,7 @@ class ColorGameState extends State<ColorGame> {
           score[emoji] = true;
           removeImage();
 
-          if (score.length == 4) {
+          if (score.length == 12) {
             plyr.play('audio/final.mp3');
             start = true;
             _controller.play();
@@ -491,7 +506,7 @@ class ColorGameState extends State<ColorGame> {
     _animals.shuffle();
 
     choices.clear();
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 12; i++) {
       choices[_animals[i].image] = _animals[i].image;
     }
     _getoptionList();

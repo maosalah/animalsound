@@ -1,5 +1,30 @@
 {
     "animals": [
+
+
+        {
+            "id": "106",
+            "sound": "animals/sounds/horse.mp3",
+            "sound_name": "horse",
+            "image_puzzle": "",
+            "image": "assets/animals/images/horse.png",
+            "name": "horse"
+        }, {
+            "id": "16",
+            "sound": "animals/sounds/cow.mp3",
+            "sound_name": "cow",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cow.png",
+            "name": "cow"
+        },
+        {
+            "id": "46",
+            "sound": "animals/sounds/lion.mp3",
+            "sound_name": "lion",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lion.png",
+            "name": "lion"
+        },
         {
             "id": "0",
             "sound": "animals/sounds/beaver.mp3",
@@ -128,14 +153,7 @@
             "image": "assets/animals/images/camel.png",
             "name": "camel"
         },
-        {
-            "id": "16",
-            "sound": "animals/sounds/cow.mp3",
-            "sound_name": "cow",
-            "image_puzzle": "",
-            "image": "assets/animals/images/cow.png",
-            "name": "cow"
-        },
+
         {
             "id": "17",
             "sound": "animals/sounds/duck.mp3",
@@ -368,14 +386,7 @@
             "image": "assets/animals/images/jaguar.png",
             "name": "jaguar"
         },
-        {
-            "id": "46",
-            "sound": "animals/sounds/lion.mp3",
-            "sound_name": "lion",
-            "image_puzzle": "",
-            "image": "assets/animals/images/lion.png",
-            "name": "lion"
-        },
+
         {
             "id": "47",
             "sound": "animals/sounds/mosquito.mp3",
@@ -848,14 +859,7 @@
             "image": "assets/animals/images/greywagtail.png",
             "name": "greywagtail"
         },
-        {
-            "id": "106",
-            "sound": "animals/sounds/horse.mp3",
-            "sound_name": "horse",
-            "image_puzzle": "",
-            "image": "assets/animals/images/horse.png",
-            "name": "horse"
-        },
+
         {
             "id": "107",
             "sound": "animals/sounds/koala.mp3",
