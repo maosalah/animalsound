@@ -22,11 +22,13 @@ class QuizPage extends StatefulWidget {
       this.mainAudioCache,
       this.mainPlayer,
       this.startPlayer,
-      this.stopPlayer})
+      this.stopPlayer,
+      this.incriment})
       : super(key: key);
   final AudioPlayer mainPlayer;
   final AudioCache mainAudioCache;
   Function stopPlayer;
+  Function incriment;
   Function startPlayer;
 
   @override
@@ -139,10 +141,10 @@ class _QuizPageState extends State<QuizPage> {
       _selectedAnimals.add(_animals[3]);
       commun.shuffle(_selectedAnimals);
       color.clear();
-      color.add(Colors.white38);
-      color.add(Colors.white38);
-      color.add(Colors.white38);
-      color.add(Colors.white38);
+      color.add(Colors.orange[50]);
+      color.add(Colors.orange[50]);
+      color.add(Colors.orange[50]);
+      color.add(Colors.orange[50]);
       start = false;
       clickbale = true;
     });
@@ -172,10 +174,10 @@ class _QuizPageState extends State<QuizPage> {
       });
     });
 
-    color.add(Colors.white38);
-    color.add(Colors.white38);
-    color.add(Colors.white38);
-    color.add(Colors.white38);
+    color.add(Colors.orange[50]);
+    color.add(Colors.orange[50]);
+    color.add(Colors.orange[50]);
+    color.add(Colors.orange[50]);
     _controller = new ConfettiController(
       duration: new Duration(seconds: 4),
     );
@@ -246,9 +248,9 @@ class _QuizPageState extends State<QuizPage> {
 
               // color: Colors.amberAccent,
               decoration: BoxDecoration(
-                color: color[i], //Colors.white38,
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(color: Colors.black, width: 5),
+                color: color[i], //Colors.orange[50],
+                borderRadius: BorderRadius.circular(20),
+               border: Border.all(color: Colors.white, width: 5),
               ),
               child: Image.asset(_selectedAnimals[i].image)),
         ),
@@ -266,7 +268,7 @@ class _QuizPageState extends State<QuizPage> {
           //  border: Border.all(color: Colors.blueAccent)),
           // border: Border.all(color: Colors.blueAccent)),
           image: DecorationImage(
-            image: AssetImage("assets/2697.jpg"),
+            image: AssetImage("assets/17973871.jpg"),
             fit: BoxFit.cover,
           ),
         ),
@@ -292,6 +294,7 @@ class _QuizPageState extends State<QuizPage> {
                       color: Colors.red,
                       onPressed: () {
                         Navigator.pop(context);
+                        widget.incriment();
                       },
                     ),
                     Center(

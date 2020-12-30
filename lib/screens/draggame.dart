@@ -22,12 +22,15 @@ class ColorGame extends StatefulWidget {
       this.mainAudioCache,
       this.mainPlayer,
       this.startPlayer,
-      this.stopPlayer})
+      this.stopPlayer,
+      this.incriment
+      })
       : super(key: key);
   final AudioPlayer mainPlayer;
   final AudioCache mainAudioCache;
   Function stopPlayer;
   Function startPlayer;
+  Function incriment;
   createState() => ColorGameState();
 }
 
@@ -210,6 +213,7 @@ class ColorGameState extends State<ColorGame> {
                             color: Colors.red,
                             onPressed: () {
                               Navigator.pop(context);
+                              widget.incriment();
                             },
                           ),
                           Center(
@@ -311,8 +315,16 @@ class ColorGameState extends State<ColorGame> {
     );
   }
 
-  void removeImage() {
-    choicesDragShow.removeLast();
+  void removeImage(_key) {
+
+    // for (var item in choicesDragShow) {
+    //   print("====+++======_____================");
+    //   print(item.key);
+    //   print("====+++======_____================");
+
+    // }
+    choicesDragShow.removeWhere((item) => item.key == _key);//Key("index_$index"));
+    // choicesDragShow.removeLast();
     // setState(() {
     //   choicesDrag.removeLast();
     //   if (choicesDrag.length > 0) choicesDragShow.add(choicesDrag.last);
@@ -334,16 +346,15 @@ class ColorGameState extends State<ColorGame> {
     setState(() {
       choicesDrag.clear();
       choicesDrag = choices.keys.map((emoji) {
+        final _key = UniqueKey();
         return Positioned(
+          key: _key,
           top: Random().nextInt(20) + 40.0,
           left: Random().nextInt(20) + 90.0,
           child: Container(
-            // decoration: BoxDecoration(
-            //   color: Colors.white,
-            //   borderRadius: BorderRadius.circular(20),
-            //   border: Border.all(color: Colors.brown, width: 5),
-            // ),
+
             child: Transform.rotate(
+              
               angle: (Random().nextInt(3) - 3.0) / 10,
               child: Draggable<String>(
                 data: emoji,
@@ -351,7 +362,7 @@ class ColorGameState extends State<ColorGame> {
                   decoration: BoxDecoration(
                     color: Colors.orange[50],
                     borderRadius: BorderRadius.circular(5),
-                       border: Border.all(color: Colors.white, width: 3),
+                    border: Border.all(color: Colors.white, width: 3),
                   ),
                   padding: const EdgeInsets.all(5),
                   height: 100,
@@ -364,9 +375,9 @@ class ColorGameState extends State<ColorGame> {
                 ),
                 feedback: Container(
                   decoration: BoxDecoration(
-                     color: Colors.orange[50],
+                    color: Colors.orange[50],
                     borderRadius: BorderRadius.circular(5),
-                       border: Border.all(color: Colors.white, width: 3),
+                    border: Border.all(color: Colors.white, width: 3),
                   ),
                   child: Image.asset(
                     choices[emoji],
@@ -376,14 +387,15 @@ class ColorGameState extends State<ColorGame> {
                 ),
                 childWhenDragging: Container(),
 
+                 onDragCompleted: () {
+
+                   removeImage(_key);
+
+                 }, 
                 onDraggableCanceled: (velocity, offset) {
                   plyr.play('audio/errorQuiz.mp3');
                 },
-                // Image.asset(
-                //   choices[emoji],
-                //   height: 50,
-                //   width: 100,
-                // ),
+               
               ),
             ),
           ),
@@ -401,24 +413,24 @@ class ColorGameState extends State<ColorGame> {
     return DragTarget<String>(
       builder: (BuildContext context, List<String> incoming, List rejected) {
         if (score[emoji] == true) {
-          return    InkWell(
-              onTap: () {
-                _speak(getfilename(choices[emoji]));
-              },
-              child:Container(
-            // color: Colors.white,
-            decoration: BoxDecoration(
-          color: Colors.orange[50],
-                    borderRadius: BorderRadius.circular(5),
-                       border: Border.all(color: Colors.white, width: 3),
-            ),
-            child: Image.asset(
-              choices[emoji],
-            ),
-            alignment: Alignment.center,
-            // height: 80,
-            // width: 200,
+          return InkWell(
+            onTap: () {
+              _speak(getfilename(choices[emoji]));
+            },
+            child: Container(
+              // color: Colors.white,
+              decoration: BoxDecoration(
+                color: Colors.orange[50],
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: Colors.white, width: 3),
               ),
+              child: Image.asset(
+                choices[emoji],
+              ),
+              alignment: Alignment.center,
+              // height: 80,
+              // width: 200,
+            ),
           );
         } else {
           // return Container(color: choices[emoji], height: 80, width: 200);
@@ -459,23 +471,22 @@ class ColorGameState extends State<ColorGame> {
               ),
             ),
 
-            // Image.asset(
-            //     choices[emoji],
-            //     height: 50,
-            //     width: 100,
-            //     color: Colors.brown[300],
-            //   ),
-            //   ),
+          
           );
         }
       },
       onWillAccept: (data) => data == emoji,
       onAccept: (data) {
+
+        print("====+++======================");
+        print(data);
+             print(choicesDragShow);
+              print("====+++======================");
         setState(() {
           _speak(getfilename(choices[emoji]));
 
           score[emoji] = true;
-          removeImage();
+          // removeImage();
 
           if (score.length == 12) {
             plyr.play('audio/final.mp3');

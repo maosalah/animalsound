@@ -120,6 +120,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
           top: 0,
           left: 0,
           child: Container(
+            color: Colors.white,
              margin: const EdgeInsets.all(15.0),
             // margin: const EdgeInsets.all(10.0),
             // padding: const EdgeInsets.all(40.0),
@@ -223,7 +224,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
               //  border: Border.all(color: Colors.blueAccent)),
               // border: Border.all(color: Colors.blueAccent)),
               image: DecorationImage(
-                image: AssetImage("assets/2697.jpg"),
+                image: AssetImage("assets/puzzlebg.jpg"),
                 fit: BoxFit.cover,
               ),
             ),

@@ -44,7 +44,10 @@ dependencies:
   in_app_review: 1.0.4
   animated_background: ^1.0.1
   spring: 1.0.4
-
+  animated_text_kit: ^3.1.0
+  cool_alert: 1.0.3
+  share_plus: 1.2.0
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter

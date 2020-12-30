@@ -12,12 +12,15 @@ class PuzzleLevel extends StatefulWidget {
       this.mainAudioCache,
       this.mainPlayer,
       this.startPlayer,
-      this.stopPlayer})
+      this.stopPlayer,
+      this.incriment
+      })
       : super(key: key);
   final AudioPlayer mainPlayer;
   final AudioCache mainAudioCache;
   Function stopPlayer;
   Function startPlayer;
+  Function incriment;
   @override
   _PuzzleLevelState createState() => _PuzzleLevelState();
 }
@@ -35,7 +38,7 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                 //  border: Border.all(color: Colors.blueAccent)),
                 // border: Border.all(color: Colors.blueAccent)),
                 image: DecorationImage(
-                  image: AssetImage("assets/2697.jpg"),
+                  image: AssetImage("assets/gDEQmM.jpg"),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -56,6 +59,7 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         color: Colors.red,
                         onPressed: () {
                           Navigator.pop(context);
+                          widget.incriment();
                         },
                       ),
                       Center(
@@ -108,9 +112,9 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       FancyButton(
-                        child: Text("Easy",
+                        child: Text("Easy 2X2",
                             style: TextStyle(
-                                fontFamily: "Chlorinh",
+                                fontFamily: "",
                                 fontSize: 25,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white)),
@@ -135,9 +139,9 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         height: 40,
                       ),
                       FancyButton(
-                        child: Text("Normal",
+                        child: Text("Normal 2X3",
                             style: TextStyle(
-                                fontFamily: "Chlorinh",
+                                fontFamily: "",
                                 fontSize: 25,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white)),
@@ -162,9 +166,9 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         height: 40,
                       ),
                       FancyButton(
-                        child: Text("Hard",
+                        child: Text("Hard 3X3",
                             style: TextStyle(
-                                fontFamily: "Chlorinh",
+                                fontFamily: "",
                                 fontSize: 25,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white)),
@@ -189,9 +193,9 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         height: 40,
                       ),
                       FancyButton(
-                        child: Text("Very Hard",
+                        child: Text("Very Hard 4X4",
                             style: TextStyle(
-                                fontFamily: "Chlorinh",
+                                fontFamily: "",
                                 fontSize: 25,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white)),

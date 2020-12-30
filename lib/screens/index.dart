@@ -16,11 +16,14 @@ class Index extends StatefulWidget {
       this.mainAudioCache,
       this.mainPlayer,
       this.startPlayer,
-      this.stopPlayer})
+      this.stopPlayer,
+       this.incriment
+      })
       : super(key: key);
   final AudioPlayer mainPlayer;
   final AudioCache mainAudioCache;
   Function stopPlayer;
+  Function incriment;
   Function startPlayer;
   @override
   _IndexState createState() => _IndexState();
@@ -61,9 +64,10 @@ class _IndexState extends State<Index> {
           //  border: Border.all(color: Colors.blueAccent)),
           // border: Border.all(color: Colors.blueAccent)),
           image: DecorationImage(
-            image: AssetImage("assets/2697.jpg"),
+            image: AssetImage("assets/soundsbg.jpg"),
             fit: BoxFit.cover,
           ),
+          // color: Colors.lightGreen[700],
         ),
         child: Stack(children: [
           Positioned(
@@ -85,7 +89,9 @@ class _IndexState extends State<Index> {
                     size: 30,
                     color: Colors.red,
                     onPressed: () {
+
                       Navigator.pop(context);
+                      widget.incriment();
                     },
                   ),
                   Center(

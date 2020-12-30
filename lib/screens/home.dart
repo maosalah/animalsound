@@ -19,6 +19,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:in_app_review/in_app_review.dart';
 import 'package:animated_background/animated_background.dart';
+import 'package:cool_alert/cool_alert.dart';
+import 'package:share_plus/share_plus.dart';
 
 const String testDevice = "Mobile_id";
 
@@ -34,6 +36,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   String _appStoreId = '7994403312995151606';
   // String _microsoftStoreId = '';
   bool _isAvailable;
+
+  int backToHomePage = 0;
 
   static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
     testDevices: testDevice != null ? <String>[testDevice] : null,
@@ -53,6 +57,36 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   void _stopFile() {
     player?.stop(); // stop the file like this
+  }
+
+  void _incriment() {
+    backToHomePage++;
+    print("======___+++++++");
+    print(backToHomePage);
+    print("======___+++++++");
+    if (backToHomePage > 5) {
+      _reviewUs();
+      // backToHomePage = 0;
+    }
+  }
+
+  Future<void> _reviewUs() async {
+    if (await _inAppReview.isAvailable()) {
+      CoolAlert.show(
+          context: context,
+          type: CoolAlertType.confirm,
+          text: "If you love our app, please take a moment to rate it.",
+          confirmBtnText: "Rate",
+          cancelBtnText: "Cancel",
+          confirmBtnColor: Colors.green,
+          // onCancelBtnTap: () {
+          //   //
+          // },
+          onConfirmBtnTap: () {
+            _inAppReview.requestReview();
+            Navigator.pop(context);
+          });
+    }
   }
 
   BannerAd _bannerAd;
@@ -80,17 +114,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     BGM.player = player;
     super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _inAppReview
-          .isAvailable()
-          .then(
-            (bool isAvailable) => setState(
-              () => _isAvailable = isAvailable && !Platform.isAndroid,
-            ),
-          )
-          .catchError((_) => setState(() => _isAvailable = false));
-    });
+  _playFile();
+    WidgetsBinding.instance.addPostFrameCallback((_) {});
   }
 
   void _setAppStoreId(String id) => _appStoreId = id;
@@ -162,74 +187,94 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        // _inAppReview.requestReview();
-                        FancyButton(
-                          child: Icon(
-                            (player.state.toString() ==
-                                    "AudioPlayerState.PLAYING")
-                                ? Icons.volume_up
-                                : Icons.volume_off,
-                            color: Colors.white,
-                          ),
-                          size: 30,
-                          color: Colors.blueGrey,
-                          onPressed: () {
-                            if (player.state.toString() ==
-                                "AudioPlayerState.PLAYING")
-                              _stopFile();
-                            else
-                              _playFile();
-
-                            setState(() {
-                              player.state = player.state;
-                            });
-                          },
-                        ),
-                        FancyButton(
-                          child: Icon(
-                            Icons.rate_review,
-                            color: Colors.white,
-                          ),
-                          size: 30,
-                          color: Colors.orange[800],
-                          onPressed: () {
-                            _inAppReview.requestReview();
-                          },
-                        ),
-                        FancyButton(
-                          child: Icon(
-                            Icons.settings,
-                            color: Colors.white,
-                          ),
-                          size: 30,
-                          color: Colors.lime[700],
-                          onPressed: () {
-                            // _stopFile();
-                          },
-                        ),
-                      ],
-                    ),
                     Column(
                       children: [
-                        ShadowText(
-                          "Animals",
-                          style: TextStyle(
-                              fontFamily: "CrushShine",
-                              fontSize: 50,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.lightGreen),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            // _inAppReview.requestReview();
+                            FancyButton(
+                              child: Icon(
+                                (player.state.toString() ==
+                                        "AudioPlayerState.PLAYING")
+                                    ? Icons.volume_up
+                                    : Icons.volume_off,
+                                color: Colors.white,
+                              ),
+                              size: 30,
+                              color: Colors.blueGrey,
+                              onPressed: () {
+                                if (player.state.toString() ==
+                                    "AudioPlayerState.PLAYING")
+                                  _stopFile();
+                                else
+                                  _playFile();
+
+                                setState(() {
+                                  player.state = player.state;
+                                });
+                              },
+                            ),
+                            // FancyButton(
+                            //   child: Icon(
+                            //     Icons.rate_review,
+                            //     color: Colors.white,
+                            //   ),
+                            //   size: 30,
+                            //   color: Colors.orange[800],
+                            //   onPressed: () {
+                            //     CoolAlert.show(
+                            //         context: context,
+                            //         type: CoolAlertType.confirm,
+                            //         text: "If you love our app, please take a moment to rate it.",
+                            //         confirmBtnText: "Rate",
+                            //         cancelBtnText: "Cancel",
+                            //         confirmBtnColor: Colors.green,
+                            //         onCancelBtnTap: (){
+                            //           //
+                            //         },
+                            //         onConfirmBtnTap: () {
+                            //           _inAppReview.requestReview();
+                            //         }
+                            //         );
+
+                            //   },
+                            // ),
+                            FancyButton(
+                              child: Icon(
+                                Icons.share,
+                                color: Colors.white,
+                              ),
+                              size: 30,
+                              color: Colors.lime[700],
+                              onPressed: () {
+                                // _stopFile();
+                                Share.share(
+                                    'Please check out the "Animal Sounds" App https://bit.ly/3rDKjk4');
+                              },
+                            ),
+                          ],
                         ),
-                        ShadowText(
-                          "Sound",
-                          style: TextStyle(
-                              fontFamily: "CrushShine",
-                              fontSize: 50,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.pink),
+                        Column(
+                          children: [
+                            ShadowText(
+                              "Animals",
+                              style: TextStyle(
+                                  fontFamily: "CrushShine",
+                                  fontSize: 50,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.lightGreen),
+                            ),
+                            ShadowText(
+                              "Sound",
+                              style: TextStyle(
+                                  fontFamily: "CrushShine",
+                                  fontSize: 50,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.pink),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -241,16 +286,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            FancyButton(
-                              child: Text("Animals",
-                                  style: TextStyle(
-                                      // fontFamily: "Chlorinh",
-                                      fontSize: 25,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white)),
-                              size: 70,
-                              color: Colors.red,
-                              onPressed: () {
+                            InkWell(
+                              highlightColor: Colors.purple,
+                              onTap: () {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
@@ -259,23 +297,57 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                             mainPlayer: player,
                                             startPlayer: _playFile,
                                             stopPlayer: _stopFile,
+                                            incriment: _incriment,
                                           )),
                                 );
                               },
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  // color: Colors.purple[300],
+                                  gradient: LinearGradient(
+                                      begin: Alignment.topRight,
+                                      end: Alignment.bottomCenter,
+                                      stops: [
+                                        0.1,
+                                        0.9
+                                      ],
+                                      colors: [
+                                        Colors.green[600],
+                                        Colors.green[400],
+                                      ]),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.green[600],
+                                    width: 6.0,
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      " Animals ",
+                                      style: TextStyle(
+                                          color: Colors.red[50],
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 20),
+                                    ),
+                                    SizedBox(
+                                      height: 5,
+                                    ),
+                                    Image.asset(
+                                      "assets/btnanimals.png",
+                                      width: 90,
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                             SizedBox(
                               width: 20,
                             ),
-                            FancyButton(
-                              child: Text("Puzzle",
-                                  style: TextStyle(
-                                      // fontFamily: "Chlorinh",
-                                      fontSize: 25,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white)),
-                              size: 70,
-                              color: Colors.lightBlue,
-                              onPressed: () {
+                            InkWell(
+                              highlightColor: Colors.purple,
+                              onTap: () {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
@@ -284,11 +356,50 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                             mainPlayer: player,
                                             startPlayer: _playFile,
                                             stopPlayer: _stopFile,
+                                            incriment: _incriment,
                                           )),
                                 );
-
-                                // Navigator.of(context).pop();
                               },
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  // color: Colors.purple[300],
+                                  gradient: LinearGradient(
+                                      begin: Alignment.topRight,
+                                      end: Alignment.bottomCenter,
+                                      stops: [
+                                        0.1,
+                                        0.9
+                                      ],
+                                      colors: [
+                                        Colors.pink,
+                                        Colors.pink[400],
+                                      ]),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.pink[400],
+                                    width: 6.0,
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      " Puzzle ",
+                                      style: TextStyle(
+                                          color: Colors.red[50],
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 20),
+                                    ),
+                                    SizedBox(
+                                      height: 5,
+                                    ),
+                                    Image.asset(
+                                      "assets/btnpuzzle.png",
+                                      width: 90,
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -310,82 +421,51 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                             mainPlayer: player,
                                             startPlayer: _playFile,
                                             stopPlayer: _stopFile,
+                                            incriment: _incriment,
                                           )),
                                 );
                               },
-                              child: Column(
-                                children: [
-                                  Transform(
-                                    // Transform widget
-                                    transform: Matrix4.identity()
-                                      ..setEntry(3, 2, 0.001) // perspective
-                                      ..rotateX(-0.1) // changed
-                                      ..rotateY(-0.4), // changed
-                                    alignment: FractionalOffset.center,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        // color: Colors.purple[300],
-                                        gradient: LinearGradient(
-                                            begin: Alignment.topRight,
-                                            end: Alignment.bottomCenter,
-                                            stops: [
-                                              0.1,
-                                              0.9
-                                            ],
-                                            colors: [
-                                              Colors.orange,
-                                              Colors.orange[300],
-                                            ]),
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(
-                                          color: Colors.white,
-                                          width: 6.0,
-                                        ),
-                                      ),
-                                      child: Image.asset(
-                                        "assets/btnmatching.png",
-                                        width: 120,
-                                      ),
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  // color: Colors.purple[300],
+                                  gradient: LinearGradient(
+                                      begin: Alignment.topRight,
+                                      end: Alignment.bottomCenter,
+                                      stops: [
+                                        0.1,
+                                        0.9
+                                      ],
+                                      colors: [
+                                        Colors.redAccent[400],
+                                        Colors.redAccent,
+                                      ]),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.redAccent[400],
+                                    width: 6.0,
+                                  ),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      " Quiz ",
+                                      style: TextStyle(
+                                          color: Colors.red[50],
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 20),
                                     ),
-                                  ),
-                                  SizedBox(
-                                    height: 5,
-                                  ),
-                                  Container(
-                                    width: 150,
-                                    padding: const EdgeInsets.all(10),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(20),
+                                    SizedBox(
+                                      height: 5,
                                     ),
-                                    child: Center(child: Text(" Quiz ")),
-                                  ),
-                                ],
+                                    Image.asset(
+                                      "assets/btnquiz.png",
+                                      width: 90,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                            // FancyButton(
-                            //   child: Text("Quiz",
-                            //       style: TextStyle(
-                            //           // fontFamily: "Chlorinh",
-                            //           fontSize: 25,
-                            //           fontWeight: FontWeight.bold,
-                            //           color: Colors.white)),
-                            //   size: 70,
-                            //   color: Colors.orange,
-                            //   onPressed: () {
-                            //     Navigator.push(
-                            //       context,
-                            //       MaterialPageRoute(
-                            //           builder: (context) => QuizPage(
-                            //                 mainAudioCache: audioCache,
-                            //                 mainPlayer: player,
-                            //                 startPlayer: _playFile,
-                            //                 stopPlayer: _stopFile,
-                            //               )),
-                            //     );
-                            //   },
-                            // ),
                             SizedBox(
                               width: 20,
                             ),
@@ -400,86 +480,54 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                             mainPlayer: player,
                                             startPlayer: _playFile,
                                             stopPlayer: _stopFile,
+                                            incriment: _incriment,
                                           )),
                                 );
                               },
-                              child: Column(
-                                children: [
-                                  Transform(
-                                    // Transform widget
-                                    transform: Matrix4.identity()
-                                      ..setEntry(3, 2, 0.001) // perspective
-                                      ..rotateX(-0.2) // changed
-                                      ..rotateY(0.2), // changed
-                                    alignment: FractionalOffset.center,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        // color: Colors.purple[300],
-                                        gradient: LinearGradient(
-                                            begin: Alignment.topRight,
-                                            end: Alignment.bottomCenter,
-                                            stops: [
-                                              0.1,
-                                              0.9
-                                            ],
-                                            colors: [
-                                              Colors.purple,
-                                              Colors.purple[300],
-                                            ]),
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(
-                                          color: Colors.white,
-                                          width: 6.0,
-                                        ),
-                                      ),
-                                      child: Image.asset(
-                                        "assets/btnmatching.png",
-                                        width: 120,
-                                      ),
-                                    ),
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  // color: Colors.purple[300],
+                                  gradient: LinearGradient(
+                                      begin: Alignment.topRight,
+                                      end: Alignment.bottomCenter,
+                                      stops: [
+                                        0.1,
+                                        0.9
+                                      ],
+                                      colors: [
+                                        Colors.purple,
+                                        Colors.purple[400],
+                                      ]),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.purple,
+                                    width: 6.0,
+                                  ),
+                                ),
+                                child: Column(children: [
+                                  Text(
+                                    " Matching ",
+                                    style: TextStyle(
+                                        color: Colors.purple[50],
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 20),
                                   ),
                                   SizedBox(
                                     height: 5,
                                   ),
-                                  Container(
-                                    width: 150,
-                                    padding: const EdgeInsets.all(10),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: Center(child: Text(" Matching ")),
+                                  Image.asset(
+                                    "assets/btnmatching.png",
+                                    width: 90,
                                   ),
-                                  // FancyButton(
-                                  //   child: Text("Matching",
-                                  //       style: TextStyle(
-                                  //           // fontFamily: "Chlorinh",
-                                  //           fontSize: 25,
-                                  //           fontWeight: FontWeight.bold,
-                                  //           color: Colors.white)),
-                                  //   size: 70,
-                                  //   color: Colors.purple,
-                                  //   onPressed: () {
-                                  //     Navigator.push(
-                                  //       context,
-                                  //       MaterialPageRoute(
-                                  //           builder: (context) => ColorGame(
-                                  //                 mainAudioCache: audioCache,
-                                  //                 mainPlayer: player,
-                                  //                 startPlayer: _playFile,
-                                  //                 stopPlayer: _stopFile,
-                                  //               )),
-                                  //     );
-                                  //   },
-                                  // ),
-                                ],
+                                ]),
                               ),
                             ),
                           ],
                         ),
                       ],
                     ),
+                    Container(height: 1, child: Text(""))
                   ],
                 )),
           ),

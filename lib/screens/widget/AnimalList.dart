@@ -160,19 +160,20 @@ Future _speak(String name) async{
               padding: const EdgeInsets.all(20),
               // color: Colors.amberAccent,
               decoration: BoxDecoration(
-                color: Colors.white38,
-                borderRadius: BorderRadius.circular(5),
+                  color: Colors.orange[50],
+                    borderRadius: BorderRadius.circular(20),
+                       border: Border.all(color: Colors.white, width: 3),
               ),
 
               child: Container(
-                width: halfWith, // _firstWidth.roundToDouble(),
+                width: halfWith-6, // _firstWidth.roundToDouble(),
                 // height: 300.0,
                 padding: const EdgeInsets.all(0),
                 child: Column(
                   children: <Widget>[
                     Image.asset(
                       widget.animals[i].image,
-                      width: halfWith,
+                      width: halfWith, 
                       height: halfHeight,
                     ),
                     Text(
@@ -201,11 +202,13 @@ Future _speak(String name) async{
               padding: const EdgeInsets.all(20),
               // color: Colors.amberAccent,
               decoration: BoxDecoration(
-                color: Colors.white38,
-                borderRadius: BorderRadius.circular(5),
+                color: Colors.orange[50],
+                    borderRadius: BorderRadius.circular(20),
+                       border: Border.all(color: Colors.white, width: 3),
+                // borderRadius: BorderRadius.circular(5),
               ),
               child: Container(
-                width: halfWith, //_secWidth,
+                width: halfWith -6, //_secWidth,
 
                 // height: 300.0,
                 padding: const EdgeInsets.all(0),
