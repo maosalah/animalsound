@@ -23,8 +23,7 @@ class ColorGame extends StatefulWidget {
       this.mainPlayer,
       this.startPlayer,
       this.stopPlayer,
-      this.incriment
-      })
+      this.incriment})
       : super(key: key);
   final AudioPlayer mainPlayer;
   final AudioCache mainAudioCache;
@@ -36,6 +35,8 @@ class ColorGame extends StatefulWidget {
 
 class ColorGameState extends State<ColorGame> {
   /// Map to keep track of score
+  int gamesPlayed = 0;
+
   final Map<String, bool> score = {};
   List<Animal> _animals = List<Animal>();
   FlutterTts flutterTts = FlutterTts();
@@ -212,8 +213,9 @@ class ColorGameState extends State<ColorGame> {
                             size: 30,
                             color: Colors.red,
                             onPressed: () {
+                                widget.incriment(false);
                               Navigator.pop(context);
-                              widget.incriment();
+                            
                             },
                           ),
                           Center(
@@ -316,14 +318,14 @@ class ColorGameState extends State<ColorGame> {
   }
 
   void removeImage(_key) {
-
     // for (var item in choicesDragShow) {
     //   print("====+++======_____================");
     //   print(item.key);
     //   print("====+++======_____================");
 
     // }
-    choicesDragShow.removeWhere((item) => item.key == _key);//Key("index_$index"));
+    choicesDragShow
+        .removeWhere((item) => item.key == _key); //Key("index_$index"));
     // choicesDragShow.removeLast();
     // setState(() {
     //   choicesDrag.removeLast();
@@ -352,9 +354,7 @@ class ColorGameState extends State<ColorGame> {
           top: Random().nextInt(20) + 40.0,
           left: Random().nextInt(20) + 90.0,
           child: Container(
-
             child: Transform.rotate(
-              
               angle: (Random().nextInt(3) - 3.0) / 10,
               child: Draggable<String>(
                 data: emoji,
@@ -386,16 +386,12 @@ class ColorGameState extends State<ColorGame> {
                   ),
                 ),
                 childWhenDragging: Container(),
-
-                 onDragCompleted: () {
-
-                   removeImage(_key);
-
-                 }, 
+                onDragCompleted: () {
+                  removeImage(_key);
+                },
                 onDraggableCanceled: (velocity, offset) {
                   plyr.play('audio/errorQuiz.mp3');
                 },
-               
               ),
             ),
           ),
@@ -470,18 +466,15 @@ class ColorGameState extends State<ColorGame> {
                 ],
               ),
             ),
-
-          
           );
         }
       },
       onWillAccept: (data) => data == emoji,
       onAccept: (data) {
-
         print("====+++======================");
         print(data);
-             print(choicesDragShow);
-              print("====+++======================");
+        print(choicesDragShow);
+        print("====+++======================");
         setState(() {
           _speak(getfilename(choices[emoji]));
 
@@ -523,5 +516,12 @@ class ColorGameState extends State<ColorGame> {
     _getoptionList();
     _dragableList();
     score.clear();
+
+    setState(() {
+      gamesPlayed++;
+      if (gamesPlayed % 3 == 0) {
+        widget.incriment(true);
+      }
+    });
   }
 }

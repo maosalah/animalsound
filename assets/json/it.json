@@ -1,0 +1,917 @@
+{
+    "animals": [{
+            "id": "106",
+            "sound": "animals/sounds/horse.mp3",
+            "sound_name": "cavallo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/horse.png",
+            "name": "cavallo"
+        }, {
+            "id": "16",
+            "sound": "animals/sounds/cow.mp3",
+            "sound_name": "mucca",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cow.png",
+            "name": "mucca"
+        },
+        {
+            "id": "46",
+            "sound": "animals/sounds/lion.mp3",
+            "sound_name": "Leone",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lion.png",
+            "name": "Leone"
+        },
+        {
+            "id": "0",
+            "sound": "animals/sounds/beaver.mp3",
+            "sound_name": "castoro",
+            "image_puzzle": "",
+            "image": "assets/animals/images/beaver.png",
+            "name": "castoro"
+        },
+        {
+            "id": "1",
+            "sound": "animals/sounds/bull.mp3",
+            "sound_name": "Toro",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bull.png",
+            "name": "Toro"
+        },
+        {
+            "id": "2",
+            "sound": "animals/sounds/chimpanzee.mp3",
+            "sound_name": "scimpanzé",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chimpanzee.png",
+            "name": "scimpanzé"
+        },
+        {
+            "id": "3",
+            "sound": "animals/sounds/dove.mp3",
+            "sound_name": "colomba",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dove.png",
+            "name": "colomba"
+        },
+        {
+            "id": "4",
+            "sound": "animals/sounds/frog.mp3",
+            "sound_name": "rana",
+            "image_puzzle": "",
+            "image": "assets/animals/images/frog.png",
+            "name": "rana"
+        },
+        {
+            "id": "5",
+            "sound": "animals/sounds/guineafowl.mp3",
+            "sound_name": "faraona",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineafowl.png",
+            "name": "faraona"
+        },
+        {
+            "id": "6",
+            "sound": "animals/sounds/hyena.mp3",
+            "sound_name": "iena",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hyena.png",
+            "name": "iena"
+        },
+        {
+            "id": "7",
+            "sound": "animals/sounds/lama.mp3",
+            "sound_name": "lama",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lama.png",
+            "name": "lama"
+        },
+        {
+            "id": "8",
+            "sound": "animals/sounds/mongoose.mp3",
+            "sound_name": "mangusta",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mongoose.png",
+            "name": "mangusta"
+        },
+        {
+            "id": "9",
+            "sound": "animals/sounds/otter.mp3",
+            "sound_name": "lontra",
+            "image_puzzle": "",
+            "image": "assets/animals/images/otter.png",
+            "name": "lontra"
+        },
+        {
+            "id": "10",
+            "sound": "animals/sounds/quail.mp3",
+            "sound_name": "Quaglia",
+            "image_puzzle": "",
+            "image": "assets/animals/images/quail.png",
+            "name": "Quaglia"
+        },
+        {
+            "id": "11",
+            "sound": "animals/sounds/seagull.mp3",
+            "sound_name": "gabbiano",
+            "image_puzzle": "",
+            "image": "assets/animals/images/seagull.png",
+            "name": "gabbiano"
+        },
+        {
+            "id": "12",
+            "sound": "animals/sounds/tiger.mp3",
+            "sound_name": "tigre",
+            "image_puzzle": "",
+            "image": "assets/animals/images/tiger.png",
+            "name": "tigre"
+        },
+        {
+            "id": "13",
+            "sound": "animals/sounds/zebra.mp3",
+            "sound_name": "zebra",
+            "image_puzzle": "",
+            "image": "assets/animals/images/zebra.png",
+            "name": "zebra"
+        },
+        {
+            "id": "14",
+            "sound": "animals/sounds/bees.mp3",
+            "sound_name": "api",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bees.png",
+            "name": "api"
+        },
+        {
+            "id": "15",
+            "sound": "animals/sounds/camel.mp3",
+            "sound_name": "cammello",
+            "image_puzzle": "",
+            "image": "assets/animals/images/camel.png",
+            "name": "cammello"
+        },
+
+        {
+            "id": "17",
+            "sound": "animals/sounds/duck.mp3",
+            "sound_name": "anatra",
+            "image_puzzle": "",
+            "image": "assets/animals/images/duck.png",
+            "name": "anatra"
+        },
+        {
+            "id": "18",
+            "sound": "animals/sounds/geese.mp3",
+            "sound_name": "oche",
+            "image_puzzle": "",
+            "image": "assets/animals/images/geese.png",
+            "name": "oche"
+        },
+        {
+            "id": "19",
+            "sound": "animals/sounds/guineapig.mp3",
+            "sound_name": "porcellino d'India",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineapig.png",
+            "name": "porcellino d'India"
+        },
+        {
+            "id": "20",
+            "sound": "animals/sounds/lemur.mp3",
+            "sound_name": "lemure",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lemur.png",
+            "name": "lemure"
+        },
+        {
+            "id": "21",
+            "sound": "animals/sounds/monkey.mp3",
+            "sound_name": "scimmia",
+            "image_puzzle": "",
+            "image": "assets/animals/images/monkey.png",
+            "name": "scimmia"
+        },
+        {
+            "id": "22",
+            "sound": "animals/sounds/parrot.mp3",
+            "sound_name": "pappagallo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/parrot.png",
+            "name": "pappagallo"
+        },
+        {
+            "id": "23",
+            "sound": "animals/sounds/rabbit.mp3",
+            "sound_name": "coniglio",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rabbit.png",
+            "name": "coniglio"
+        },
+        {
+            "id": "24",
+            "sound": "animals/sounds/sealion.mp3",
+            "sound_name": "Leone marino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sealion.png",
+            "name": "Leone marino"
+        },
+        {
+            "id": "25",
+            "sound": "animals/sounds/turkey.mp3",
+            "sound_name": "tacchino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turkey.png",
+            "name": "tacchino"
+        },
+        {
+            "id": "26",
+            "sound": "animals/sounds/bison.mp3",
+            "sound_name": "bisonte",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bison.png",
+            "name": "bisonte"
+        },
+        {
+            "id": "27",
+            "sound": "animals/sounds/canary.mp3",
+            "sound_name": "canarino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/canary.png",
+            "name": "canarino"
+        },
+        {
+            "id": "28",
+            "sound": "animals/sounds/coyote.mp3",
+            "sound_name": "coyote",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coyote.png",
+            "name": "coyote"
+        },
+        {
+            "id": "29",
+            "sound": "animals/sounds/eagle.mp3",
+            "sound_name": "aquila",
+            "image_puzzle": "",
+            "image": "assets/animals/images/eagle.png",
+            "name": "aquila"
+        },
+        {
+            "id": "30",
+            "sound": "animals/sounds/giantpanda.mp3",
+            "sound_name": "Panda gigante",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giantpanda.png",
+            "name": "Panda gigante"
+        },
+        {
+            "id": "31",
+            "sound": "animals/sounds/hamster.mp3",
+            "sound_name": "criceto",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hamster.png",
+            "name": "criceto"
+        },
+        {
+            "id": "32",
+            "sound": "animals/sounds/jackal.mp3",
+            "sound_name": "sciacallo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jackal.png",
+            "name": "sciacallo"
+        },
+        {
+            "id": "33",
+            "sound": "animals/sounds/leopard.mp3",
+            "sound_name": "leopardo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/leopard.png",
+            "name": "leopardo"
+        },
+        {
+            "id": "34",
+            "sound": "animals/sounds/moose.mp3",
+            "sound_name": "alce",
+            "image_puzzle": "",
+            "image": "assets/animals/images/moose.png",
+            "name": "alce"
+        },
+        {
+            "id": "35",
+            "sound": "animals/sounds/peacock.mp3",
+            "sound_name": "pavone",
+            "image_puzzle": "",
+            "image": "assets/animals/images/peacock.png",
+            "name": "pavone"
+        },
+        {
+            "id": "36",
+            "sound": "animals/sounds/raccoon.mp3",
+            "sound_name": "procione",
+            "image_puzzle": "",
+            "image": "assets/animals/images/raccoon.png",
+            "name": "procione"
+        },
+        {
+            "id": "37",
+            "sound": "animals/sounds/sheep.mp3",
+            "sound_name": "pecore",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sheep.png",
+            "name": "pecore"
+        },
+        {
+            "id": "38",
+            "sound": "animals/sounds/turtle.mp3",
+            "sound_name": "tartaruga",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turtle.png",
+            "name": "tartaruga"
+        },
+        {
+            "id": "39",
+            "sound": "animals/sounds/blackbird.mp3",
+            "sound_name": "merlo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackbird.png",
+            "name": "merlo"
+        },
+        {
+            "id": "40",
+            "sound": "animals/sounds/capybara.mp3",
+            "sound_name": "capibara",
+            "image_puzzle": "",
+            "image": "assets/animals/images/capybara.png",
+            "name": "capibara"
+        },
+        {
+            "id": "41",
+            "sound": "animals/sounds/coypu.mp3",
+            "sound_name": "nutria",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coypu.png",
+            "name": "nutria"
+        },
+        {
+            "id": "42",
+            "sound": "animals/sounds/elephant.mp3",
+            "sound_name": "elefante",
+            "image_puzzle": "",
+            "image": "assets/animals/images/elephant.png",
+            "name": "elefante"
+        },
+        {
+            "id": "43",
+            "sound": "animals/sounds/gibbon.mp3",
+            "sound_name": "gibbone",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gibbon.png",
+            "name": "gibbone"
+        },
+        {
+            "id": "44",
+            "sound": "animals/sounds/hawk.mp3",
+            "sound_name": "falco",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hawk.png",
+            "name": "falco"
+        },
+        {
+            "id": "45",
+            "sound": "animals/sounds/jaguar.mp3",
+            "sound_name": "giaguaro",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jaguar.png",
+            "name": "giaguaro"
+        },
+
+        {
+            "id": "47",
+            "sound": "animals/sounds/mosquito.mp3",
+            "sound_name": "zanzara",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mosquito.png",
+            "name": "zanzara"
+        },
+        {
+            "id": "48",
+            "sound": "animals/sounds/penguin.mp3",
+            "sound_name": "pinguino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/penguin.png",
+            "name": "pinguino"
+        },
+        {
+            "id": "49",
+            "sound": "animals/sounds/redpanda.mp3",
+            "sound_name": "Panda rosso",
+            "image_puzzle": "",
+            "image": "assets/animals/images/redpanda.png",
+            "name": "Panda rosso"
+        },
+        {
+            "id": "50",
+            "sound": "animals/sounds/sloth.mp3",
+            "sound_name": "bradipo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sloth.png",
+            "name": "bradipo"
+        },
+        {
+            "id": "51",
+            "sound": "animals/sounds/anteater.mp3",
+            "sound_name": "formichiere",
+            "image_puzzle": "",
+            "image": "assets/animals/images/anteater.png",
+            "name": "formichiere"
+        },
+        {
+            "id": "52",
+            "sound": "animals/sounds/blackjaguar.mp3",
+            "sound_name": "blackjaguar",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackjaguar.png",
+            "name": "blackjaguar"
+        },
+        {
+            "id": "53",
+            "sound": "animals/sounds/cardinal.mp3",
+            "sound_name": "cardinale",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cardinal.png",
+            "name": "cardinale"
+        },
+        {
+            "id": "54",
+            "sound": "animals/sounds/crocodile.mp3",
+            "sound_name": "coccodrillo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/crocodile.png",
+            "name": "coccodrillo"
+        },
+        {
+            "id": "55",
+            "sound": "animals/sounds/emu.mp3",
+            "sound_name": "emu",
+            "image_puzzle": "",
+            "image": "assets/animals/images/emu.png",
+            "name": "emu"
+        },
+        {
+            "id": "56",
+            "sound": "animals/sounds/giraffe.mp3",
+            "sound_name": "giraffa",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giraffe.png",
+            "name": "giraffa"
+        },
+        {
+            "id": "57",
+            "sound": "animals/sounds/hedgehog.mp3",
+            "sound_name": "riccio",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hedgehog.png",
+            "name": "riccio"
+        },
+        {
+            "id": "58",
+            "sound": "animals/sounds/loon.mp3",
+            "sound_name": "loon",
+            "image_puzzle": "",
+            "image": "assets/animals/images/loon.png",
+            "name": "loon"
+        },
+        {
+            "id": "59",
+            "sound": "animals/sounds/mouse.mp3",
+            "sound_name": "topo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mouse.png",
+            "name": "topo"
+        },
+        {
+            "id": "60",
+            "sound": "animals/sounds/pig.mp3",
+            "sound_name": "maiale",
+            "image_puzzle": "",
+            "image": "assets/animals/images/pig.png",
+            "name": "maiale"
+        },
+        {
+            "id": "61",
+            "sound": "animals/sounds/reindeer.mp3",
+            "sound_name": "renna",
+            "image_puzzle": "",
+            "image": "assets/animals/images/reindeer.png",
+            "name": "renna"
+        },
+        {
+            "id": "62",
+            "sound": "animals/sounds/snake.mp3",
+            "sound_name": "serpente",
+            "image_puzzle": "",
+            "image": "assets/animals/images/snake.png",
+            "name": "serpente"
+        },
+        {
+            "id": "63",
+            "sound": "animals/sounds/walrus.mp3",
+            "sound_name": "tricheco",
+            "image_puzzle": "",
+            "image": "assets/animals/images/walrus.png",
+            "name": "tricheco"
+        },
+        {
+            "id": "64",
+            "sound": "animals/sounds/antelope.mp3",
+            "sound_name": "antilope",
+            "image_puzzle": "",
+            "image": "assets/animals/images/antelope.png",
+            "name": "antilope"
+        },
+        {
+            "id": "65",
+            "sound": "animals/sounds/bluejay.mp3",
+            "sound_name": "bluejay",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bluejay.png",
+            "name": "bluejay"
+        },
+        {
+            "id": "66",
+            "sound": "animals/sounds/cat.mp3",
+            "sound_name": "gatto",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cat.png",
+            "name": "gatto"
+        },
+        {
+            "id": "67",
+            "sound": "animals/sounds/deer.mp3",
+            "sound_name": "cervo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/deer.png",
+            "name": "cervo"
+        },
+        {
+            "id": "68",
+            "sound": "animals/sounds/ferret.mp3",
+            "sound_name": "furetto",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ferret.png",
+            "name": "furetto"
+        },
+        {
+            "id": "69",
+            "sound": "animals/sounds/goat.mp3",
+            "sound_name": "capra",
+            "image_puzzle": "",
+            "image": "assets/animals/images/goat.png",
+            "name": "capra"
+        },
+        {
+            "id": "70",
+            "sound": "animals/sounds/hen.mp3",
+            "sound_name": "gallina",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hen.png",
+            "name": "gallina"
+        },
+        {
+            "id": "71",
+            "sound": "animals/sounds/kangaroo.mp3",
+            "sound_name": "canguro",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kangaroo.png",
+            "name": "canguro"
+        },
+        {
+            "id": "72",
+            "sound": "animals/sounds/lynx.mp3",
+            "sound_name": "lince",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lynx.png",
+            "name": "lince"
+        },
+        {
+            "id": "73",
+            "sound": "animals/sounds/nightingale.mp3",
+            "sound_name": "usignolo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/nightingale.png",
+            "name": "usignolo"
+        },
+        {
+            "id": "74",
+            "sound": "animals/sounds/polarbear.mp3",
+            "sound_name": "orso polare",
+            "image_puzzle": "",
+            "image": "assets/animals/images/polarbear.png",
+            "name": "orso polare"
+        },
+        {
+            "id": "75",
+            "sound": "animals/sounds/rhea.mp3",
+            "sound_name": "rhea",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhea.png",
+            "name": "rhea"
+        },
+        {
+            "id": "76",
+            "sound": "animals/sounds/sparrow.mp3",
+            "sound_name": "passero",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sparrow.png",
+            "name": "passero"
+        },
+        {
+            "id": "77",
+            "sound": "animals/sounds/wasp.mp3",
+            "sound_name": "vespa",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wasp.png",
+            "name": "vespa"
+        },
+        {
+            "id": "78",
+            "sound": "animals/sounds/armadillo.mp3",
+            "sound_name": "armadillo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/armadillo.png",
+            "name": "armadillo"
+        },
+        {
+            "id": "79",
+            "sound": "animals/sounds/boar.mp3",
+            "sound_name": "cinghiale",
+            "image_puzzle": "",
+            "image": "assets/animals/images/boar.png",
+            "name": "cinghiale"
+        },
+        {
+            "id": "80",
+            "sound": "animals/sounds/chaffinch.mp3",
+            "sound_name": "fringuello",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chaffinch.png",
+            "name": "fringuello"
+        },
+        {
+            "id": "81",
+            "sound": "animals/sounds/dog.mp3",
+            "sound_name": "cane",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dog.png",
+            "name": "cane"
+        },
+        {
+            "id": "82",
+            "sound": "animals/sounds/flamingo.mp3",
+            "sound_name": "fenicottero",
+            "image_puzzle": "",
+            "image": "assets/animals/images/flamingo.png",
+            "name": "fenicottero"
+        },
+        {
+            "id": "83",
+            "sound": "animals/sounds/gorilla.mp3",
+            "sound_name": "gorilla",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gorilla.png",
+            "name": "gorilla"
+        },
+        {
+            "id": "84",
+            "sound": "animals/sounds/hippopotamus.mp3",
+            "sound_name": "ippopotamo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hippopotamus.png",
+            "name": "ippopotamo"
+        },
+        {
+            "id": "85",
+            "sound": "animals/sounds/macaque.mp3",
+            "sound_name": "macaco",
+            "image_puzzle": "",
+            "image": "assets/animals/images/macaque.png",
+            "name": "macaco"
+        },
+        {
+            "id": "86",
+            "sound": "animals/sounds/orangutan.mp3",
+            "sound_name": "orangutan",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orangutan.png",
+            "name": "orangutan"
+        },
+        {
+            "id": "87",
+            "sound": "animals/sounds/porcupine.mp3",
+            "sound_name": "porcospino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/porcupine.png",
+            "name": "porcospino"
+        },
+        {
+            "id": "88",
+            "sound": "animals/sounds/rhinoceros.mp3",
+            "sound_name": "rinoceronte",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhinoceros.png",
+            "name": "rinoceronte"
+        },
+        {
+            "id": "89",
+            "sound": "animals/sounds/whale.mp3",
+            "sound_name": "balena",
+            "image_puzzle": "",
+            "image": "assets/animals/images/whale.png",
+            "name": "balena"
+        },
+        {
+            "id": "90",
+            "sound": "animals/sounds/chameleon.mp3",
+            "sound_name": "camaleonte",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chameleon.png",
+            "name": "camaleonte"
+        },
+        {
+            "id": "91",
+            "sound": "animals/sounds/dolphin.mp3",
+            "sound_name": "delfino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dolphin.png",
+            "name": "delfino"
+        },
+        {
+            "id": "92",
+            "sound": "animals/sounds/fly.mp3",
+            "sound_name": "volare",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fly.png",
+            "name": "volare"
+        },
+        {
+            "id": "93",
+            "sound": "animals/sounds/grasshopper.mp3",
+            "sound_name": "cavalletta",
+            "image_puzzle": "",
+            "image": "assets/animals/images/grasshopper.png",
+            "name": "cavalletta"
+        },
+        {
+            "id": "94",
+            "sound": "animals/sounds/hoopoe.mp3",
+            "sound_name": "upupa",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hoopoe.png",
+            "name": "upupa"
+        },
+        {
+            "id": "95",
+            "sound": "animals/sounds/kingfisher.mp3",
+            "sound_name": "martin pescatore",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kingfisher.png",
+            "name": "martin pescatore"
+        },
+        {
+            "id": "96",
+            "sound": "animals/sounds/marmot.mp3",
+            "sound_name": "marmotta",
+            "image_puzzle": "",
+            "image": "assets/animals/images/marmot.png",
+            "name": "marmotta"
+        },
+        {
+            "id": "97",
+            "sound": "animals/sounds/orca.mp3",
+            "sound_name": "orca",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orca.png",
+            "name": "orca"
+        },
+        {
+            "id": "98",
+            "sound": "animals/sounds/squirrel.mp3",
+            "sound_name": "scoiattolo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/squirrel.png",
+            "name": "scoiattolo"
+        },
+        {
+            "id": "99",
+            "sound": "animals/sounds/wolf.mp3",
+            "sound_name": "lupo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wolf.png",
+            "name": "lupo"
+        },
+        {
+            "id": "100",
+            "sound": "animals/sounds/bear.mp3",
+            "sound_name": "orso",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bear.png",
+            "name": "orso"
+        },
+        {
+            "id": "101",
+            "sound": "animals/sounds/buffalo.mp3",
+            "sound_name": "bufalo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/buffalo.png",
+            "name": "bufalo"
+        },
+        {
+            "id": "102",
+            "sound": "animals/sounds/cheetah.mp3",
+            "sound_name": "ghepardo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cheetah.png",
+            "name": "ghepardo"
+        },
+        {
+            "id": "103",
+            "sound": "animals/sounds/donkey.mp3",
+            "sound_name": "asino",
+            "image_puzzle": "",
+            "image": "assets/animals/images/donkey.png",
+            "name": "asino"
+        },
+        {
+            "id": "104",
+            "sound": "animals/sounds/fox.mp3",
+            "sound_name": "Volpe",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fox.png",
+            "name": "Volpe"
+        },
+        {
+            "id": "105",
+            "sound": "animals/sounds/greywagtail.mp3",
+            "sound_name": "Greywagtail",
+            "image_puzzle": "",
+            "image": "assets/animals/images/greywagtail.png",
+            "name": "Greywagtail"
+        },
+
+        {
+            "id": "107",
+            "sound": "animals/sounds/koala.mp3",
+            "sound_name": "koala",
+            "image_puzzle": "",
+            "image": "assets/animals/images/koala.png",
+            "name": "koala"
+        },
+        {
+            "id": "108",
+            "sound": "animals/sounds/meerkat.mp3",
+            "sound_name": "meerkat",
+            "image_puzzle": "",
+            "image": "assets/animals/images/meerkat.png",
+            "name": "meerkat"
+        },
+        {
+            "id": "109",
+            "sound": "animals/sounds/ostrich.mp3",
+            "sound_name": "struzzo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ostrich.png",
+            "name": "struzzo"
+        },
+        {
+            "id": "110",
+            "sound": "animals/sounds/puma.mp3",
+            "sound_name": "puma",
+            "image_puzzle": "",
+            "image": "assets/animals/images/puma.png",
+            "name": "puma"
+        },
+        {
+            "id": "111",
+            "sound": "animals/sounds/rooster.mp3",
+            "sound_name": "Gallo",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rooster.png",
+            "name": "Gallo"
+        },
+        {
+            "id": "112",
+            "sound": "animals/sounds/swan.mp3",
+            "sound_name": "cigno",
+            "image_puzzle": "",
+            "image": "assets/animals/images/swan.png",
+            "name": "cigno"
+        },
+        {
+            "id": "113",
+            "sound": "animals/sounds/yak.mp3",
+            "sound_name": "yak",
+            "image_puzzle": "",
+            "image": "assets/animals/images/yak.png",
+            "name": "yak"
+        }
+    ]
+}

@@ -39,7 +39,7 @@ class _QuizPageState extends State<QuizPage> {
   final FlareControls controls = FlareControls();
   FlareCompletedCallback callback;
   ConfettiController _controller;
-
+  int gamesPlayed =0;
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
   List<Animal> _animals = List<Animal>();
@@ -150,6 +150,14 @@ class _QuizPageState extends State<QuizPage> {
     });
     if (player != null) player.stop();
     player = await audioCache.play(selectedAnimal.sound);
+
+setState(() {
+      gamesPlayed++;
+      if(gamesPlayed % 8 == 0){
+        widget.incriment(true);
+    }
+    });
+
   }
 
   // bool start = true;
@@ -293,8 +301,9 @@ class _QuizPageState extends State<QuizPage> {
                       size: 30,
                       color: Colors.red,
                       onPressed: () {
+                           widget.incriment(false);
                         Navigator.pop(context);
-                        widget.incriment();
+                     
                       },
                     ),
                     Center(

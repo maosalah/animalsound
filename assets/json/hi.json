@@ -1,0 +1,917 @@
+{
+    "animals": [{
+            "id": "106",
+            "sound": "animals/sounds/horse.mp3",
+            "sound_name": "घोड़ा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/horse.png",
+            "name": "घोड़ा"
+        }, {
+            "id": "16",
+            "sound": "animals/sounds/cow.mp3",
+            "sound_name": "गाय",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cow.png",
+            "name": "गाय"
+        },
+        {
+            "id": "46",
+            "sound": "animals/sounds/lion.mp3",
+            "sound_name": "सिंह",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lion.png",
+            "name": "सिंह"
+        },
+        {
+            "id": "0",
+            "sound": "animals/sounds/beaver.mp3",
+            "sound_name": "ऊदबिलाव",
+            "image_puzzle": "",
+            "image": "assets/animals/images/beaver.png",
+            "name": "ऊदबिलाव"
+        },
+        {
+            "id": "1",
+            "sound": "animals/sounds/bull.mp3",
+            "sound_name": "सांड",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bull.png",
+            "name": "सांड"
+        },
+        {
+            "id": "2",
+            "sound": "animals/sounds/chimpanzee.mp3",
+            "sound_name": "चिंपांज़ी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chimpanzee.png",
+            "name": "चिंपांज़ी"
+        },
+        {
+            "id": "3",
+            "sound": "animals/sounds/dove.mp3",
+            "sound_name": "डव",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dove.png",
+            "name": "डव"
+        },
+        {
+            "id": "4",
+            "sound": "animals/sounds/frog.mp3",
+            "sound_name": "मेढक",
+            "image_puzzle": "",
+            "image": "assets/animals/images/frog.png",
+            "name": "मेढक"
+        },
+        {
+            "id": "5",
+            "sound": "animals/sounds/guineafowl.mp3",
+            "sound_name": "गिनी मुर्गा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineafowl.png",
+            "name": "गिनी मुर्गा"
+        },
+        {
+            "id": "6",
+            "sound": "animals/sounds/hyena.mp3",
+            "sound_name": "लकड़बग्धा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hyena.png",
+            "name": "लकड़बग्धा"
+        },
+        {
+            "id": "7",
+            "sound": "animals/sounds/lama.mp3",
+            "sound_name": "लामा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lama.png",
+            "name": "लामा"
+        },
+        {
+            "id": "8",
+            "sound": "animals/sounds/mongoose.mp3",
+            "sound_name": "नेवला",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mongoose.png",
+            "name": "नेवला"
+        },
+        {
+            "id": "9",
+            "sound": "animals/sounds/otter.mp3",
+            "sound_name": "ऊद",
+            "image_puzzle": "",
+            "image": "assets/animals/images/otter.png",
+            "name": "ऊद"
+        },
+        {
+            "id": "10",
+            "sound": "animals/sounds/quail.mp3",
+            "sound_name": "बटेर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/quail.png",
+            "name": "बटेर"
+        },
+        {
+            "id": "11",
+            "sound": "animals/sounds/seagull.mp3",
+            "sound_name": "गंगा-चिल्ली",
+            "image_puzzle": "",
+            "image": "assets/animals/images/seagull.png",
+            "name": "गंगा-चिल्ली"
+        },
+        {
+            "id": "12",
+            "sound": "animals/sounds/tiger.mp3",
+            "sound_name": "बाघ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/tiger.png",
+            "name": "बाघ"
+        },
+        {
+            "id": "13",
+            "sound": "animals/sounds/zebra.mp3",
+            "sound_name": "ज़ेबरा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/zebra.png",
+            "name": "ज़ेबरा"
+        },
+        {
+            "id": "14",
+            "sound": "animals/sounds/bees.mp3",
+            "sound_name": "मधुमक्खियों",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bees.png",
+            "name": "मधुमक्खियों"
+        },
+        {
+            "id": "15",
+            "sound": "animals/sounds/camel.mp3",
+            "sound_name": "ऊंट",
+            "image_puzzle": "",
+            "image": "assets/animals/images/camel.png",
+            "name": "ऊंट"
+        },
+
+        {
+            "id": "17",
+            "sound": "animals/sounds/duck.mp3",
+            "sound_name": "बत्तख",
+            "image_puzzle": "",
+            "image": "assets/animals/images/duck.png",
+            "name": "बत्तख"
+        },
+        {
+            "id": "18",
+            "sound": "animals/sounds/geese.mp3",
+            "sound_name": "कुछ कलहंस",
+            "image_puzzle": "",
+            "image": "assets/animals/images/geese.png",
+            "name": "कुछ कलहंस"
+        },
+        {
+            "id": "19",
+            "sound": "animals/sounds/guineapig.mp3",
+            "sound_name": "गिनी पिग",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineapig.png",
+            "name": "गिनी पिग"
+        },
+        {
+            "id": "20",
+            "sound": "animals/sounds/lemur.mp3",
+            "sound_name": "बंदर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lemur.png",
+            "name": "बंदर"
+        },
+        {
+            "id": "21",
+            "sound": "animals/sounds/monkey.mp3",
+            "sound_name": "बंदर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/monkey.png",
+            "name": "बंदर"
+        },
+        {
+            "id": "22",
+            "sound": "animals/sounds/parrot.mp3",
+            "sound_name": "तोता",
+            "image_puzzle": "",
+            "image": "assets/animals/images/parrot.png",
+            "name": "तोता"
+        },
+        {
+            "id": "23",
+            "sound": "animals/sounds/rabbit.mp3",
+            "sound_name": "खरगोश",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rabbit.png",
+            "name": "खरगोश"
+        },
+        {
+            "id": "24",
+            "sound": "animals/sounds/sealion.mp3",
+            "sound_name": "सील",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sealion.png",
+            "name": "सील"
+        },
+        {
+            "id": "25",
+            "sound": "animals/sounds/turkey.mp3",
+            "sound_name": "तुर्की",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turkey.png",
+            "name": "तुर्की"
+        },
+        {
+            "id": "26",
+            "sound": "animals/sounds/bison.mp3",
+            "sound_name": "बिजोन",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bison.png",
+            "name": "बिजोन"
+        },
+        {
+            "id": "27",
+            "sound": "animals/sounds/canary.mp3",
+            "sound_name": "पीतचटकी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/canary.png",
+            "name": "पीतचटकी"
+        },
+        {
+            "id": "28",
+            "sound": "animals/sounds/coyote.mp3",
+            "sound_name": "कोयोट",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coyote.png",
+            "name": "कोयोट"
+        },
+        {
+            "id": "29",
+            "sound": "animals/sounds/eagle.mp3",
+            "sound_name": "ईगल",
+            "image_puzzle": "",
+            "image": "assets/animals/images/eagle.png",
+            "name": "ईगल"
+        },
+        {
+            "id": "30",
+            "sound": "animals/sounds/giantpanda.mp3",
+            "sound_name": "विशालकाय पांडा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giantpanda.png",
+            "name": "विशालकाय पांडा"
+        },
+        {
+            "id": "31",
+            "sound": "animals/sounds/hamster.mp3",
+            "sound_name": "हम्सटर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hamster.png",
+            "name": "हम्सटर"
+        },
+        {
+            "id": "32",
+            "sound": "animals/sounds/jackal.mp3",
+            "sound_name": "सियार",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jackal.png",
+            "name": "सियार"
+        },
+        {
+            "id": "33",
+            "sound": "animals/sounds/leopard.mp3",
+            "sound_name": "तेंदुए",
+            "image_puzzle": "",
+            "image": "assets/animals/images/leopard.png",
+            "name": "तेंदुए"
+        },
+        {
+            "id": "34",
+            "sound": "animals/sounds/moose.mp3",
+            "sound_name": "मूस",
+            "image_puzzle": "",
+            "image": "assets/animals/images/moose.png",
+            "name": "मूस"
+        },
+        {
+            "id": "35",
+            "sound": "animals/sounds/peacock.mp3",
+            "sound_name": "मोर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/peacock.png",
+            "name": "मोर"
+        },
+        {
+            "id": "36",
+            "sound": "animals/sounds/raccoon.mp3",
+            "sound_name": "एक प्रकार का जानवर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/raccoon.png",
+            "name": "एक प्रकार का जानवर"
+        },
+        {
+            "id": "37",
+            "sound": "animals/sounds/sheep.mp3",
+            "sound_name": "भेड़",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sheep.png",
+            "name": "भेड़"
+        },
+        {
+            "id": "38",
+            "sound": "animals/sounds/turtle.mp3",
+            "sound_name": "कछुए",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turtle.png",
+            "name": "कछुए"
+        },
+        {
+            "id": "39",
+            "sound": "animals/sounds/blackbird.mp3",
+            "sound_name": "ब्लेकबेर्द",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackbird.png",
+            "name": "ब्लेकबेर्द"
+        },
+        {
+            "id": "40",
+            "sound": "animals/sounds/capybara.mp3",
+            "sound_name": "capybara",
+            "image_puzzle": "",
+            "image": "assets/animals/images/capybara.png",
+            "name": "capybara"
+        },
+        {
+            "id": "41",
+            "sound": "animals/sounds/coypu.mp3",
+            "sound_name": "समुद्री चूहा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coypu.png",
+            "name": "समुद्री चूहा"
+        },
+        {
+            "id": "42",
+            "sound": "animals/sounds/elephant.mp3",
+            "sound_name": "हाथी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/elephant.png",
+            "name": "हाथी"
+        },
+        {
+            "id": "43",
+            "sound": "animals/sounds/gibbon.mp3",
+            "sound_name": "लंगूर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gibbon.png",
+            "name": "लंगूर"
+        },
+        {
+            "id": "44",
+            "sound": "animals/sounds/hawk.mp3",
+            "sound_name": "बाज़",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hawk.png",
+            "name": "बाज़"
+        },
+        {
+            "id": "45",
+            "sound": "animals/sounds/jaguar.mp3",
+            "sound_name": "एक प्रकार का जानवर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jaguar.png",
+            "name": "एक प्रकार का जानवर"
+        },
+
+        {
+            "id": "47",
+            "sound": "animals/sounds/mosquito.mp3",
+            "sound_name": "मच्छर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mosquito.png",
+            "name": "मच्छर"
+        },
+        {
+            "id": "48",
+            "sound": "animals/sounds/penguin.mp3",
+            "sound_name": "पेंगुइन",
+            "image_puzzle": "",
+            "image": "assets/animals/images/penguin.png",
+            "name": "पेंगुइन"
+        },
+        {
+            "id": "49",
+            "sound": "animals/sounds/redpanda.mp3",
+            "sound_name": "लाल पांडा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/redpanda.png",
+            "name": "लाल पांडा"
+        },
+        {
+            "id": "50",
+            "sound": "animals/sounds/sloth.mp3",
+            "sound_name": "आलस",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sloth.png",
+            "name": "आलस"
+        },
+        {
+            "id": "51",
+            "sound": "animals/sounds/anteater.mp3",
+            "sound_name": "anteater",
+            "image_puzzle": "",
+            "image": "assets/animals/images/anteater.png",
+            "name": "anteater"
+        },
+        {
+            "id": "52",
+            "sound": "animals/sounds/blackjaguar.mp3",
+            "sound_name": "blackjaguar",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackjaguar.png",
+            "name": "blackjaguar"
+        },
+        {
+            "id": "53",
+            "sound": "animals/sounds/cardinal.mp3",
+            "sound_name": "कार्डिनल",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cardinal.png",
+            "name": "कार्डिनल"
+        },
+        {
+            "id": "54",
+            "sound": "animals/sounds/crocodile.mp3",
+            "sound_name": "मगरमच्छ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/crocodile.png",
+            "name": "मगरमच्छ"
+        },
+        {
+            "id": "55",
+            "sound": "animals/sounds/emu.mp3",
+            "sound_name": "एमु",
+            "image_puzzle": "",
+            "image": "assets/animals/images/emu.png",
+            "name": "एमु"
+        },
+        {
+            "id": "56",
+            "sound": "animals/sounds/giraffe.mp3",
+            "sound_name": "जिराफ़",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giraffe.png",
+            "name": "जिराफ़"
+        },
+        {
+            "id": "57",
+            "sound": "animals/sounds/hedgehog.mp3",
+            "sound_name": "कांटेदार जंगली चूहा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hedgehog.png",
+            "name": "कांटेदार जंगली चूहा"
+        },
+        {
+            "id": "58",
+            "sound": "animals/sounds/loon.mp3",
+            "sound_name": "एक प्रकार की पक्षी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/loon.png",
+            "name": "एक प्रकार की पक्षी"
+        },
+        {
+            "id": "59",
+            "sound": "animals/sounds/mouse.mp3",
+            "sound_name": "चूहा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mouse.png",
+            "name": "चूहा"
+        },
+        {
+            "id": "60",
+            "sound": "animals/sounds/pig.mp3",
+            "sound_name": "सूअर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/pig.png",
+            "name": "सूअर"
+        },
+        {
+            "id": "61",
+            "sound": "animals/sounds/reindeer.mp3",
+            "sound_name": "हिरन",
+            "image_puzzle": "",
+            "image": "assets/animals/images/reindeer.png",
+            "name": "हिरन"
+        },
+        {
+            "id": "62",
+            "sound": "animals/sounds/snake.mp3",
+            "sound_name": "साँप",
+            "image_puzzle": "",
+            "image": "assets/animals/images/snake.png",
+            "name": "साँप"
+        },
+        {
+            "id": "63",
+            "sound": "animals/sounds/walrus.mp3",
+            "sound_name": "वालरस",
+            "image_puzzle": "",
+            "image": "assets/animals/images/walrus.png",
+            "name": "वालरस"
+        },
+        {
+            "id": "64",
+            "sound": "animals/sounds/antelope.mp3",
+            "sound_name": "मृग",
+            "image_puzzle": "",
+            "image": "assets/animals/images/antelope.png",
+            "name": "मृग"
+        },
+        {
+            "id": "65",
+            "sound": "animals/sounds/bluejay.mp3",
+            "sound_name": "ब्लू जे",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bluejay.png",
+            "name": "ब्लू जे"
+        },
+        {
+            "id": "66",
+            "sound": "animals/sounds/cat.mp3",
+            "sound_name": "बिल्ली",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cat.png",
+            "name": "बिल्ली"
+        },
+        {
+            "id": "67",
+            "sound": "animals/sounds/deer.mp3",
+            "sound_name": "हिरन",
+            "image_puzzle": "",
+            "image": "assets/animals/images/deer.png",
+            "name": "हिरन"
+        },
+        {
+            "id": "68",
+            "sound": "animals/sounds/ferret.mp3",
+            "sound_name": "भगाना",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ferret.png",
+            "name": "भगाना"
+        },
+        {
+            "id": "69",
+            "sound": "animals/sounds/goat.mp3",
+            "sound_name": "बकरा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/goat.png",
+            "name": "बकरा"
+        },
+        {
+            "id": "70",
+            "sound": "animals/sounds/hen.mp3",
+            "sound_name": "मुर्गी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hen.png",
+            "name": "मुर्गी"
+        },
+        {
+            "id": "71",
+            "sound": "animals/sounds/kangaroo.mp3",
+            "sound_name": "कंगेरू",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kangaroo.png",
+            "name": "कंगेरू"
+        },
+        {
+            "id": "72",
+            "sound": "animals/sounds/lynx.mp3",
+            "sound_name": "बनबिलाव",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lynx.png",
+            "name": "बनबिलाव"
+        },
+        {
+            "id": "73",
+            "sound": "animals/sounds/nightingale.mp3",
+            "sound_name": "बुलबुल",
+            "image_puzzle": "",
+            "image": "assets/animals/images/nightingale.png",
+            "name": "बुलबुल"
+        },
+        {
+            "id": "74",
+            "sound": "animals/sounds/polarbear.mp3",
+            "sound_name": "ध्रुवीय भालू",
+            "image_puzzle": "",
+            "image": "assets/animals/images/polarbear.png",
+            "name": "ध्रुवीय भालू"
+        },
+        {
+            "id": "75",
+            "sound": "animals/sounds/rhea.mp3",
+            "sound_name": "रिया",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhea.png",
+            "name": "रिया"
+        },
+        {
+            "id": "76",
+            "sound": "animals/sounds/sparrow.mp3",
+            "sound_name": "गौरैया",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sparrow.png",
+            "name": "गौरैया"
+        },
+        {
+            "id": "77",
+            "sound": "animals/sounds/wasp.mp3",
+            "sound_name": "हड्डा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wasp.png",
+            "name": "हड्डा"
+        },
+        {
+            "id": "78",
+            "sound": "animals/sounds/armadillo.mp3",
+            "sound_name": "वर्मी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/armadillo.png",
+            "name": "वर्मी"
+        },
+        {
+            "id": "79",
+            "sound": "animals/sounds/boar.mp3",
+            "sound_name": "सूअर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/boar.png",
+            "name": "सूअर"
+        },
+        {
+            "id": "80",
+            "sound": "animals/sounds/chaffinch.mp3",
+            "sound_name": "चफिंच",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chaffinch.png",
+            "name": "चफिंच"
+        },
+        {
+            "id": "81",
+            "sound": "animals/sounds/dog.mp3",
+            "sound_name": "कुत्ता",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dog.png",
+            "name": "कुत्ता"
+        },
+        {
+            "id": "82",
+            "sound": "animals/sounds/flamingo.mp3",
+            "sound_name": "मराल",
+            "image_puzzle": "",
+            "image": "assets/animals/images/flamingo.png",
+            "name": "मराल"
+        },
+        {
+            "id": "83",
+            "sound": "animals/sounds/gorilla.mp3",
+            "sound_name": "गोरिल्ला",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gorilla.png",
+            "name": "गोरिल्ला"
+        },
+        {
+            "id": "84",
+            "sound": "animals/sounds/hippopotamus.mp3",
+            "sound_name": "जलहस्ती",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hippopotamus.png",
+            "name": "जलहस्ती"
+        },
+        {
+            "id": "85",
+            "sound": "animals/sounds/macaque.mp3",
+            "sound_name": "अफ्रीका का लंगूर",
+            "image_puzzle": "",
+            "image": "assets/animals/images/macaque.png",
+            "name": "अफ्रीका का लंगूर"
+        },
+        {
+            "id": "86",
+            "sound": "animals/sounds/orangutan.mp3",
+            "sound_name": "आरंगुटान",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orangutan.png",
+            "name": "आरंगुटान"
+        },
+        {
+            "id": "87",
+            "sound": "animals/sounds/porcupine.mp3",
+            "sound_name": "साही",
+            "image_puzzle": "",
+            "image": "assets/animals/images/porcupine.png",
+            "name": "साही"
+        },
+        {
+            "id": "88",
+            "sound": "animals/sounds/rhinoceros.mp3",
+            "sound_name": "गैंडा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhinoceros.png",
+            "name": "गैंडा"
+        },
+        {
+            "id": "89",
+            "sound": "animals/sounds/whale.mp3",
+            "sound_name": "व्हेल",
+            "image_puzzle": "",
+            "image": "assets/animals/images/whale.png",
+            "name": "व्हेल"
+        },
+        {
+            "id": "90",
+            "sound": "animals/sounds/chameleon.mp3",
+            "sound_name": "गिरगिट",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chameleon.png",
+            "name": "गिरगिट"
+        },
+        {
+            "id": "91",
+            "sound": "animals/sounds/dolphin.mp3",
+            "sound_name": "डॉल्फिन",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dolphin.png",
+            "name": "डॉल्फिन"
+        },
+        {
+            "id": "92",
+            "sound": "animals/sounds/fly.mp3",
+            "sound_name": "उड़ना",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fly.png",
+            "name": "उड़ना"
+        },
+        {
+            "id": "93",
+            "sound": "animals/sounds/grasshopper.mp3",
+            "sound_name": "टिड्डी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/grasshopper.png",
+            "name": "टिड्डी"
+        },
+        {
+            "id": "94",
+            "sound": "animals/sounds/hoopoe.mp3",
+            "sound_name": "हुपु",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hoopoe.png",
+            "name": "हुपु"
+        },
+        {
+            "id": "95",
+            "sound": "animals/sounds/kingfisher.mp3",
+            "sound_name": "नीलकंठ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kingfisher.png",
+            "name": "नीलकंठ"
+        },
+        {
+            "id": "96",
+            "sound": "animals/sounds/marmot.mp3",
+            "sound_name": "मर्मोट",
+            "image_puzzle": "",
+            "image": "assets/animals/images/marmot.png",
+            "name": "मर्मोट"
+        },
+        {
+            "id": "97",
+            "sound": "animals/sounds/orca.mp3",
+            "sound_name": "ओर्का",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orca.png",
+            "name": "ओर्का"
+        },
+        {
+            "id": "98",
+            "sound": "animals/sounds/squirrel.mp3",
+            "sound_name": "गिलहरी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/squirrel.png",
+            "name": "गिलहरी"
+        },
+        {
+            "id": "99",
+            "sound": "animals/sounds/wolf.mp3",
+            "sound_name": "भेड़िया",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wolf.png",
+            "name": "भेड़िया"
+        },
+        {
+            "id": "100",
+            "sound": "animals/sounds/bear.mp3",
+            "sound_name": "भालू",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bear.png",
+            "name": "भालू"
+        },
+        {
+            "id": "101",
+            "sound": "animals/sounds/buffalo.mp3",
+            "sound_name": "भेंस",
+            "image_puzzle": "",
+            "image": "assets/animals/images/buffalo.png",
+            "name": "भेंस"
+        },
+        {
+            "id": "102",
+            "sound": "animals/sounds/cheetah.mp3",
+            "sound_name": "चीता",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cheetah.png",
+            "name": "चीता"
+        },
+        {
+            "id": "103",
+            "sound": "animals/sounds/donkey.mp3",
+            "sound_name": "गधा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/donkey.png",
+            "name": "गधा"
+        },
+        {
+            "id": "104",
+            "sound": "animals/sounds/fox.mp3",
+            "sound_name": "लोमड़ी",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fox.png",
+            "name": "लोमड़ी"
+        },
+        {
+            "id": "105",
+            "sound": "animals/sounds/greywagtail.mp3",
+            "sound_name": "greywagtail",
+            "image_puzzle": "",
+            "image": "assets/animals/images/greywagtail.png",
+            "name": "greywagtail"
+        },
+
+        {
+            "id": "107",
+            "sound": "animals/sounds/koala.mp3",
+            "sound_name": "कोअला",
+            "image_puzzle": "",
+            "image": "assets/animals/images/koala.png",
+            "name": "कोअला"
+        },
+        {
+            "id": "108",
+            "sound": "animals/sounds/meerkat.mp3",
+            "sound_name": "Meerkat",
+            "image_puzzle": "",
+            "image": "assets/animals/images/meerkat.png",
+            "name": "Meerkat"
+        },
+        {
+            "id": "109",
+            "sound": "animals/sounds/ostrich.mp3",
+            "sound_name": "शुतुरमुर्ग",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ostrich.png",
+            "name": "शुतुरमुर्ग"
+        },
+        {
+            "id": "110",
+            "sound": "animals/sounds/puma.mp3",
+            "sound_name": "प्यूमा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/puma.png",
+            "name": "प्यूमा"
+        },
+        {
+            "id": "111",
+            "sound": "animals/sounds/rooster.mp3",
+            "sound_name": "मुरग़ा",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rooster.png",
+            "name": "मुरग़ा"
+        },
+        {
+            "id": "112",
+            "sound": "animals/sounds/swan.mp3",
+            "sound_name": "स्वैन",
+            "image_puzzle": "",
+            "image": "assets/animals/images/swan.png",
+            "name": "स्वैन"
+        },
+        {
+            "id": "113",
+            "sound": "animals/sounds/yak.mp3",
+            "sound_name": "याक",
+            "image_puzzle": "",
+            "image": "assets/animals/images/yak.png",
+            "name": "याक"
+        }
+    ]
+}

@@ -58,8 +58,9 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                         size: 30,
                         color: Colors.red,
                         onPressed: () {
+                          widget.incriment(false);
                           Navigator.pop(context);
-                          widget.incriment();
+                       
                         },
                       ),
                       Center(
@@ -131,6 +132,7 @@ class _PuzzleLevelState extends State<PuzzleLevel> {
                                       mainPlayer: widget.mainPlayer,
                                       startPlayer: widget.startPlayer,
                                       stopPlayer: widget.stopPlayer,
+                                       incriment: widget.incriment
                                     )),
                           );
                         },

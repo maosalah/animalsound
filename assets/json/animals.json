@@ -1,8 +1,5 @@
 {
-    "animals": [
-
-
-        {
+    "animals": [{
             "id": "106",
             "sound": "animals/sounds/horse.mp3",
             "sound_name": "horse",

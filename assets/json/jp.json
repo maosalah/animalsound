@@ -1,0 +1,917 @@
+{
+    "animals": [{
+            "id": "106",
+            "sound": "animals/sounds/horse.mp3",
+            "sound_name": "うま",
+            "image_puzzle": "",
+            "image": "assets/animals/images/horse.png",
+            "name": "うま"
+        }, {
+            "id": "16",
+            "sound": "animals/sounds/cow.mp3",
+            "sound_name": "牛",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cow.png",
+            "name": "牛"
+        },
+        {
+            "id": "46",
+            "sound": "animals/sounds/lion.mp3",
+            "sound_name": "ライオン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lion.png",
+            "name": "ライオン"
+        },
+        {
+            "id": "0",
+            "sound": "animals/sounds/beaver.mp3",
+            "sound_name": "ビーバー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/beaver.png",
+            "name": "ビーバー"
+        },
+        {
+            "id": "1",
+            "sound": "animals/sounds/bull.mp3",
+            "sound_name": "ブル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bull.png",
+            "name": "ブル"
+        },
+        {
+            "id": "2",
+            "sound": "animals/sounds/chimpanzee.mp3",
+            "sound_name": "チンパンジー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chimpanzee.png",
+            "name": "チンパンジー"
+        },
+        {
+            "id": "3",
+            "sound": "animals/sounds/dove.mp3",
+            "sound_name": "鳩",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dove.png",
+            "name": "鳩"
+        },
+        {
+            "id": "4",
+            "sound": "animals/sounds/frog.mp3",
+            "sound_name": "カエル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/frog.png",
+            "name": "カエル"
+        },
+        {
+            "id": "5",
+            "sound": "animals/sounds/guineafowl.mp3",
+            "sound_name": "ホロホロチョウ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineafowl.png",
+            "name": "ホロホロチョウ"
+        },
+        {
+            "id": "6",
+            "sound": "animals/sounds/hyena.mp3",
+            "sound_name": "ハイエナ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hyena.png",
+            "name": "ハイエナ"
+        },
+        {
+            "id": "7",
+            "sound": "animals/sounds/lama.mp3",
+            "sound_name": "ラマ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lama.png",
+            "name": "ラマ"
+        },
+        {
+            "id": "8",
+            "sound": "animals/sounds/mongoose.mp3",
+            "sound_name": "マングース",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mongoose.png",
+            "name": "マングース"
+        },
+        {
+            "id": "9",
+            "sound": "animals/sounds/otter.mp3",
+            "sound_name": "カワウソ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/otter.png",
+            "name": "カワウソ"
+        },
+        {
+            "id": "10",
+            "sound": "animals/sounds/quail.mp3",
+            "sound_name": "ウズラ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/quail.png",
+            "name": "ウズラ"
+        },
+        {
+            "id": "11",
+            "sound": "animals/sounds/seagull.mp3",
+            "sound_name": "カモメ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/seagull.png",
+            "name": "カモメ"
+        },
+        {
+            "id": "12",
+            "sound": "animals/sounds/tiger.mp3",
+            "sound_name": "虎",
+            "image_puzzle": "",
+            "image": "assets/animals/images/tiger.png",
+            "name": "虎"
+        },
+        {
+            "id": "13",
+            "sound": "animals/sounds/zebra.mp3",
+            "sound_name": "シマウマ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/zebra.png",
+            "name": "シマウマ"
+        },
+        {
+            "id": "14",
+            "sound": "animals/sounds/bees.mp3",
+            "sound_name": "ミツバチ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bees.png",
+            "name": "ミツバチ"
+        },
+        {
+            "id": "15",
+            "sound": "animals/sounds/camel.mp3",
+            "sound_name": "キャメル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/camel.png",
+            "name": "キャメル"
+        },
+
+        {
+            "id": "17",
+            "sound": "animals/sounds/duck.mp3",
+            "sound_name": "アヒル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/duck.png",
+            "name": "アヒル"
+        },
+        {
+            "id": "18",
+            "sound": "animals/sounds/geese.mp3",
+            "sound_name": "ガチョウ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/geese.png",
+            "name": "ガチョウ"
+        },
+        {
+            "id": "19",
+            "sound": "animals/sounds/guineapig.mp3",
+            "sound_name": "モルモット",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineapig.png",
+            "name": "モルモット"
+        },
+        {
+            "id": "20",
+            "sound": "animals/sounds/lemur.mp3",
+            "sound_name": "キツネザル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lemur.png",
+            "name": "キツネザル"
+        },
+        {
+            "id": "21",
+            "sound": "animals/sounds/monkey.mp3",
+            "sound_name": "モンキー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/monkey.png",
+            "name": "モンキー"
+        },
+        {
+            "id": "22",
+            "sound": "animals/sounds/parrot.mp3",
+            "sound_name": "オウム",
+            "image_puzzle": "",
+            "image": "assets/animals/images/parrot.png",
+            "name": "オウム"
+        },
+        {
+            "id": "23",
+            "sound": "animals/sounds/rabbit.mp3",
+            "sound_name": "ウサギ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rabbit.png",
+            "name": "ウサギ"
+        },
+        {
+            "id": "24",
+            "sound": "animals/sounds/sealion.mp3",
+            "sound_name": "アシカ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sealion.png",
+            "name": "アシカ"
+        },
+        {
+            "id": "25",
+            "sound": "animals/sounds/turkey.mp3",
+            "sound_name": "七面鳥",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turkey.png",
+            "name": "七面鳥"
+        },
+        {
+            "id": "26",
+            "sound": "animals/sounds/bison.mp3",
+            "sound_name": "バイソン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bison.png",
+            "name": "バイソン"
+        },
+        {
+            "id": "27",
+            "sound": "animals/sounds/canary.mp3",
+            "sound_name": "カナリア",
+            "image_puzzle": "",
+            "image": "assets/animals/images/canary.png",
+            "name": "カナリア"
+        },
+        {
+            "id": "28",
+            "sound": "animals/sounds/coyote.mp3",
+            "sound_name": "コヨーテ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coyote.png",
+            "name": "コヨーテ"
+        },
+        {
+            "id": "29",
+            "sound": "animals/sounds/eagle.mp3",
+            "sound_name": "鷲",
+            "image_puzzle": "",
+            "image": "assets/animals/images/eagle.png",
+            "name": "鷲"
+        },
+        {
+            "id": "30",
+            "sound": "animals/sounds/giantpanda.mp3",
+            "sound_name": "ジャイアントパンダ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giantpanda.png",
+            "name": "ジャイアントパンダ"
+        },
+        {
+            "id": "31",
+            "sound": "animals/sounds/hamster.mp3",
+            "sound_name": "ハムスター",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hamster.png",
+            "name": "ハムスター"
+        },
+        {
+            "id": "32",
+            "sound": "animals/sounds/jackal.mp3",
+            "sound_name": "ジャッカル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jackal.png",
+            "name": "ジャッカル"
+        },
+        {
+            "id": "33",
+            "sound": "animals/sounds/leopard.mp3",
+            "sound_name": "ヒョウ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/leopard.png",
+            "name": "ヒョウ"
+        },
+        {
+            "id": "34",
+            "sound": "animals/sounds/moose.mp3",
+            "sound_name": "ムース",
+            "image_puzzle": "",
+            "image": "assets/animals/images/moose.png",
+            "name": "ムース"
+        },
+        {
+            "id": "35",
+            "sound": "animals/sounds/peacock.mp3",
+            "sound_name": "孔雀",
+            "image_puzzle": "",
+            "image": "assets/animals/images/peacock.png",
+            "name": "孔雀"
+        },
+        {
+            "id": "36",
+            "sound": "animals/sounds/raccoon.mp3",
+            "sound_name": "ラクーン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/raccoon.png",
+            "name": "ラクーン"
+        },
+        {
+            "id": "37",
+            "sound": "animals/sounds/sheep.mp3",
+            "sound_name": "羊",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sheep.png",
+            "name": "羊"
+        },
+        {
+            "id": "38",
+            "sound": "animals/sounds/turtle.mp3",
+            "sound_name": "カメ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turtle.png",
+            "name": "カメ"
+        },
+        {
+            "id": "39",
+            "sound": "animals/sounds/blackbird.mp3",
+            "sound_name": "黒い鳥",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackbird.png",
+            "name": "黒い鳥"
+        },
+        {
+            "id": "40",
+            "sound": "animals/sounds/capybara.mp3",
+            "sound_name": "カピバラ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/capybara.png",
+            "name": "カピバラ"
+        },
+        {
+            "id": "41",
+            "sound": "animals/sounds/coypu.mp3",
+            "sound_name": "ヌートリア",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coypu.png",
+            "name": "ヌートリア"
+        },
+        {
+            "id": "42",
+            "sound": "animals/sounds/elephant.mp3",
+            "sound_name": "象",
+            "image_puzzle": "",
+            "image": "assets/animals/images/elephant.png",
+            "name": "象"
+        },
+        {
+            "id": "43",
+            "sound": "animals/sounds/gibbon.mp3",
+            "sound_name": "テナガザル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gibbon.png",
+            "name": "テナガザル"
+        },
+        {
+            "id": "44",
+            "sound": "animals/sounds/hawk.mp3",
+            "sound_name": "鷹",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hawk.png",
+            "name": "鷹"
+        },
+        {
+            "id": "45",
+            "sound": "animals/sounds/jaguar.mp3",
+            "sound_name": "ジャガー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jaguar.png",
+            "name": "ジャガー"
+        },
+
+        {
+            "id": "47",
+            "sound": "animals/sounds/mosquito.mp3",
+            "sound_name": "蚊",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mosquito.png",
+            "name": "蚊"
+        },
+        {
+            "id": "48",
+            "sound": "animals/sounds/penguin.mp3",
+            "sound_name": "ペンギン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/penguin.png",
+            "name": "ペンギン"
+        },
+        {
+            "id": "49",
+            "sound": "animals/sounds/redpanda.mp3",
+            "sound_name": "レッサーパンダ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/redpanda.png",
+            "name": "レッサーパンダ"
+        },
+        {
+            "id": "50",
+            "sound": "animals/sounds/sloth.mp3",
+            "sound_name": "怠惰",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sloth.png",
+            "name": "怠惰"
+        },
+        {
+            "id": "51",
+            "sound": "animals/sounds/anteater.mp3",
+            "sound_name": "アリクイ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/anteater.png",
+            "name": "アリクイ"
+        },
+        {
+            "id": "52",
+            "sound": "animals/sounds/blackjaguar.mp3",
+            "sound_name": "ブラックジャガー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackjaguar.png",
+            "name": "ブラックジャガー"
+        },
+        {
+            "id": "53",
+            "sound": "animals/sounds/cardinal.mp3",
+            "sound_name": "枢機卿",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cardinal.png",
+            "name": "枢機卿"
+        },
+        {
+            "id": "54",
+            "sound": "animals/sounds/crocodile.mp3",
+            "sound_name": "クロコダイル",
+            "image_puzzle": "",
+            "image": "assets/animals/images/crocodile.png",
+            "name": "クロコダイル"
+        },
+        {
+            "id": "55",
+            "sound": "animals/sounds/emu.mp3",
+            "sound_name": "エミュー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/emu.png",
+            "name": "エミュー"
+        },
+        {
+            "id": "56",
+            "sound": "animals/sounds/giraffe.mp3",
+            "sound_name": "キリン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giraffe.png",
+            "name": "キリン"
+        },
+        {
+            "id": "57",
+            "sound": "animals/sounds/hedgehog.mp3",
+            "sound_name": "ハリネズミ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hedgehog.png",
+            "name": "ハリネズミ"
+        },
+        {
+            "id": "58",
+            "sound": "animals/sounds/loon.mp3",
+            "sound_name": "アビ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/loon.png",
+            "name": "アビ"
+        },
+        {
+            "id": "59",
+            "sound": "animals/sounds/mouse.mp3",
+            "sound_name": "マウス",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mouse.png",
+            "name": "マウス"
+        },
+        {
+            "id": "60",
+            "sound": "animals/sounds/pig.mp3",
+            "sound_name": "豚",
+            "image_puzzle": "",
+            "image": "assets/animals/images/pig.png",
+            "name": "豚"
+        },
+        {
+            "id": "61",
+            "sound": "animals/sounds/reindeer.mp3",
+            "sound_name": "トナカイ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/reindeer.png",
+            "name": "トナカイ"
+        },
+        {
+            "id": "62",
+            "sound": "animals/sounds/snake.mp3",
+            "sound_name": "ヘビ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/snake.png",
+            "name": "ヘビ"
+        },
+        {
+            "id": "63",
+            "sound": "animals/sounds/walrus.mp3",
+            "sound_name": "セイウチ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/walrus.png",
+            "name": "セイウチ"
+        },
+        {
+            "id": "64",
+            "sound": "animals/sounds/antelope.mp3",
+            "sound_name": "アンテロープ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/antelope.png",
+            "name": "アンテロープ"
+        },
+        {
+            "id": "65",
+            "sound": "animals/sounds/bluejay.mp3",
+            "sound_name": "アオカケス",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bluejay.png",
+            "name": "アオカケス"
+        },
+        {
+            "id": "66",
+            "sound": "animals/sounds/cat.mp3",
+            "sound_name": "ネコ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cat.png",
+            "name": "ネコ"
+        },
+        {
+            "id": "67",
+            "sound": "animals/sounds/deer.mp3",
+            "sound_name": "鹿",
+            "image_puzzle": "",
+            "image": "assets/animals/images/deer.png",
+            "name": "鹿"
+        },
+        {
+            "id": "68",
+            "sound": "animals/sounds/ferret.mp3",
+            "sound_name": "フェレット",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ferret.png",
+            "name": "フェレット"
+        },
+        {
+            "id": "69",
+            "sound": "animals/sounds/goat.mp3",
+            "sound_name": "ヤギ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/goat.png",
+            "name": "ヤギ"
+        },
+        {
+            "id": "70",
+            "sound": "animals/sounds/hen.mp3",
+            "sound_name": "鶏",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hen.png",
+            "name": "鶏"
+        },
+        {
+            "id": "71",
+            "sound": "animals/sounds/kangaroo.mp3",
+            "sound_name": "カンガルー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kangaroo.png",
+            "name": "カンガルー"
+        },
+        {
+            "id": "72",
+            "sound": "animals/sounds/lynx.mp3",
+            "sound_name": "リンクス",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lynx.png",
+            "name": "リンクス"
+        },
+        {
+            "id": "73",
+            "sound": "animals/sounds/nightingale.mp3",
+            "sound_name": "ナイチンゲール",
+            "image_puzzle": "",
+            "image": "assets/animals/images/nightingale.png",
+            "name": "ナイチンゲール"
+        },
+        {
+            "id": "74",
+            "sound": "animals/sounds/polarbear.mp3",
+            "sound_name": "ポーラーベア",
+            "image_puzzle": "",
+            "image": "assets/animals/images/polarbear.png",
+            "name": "ポーラーベア"
+        },
+        {
+            "id": "75",
+            "sound": "animals/sounds/rhea.mp3",
+            "sound_name": "レア",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhea.png",
+            "name": "レア"
+        },
+        {
+            "id": "76",
+            "sound": "animals/sounds/sparrow.mp3",
+            "sound_name": "スズメ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sparrow.png",
+            "name": "スズメ"
+        },
+        {
+            "id": "77",
+            "sound": "animals/sounds/wasp.mp3",
+            "sound_name": "ハチ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wasp.png",
+            "name": "ハチ"
+        },
+        {
+            "id": "78",
+            "sound": "animals/sounds/armadillo.mp3",
+            "sound_name": "アルマジロ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/armadillo.png",
+            "name": "アルマジロ"
+        },
+        {
+            "id": "79",
+            "sound": "animals/sounds/boar.mp3",
+            "sound_name": "イノシシ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/boar.png",
+            "name": "イノシシ"
+        },
+        {
+            "id": "80",
+            "sound": "animals/sounds/chaffinch.mp3",
+            "sound_name": "ズアオアトリ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chaffinch.png",
+            "name": "ズアオアトリ"
+        },
+        {
+            "id": "81",
+            "sound": "animals/sounds/dog.mp3",
+            "sound_name": "犬",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dog.png",
+            "name": "犬"
+        },
+        {
+            "id": "82",
+            "sound": "animals/sounds/flamingo.mp3",
+            "sound_name": "フラミンゴ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/flamingo.png",
+            "name": "フラミンゴ"
+        },
+        {
+            "id": "83",
+            "sound": "animals/sounds/gorilla.mp3",
+            "sound_name": "ゴリラ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gorilla.png",
+            "name": "ゴリラ"
+        },
+        {
+            "id": "84",
+            "sound": "animals/sounds/hippopotamus.mp3",
+            "sound_name": "カバ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hippopotamus.png",
+            "name": "カバ"
+        },
+        {
+            "id": "85",
+            "sound": "animals/sounds/macaque.mp3",
+            "sound_name": "マカク",
+            "image_puzzle": "",
+            "image": "assets/animals/images/macaque.png",
+            "name": "マカク"
+        },
+        {
+            "id": "86",
+            "sound": "animals/sounds/orangutan.mp3",
+            "sound_name": "オランウータン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orangutan.png",
+            "name": "オランウータン"
+        },
+        {
+            "id": "87",
+            "sound": "animals/sounds/porcupine.mp3",
+            "sound_name": "ヤマアラシ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/porcupine.png",
+            "name": "ヤマアラシ"
+        },
+        {
+            "id": "88",
+            "sound": "animals/sounds/rhinoceros.mp3",
+            "sound_name": "サイ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhinoceros.png",
+            "name": "サイ"
+        },
+        {
+            "id": "89",
+            "sound": "animals/sounds/whale.mp3",
+            "sound_name": "鯨",
+            "image_puzzle": "",
+            "image": "assets/animals/images/whale.png",
+            "name": "鯨"
+        },
+        {
+            "id": "90",
+            "sound": "animals/sounds/chameleon.mp3",
+            "sound_name": "カメレオン",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chameleon.png",
+            "name": "カメレオン"
+        },
+        {
+            "id": "91",
+            "sound": "animals/sounds/dolphin.mp3",
+            "sound_name": "イルカ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dolphin.png",
+            "name": "イルカ"
+        },
+        {
+            "id": "92",
+            "sound": "animals/sounds/fly.mp3",
+            "sound_name": "飛ぶ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fly.png",
+            "name": "飛ぶ"
+        },
+        {
+            "id": "93",
+            "sound": "animals/sounds/grasshopper.mp3",
+            "sound_name": "バッタ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/grasshopper.png",
+            "name": "バッタ"
+        },
+        {
+            "id": "94",
+            "sound": "animals/sounds/hoopoe.mp3",
+            "sound_name": "ヤツガシラ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hoopoe.png",
+            "name": "ヤツガシラ"
+        },
+        {
+            "id": "95",
+            "sound": "animals/sounds/kingfisher.mp3",
+            "sound_name": "カワセミ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kingfisher.png",
+            "name": "カワセミ"
+        },
+        {
+            "id": "96",
+            "sound": "animals/sounds/marmot.mp3",
+            "sound_name": "マーモット",
+            "image_puzzle": "",
+            "image": "assets/animals/images/marmot.png",
+            "name": "マーモット"
+        },
+        {
+            "id": "97",
+            "sound": "animals/sounds/orca.mp3",
+            "sound_name": "シャチ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orca.png",
+            "name": "シャチ"
+        },
+        {
+            "id": "98",
+            "sound": "animals/sounds/squirrel.mp3",
+            "sound_name": "リス",
+            "image_puzzle": "",
+            "image": "assets/animals/images/squirrel.png",
+            "name": "リス"
+        },
+        {
+            "id": "99",
+            "sound": "animals/sounds/wolf.mp3",
+            "sound_name": "狼",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wolf.png",
+            "name": "狼"
+        },
+        {
+            "id": "100",
+            "sound": "animals/sounds/bear.mp3",
+            "sound_name": "くま",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bear.png",
+            "name": "くま"
+        },
+        {
+            "id": "101",
+            "sound": "animals/sounds/buffalo.mp3",
+            "sound_name": "バッファロー",
+            "image_puzzle": "",
+            "image": "assets/animals/images/buffalo.png",
+            "name": "バッファロー"
+        },
+        {
+            "id": "102",
+            "sound": "animals/sounds/cheetah.mp3",
+            "sound_name": "チーター",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cheetah.png",
+            "name": "チーター"
+        },
+        {
+            "id": "103",
+            "sound": "animals/sounds/donkey.mp3",
+            "sound_name": "ロバ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/donkey.png",
+            "name": "ロバ"
+        },
+        {
+            "id": "104",
+            "sound": "animals/sounds/fox.mp3",
+            "sound_name": "狐",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fox.png",
+            "name": "狐"
+        },
+        {
+            "id": "105",
+            "sound": "animals/sounds/greywagtail.mp3",
+            "sound_name": "キセキレイ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/greywagtail.png",
+            "name": "キセキレイ"
+        },
+
+        {
+            "id": "107",
+            "sound": "animals/sounds/koala.mp3",
+            "sound_name": "コアラ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/koala.png",
+            "name": "コアラ"
+        },
+        {
+            "id": "108",
+            "sound": "animals/sounds/meerkat.mp3",
+            "sound_name": "ミーアキャット",
+            "image_puzzle": "",
+            "image": "assets/animals/images/meerkat.png",
+            "name": "ミーアキャット"
+        },
+        {
+            "id": "109",
+            "sound": "animals/sounds/ostrich.mp3",
+            "sound_name": "ダチョウ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ostrich.png",
+            "name": "ダチョウ"
+        },
+        {
+            "id": "110",
+            "sound": "animals/sounds/puma.mp3",
+            "sound_name": "プーマ",
+            "image_puzzle": "",
+            "image": "assets/animals/images/puma.png",
+            "name": "プーマ"
+        },
+        {
+            "id": "111",
+            "sound": "animals/sounds/rooster.mp3",
+            "sound_name": "おんどり",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rooster.png",
+            "name": "おんどり"
+        },
+        {
+            "id": "112",
+            "sound": "animals/sounds/swan.mp3",
+            "sound_name": "白鳥",
+            "image_puzzle": "",
+            "image": "assets/animals/images/swan.png",
+            "name": "白鳥"
+        },
+        {
+            "id": "113",
+            "sound": "animals/sounds/yak.mp3",
+            "sound_name": "ヤク",
+            "image_puzzle": "",
+            "image": "assets/animals/images/yak.png",
+            "name": "ヤク"
+        }
+    ]
+}

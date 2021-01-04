@@ -22,6 +22,7 @@ class PuzzlePage extends StatefulWidget {
   final AudioCache mainAudioCache;
   Function stopPlayer;
   Function startPlayer;
+  Function incriment;
 
   PuzzlePage(
       {Key key,
@@ -30,7 +31,9 @@ class PuzzlePage extends StatefulWidget {
       this.mainAudioCache,
       this.mainPlayer,
       this.startPlayer,
-      this.stopPlayer})
+      this.stopPlayer,
+      this.incriment
+      })
       : super(key: key);
 
   @override
@@ -41,7 +44,7 @@ var key = Explode.getKey();
 
 class _PuzzlePageState extends State<PuzzlePage> {
   List<Widget> ballonAnimations = [];
-
+  int gamesPlayed = 0;
   Image _image;
   AudioCache audioCache = AudioCache();
   AudioPlayer player = AudioPlayer(mode: PlayerMode.LOW_LATENCY);
@@ -54,6 +57,21 @@ class _PuzzlePageState extends State<PuzzlePage> {
         "assets/puzzle/i" + _random.nextInt(27).toString() + ".jpg");
 
     splitImage(_image);
+
+    setState(() {
+      gamesPlayed++;
+      if(gamesPlayed % 5 == 0){
+        print("------------------00------");
+        print(gamesPlayed);
+        print("-------------------00-----");
+        widget.incriment(true);
+    }
+    });
+   
+
+
+    
+
   }
 
  getballons() {
@@ -211,7 +229,7 @@ class _PuzzlePageState extends State<PuzzlePage> {
 
   @override
   void dispose() {
-    player.dispose();
+    // player.dispose();
     super.dispose();
   }
 

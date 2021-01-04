@@ -1,0 +1,917 @@
+{
+    "animals": [{
+            "id": "106",
+            "sound": "animals/sounds/horse.mp3",
+            "sound_name": "лошадь",
+            "image_puzzle": "",
+            "image": "assets/animals/images/horse.png",
+            "name": "лошадь"
+        }, {
+            "id": "16",
+            "sound": "animals/sounds/cow.mp3",
+            "sound_name": "корова",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cow.png",
+            "name": "корова"
+        },
+        {
+            "id": "46",
+            "sound": "animals/sounds/lion.mp3",
+            "sound_name": "лев",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lion.png",
+            "name": "лев"
+        },
+        {
+            "id": "0",
+            "sound": "animals/sounds/beaver.mp3",
+            "sound_name": "бобр",
+            "image_puzzle": "",
+            "image": "assets/animals/images/beaver.png",
+            "name": "бобр"
+        },
+        {
+            "id": "1",
+            "sound": "animals/sounds/bull.mp3",
+            "sound_name": "бык",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bull.png",
+            "name": "бык"
+        },
+        {
+            "id": "2",
+            "sound": "animals/sounds/chimpanzee.mp3",
+            "sound_name": "шимпанзе",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chimpanzee.png",
+            "name": "шимпанзе"
+        },
+        {
+            "id": "3",
+            "sound": "animals/sounds/dove.mp3",
+            "sound_name": "голубь",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dove.png",
+            "name": "голубь"
+        },
+        {
+            "id": "4",
+            "sound": "animals/sounds/frog.mp3",
+            "sound_name": "лягушка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/frog.png",
+            "name": "лягушка"
+        },
+        {
+            "id": "5",
+            "sound": "animals/sounds/guineafowl.mp3",
+            "sound_name": "Гвинейская птица, цесарка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineafowl.png",
+            "name": "Гвинейская птица, цесарка"
+        },
+        {
+            "id": "6",
+            "sound": "animals/sounds/hyena.mp3",
+            "sound_name": "гиена",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hyena.png",
+            "name": "гиена"
+        },
+        {
+            "id": "7",
+            "sound": "animals/sounds/lama.mp3",
+            "sound_name": "лама",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lama.png",
+            "name": "лама"
+        },
+        {
+            "id": "8",
+            "sound": "animals/sounds/mongoose.mp3",
+            "sound_name": "мангуста",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mongoose.png",
+            "name": "мангуста"
+        },
+        {
+            "id": "9",
+            "sound": "animals/sounds/otter.mp3",
+            "sound_name": "выдра",
+            "image_puzzle": "",
+            "image": "assets/animals/images/otter.png",
+            "name": "выдра"
+        },
+        {
+            "id": "10",
+            "sound": "animals/sounds/quail.mp3",
+            "sound_name": "перепел",
+            "image_puzzle": "",
+            "image": "assets/animals/images/quail.png",
+            "name": "перепел"
+        },
+        {
+            "id": "11",
+            "sound": "animals/sounds/seagull.mp3",
+            "sound_name": "чайка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/seagull.png",
+            "name": "чайка"
+        },
+        {
+            "id": "12",
+            "sound": "animals/sounds/tiger.mp3",
+            "sound_name": "тигр",
+            "image_puzzle": "",
+            "image": "assets/animals/images/tiger.png",
+            "name": "тигр"
+        },
+        {
+            "id": "13",
+            "sound": "animals/sounds/zebra.mp3",
+            "sound_name": "зебра",
+            "image_puzzle": "",
+            "image": "assets/animals/images/zebra.png",
+            "name": "зебра"
+        },
+        {
+            "id": "14",
+            "sound": "animals/sounds/bees.mp3",
+            "sound_name": "пчелы",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bees.png",
+            "name": "пчелы"
+        },
+        {
+            "id": "15",
+            "sound": "animals/sounds/camel.mp3",
+            "sound_name": "верблюд",
+            "image_puzzle": "",
+            "image": "assets/animals/images/camel.png",
+            "name": "верблюд"
+        },
+
+        {
+            "id": "17",
+            "sound": "animals/sounds/duck.mp3",
+            "sound_name": "утка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/duck.png",
+            "name": "утка"
+        },
+        {
+            "id": "18",
+            "sound": "animals/sounds/geese.mp3",
+            "sound_name": "гуси",
+            "image_puzzle": "",
+            "image": "assets/animals/images/geese.png",
+            "name": "гуси"
+        },
+        {
+            "id": "19",
+            "sound": "animals/sounds/guineapig.mp3",
+            "sound_name": "морская свинка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/guineapig.png",
+            "name": "морская свинка"
+        },
+        {
+            "id": "20",
+            "sound": "animals/sounds/lemur.mp3",
+            "sound_name": "лемур",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lemur.png",
+            "name": "лемур"
+        },
+        {
+            "id": "21",
+            "sound": "animals/sounds/monkey.mp3",
+            "sound_name": "обезьяна",
+            "image_puzzle": "",
+            "image": "assets/animals/images/monkey.png",
+            "name": "обезьяна"
+        },
+        {
+            "id": "22",
+            "sound": "animals/sounds/parrot.mp3",
+            "sound_name": "попугай",
+            "image_puzzle": "",
+            "image": "assets/animals/images/parrot.png",
+            "name": "попугай"
+        },
+        {
+            "id": "23",
+            "sound": "animals/sounds/rabbit.mp3",
+            "sound_name": "кролик",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rabbit.png",
+            "name": "кролик"
+        },
+        {
+            "id": "24",
+            "sound": "animals/sounds/sealion.mp3",
+            "sound_name": "морской лев",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sealion.png",
+            "name": "морской лев"
+        },
+        {
+            "id": "25",
+            "sound": "animals/sounds/turkey.mp3",
+            "sound_name": "индюк",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turkey.png",
+            "name": "индюк"
+        },
+        {
+            "id": "26",
+            "sound": "animals/sounds/bison.mp3",
+            "sound_name": "зубр",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bison.png",
+            "name": "зубр"
+        },
+        {
+            "id": "27",
+            "sound": "animals/sounds/canary.mp3",
+            "sound_name": "канарейка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/canary.png",
+            "name": "канарейка"
+        },
+        {
+            "id": "28",
+            "sound": "animals/sounds/coyote.mp3",
+            "sound_name": "койот",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coyote.png",
+            "name": "койот"
+        },
+        {
+            "id": "29",
+            "sound": "animals/sounds/eagle.mp3",
+            "sound_name": "орел",
+            "image_puzzle": "",
+            "image": "assets/animals/images/eagle.png",
+            "name": "орел"
+        },
+        {
+            "id": "30",
+            "sound": "animals/sounds/giantpanda.mp3",
+            "sound_name": "гигантская панда",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giantpanda.png",
+            "name": "гигантская панда"
+        },
+        {
+            "id": "31",
+            "sound": "animals/sounds/hamster.mp3",
+            "sound_name": "хомяк",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hamster.png",
+            "name": "хомяк"
+        },
+        {
+            "id": "32",
+            "sound": "animals/sounds/jackal.mp3",
+            "sound_name": "шакал",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jackal.png",
+            "name": "шакал"
+        },
+        {
+            "id": "33",
+            "sound": "animals/sounds/leopard.mp3",
+            "sound_name": "леопард",
+            "image_puzzle": "",
+            "image": "assets/animals/images/leopard.png",
+            "name": "леопард"
+        },
+        {
+            "id": "34",
+            "sound": "animals/sounds/moose.mp3",
+            "sound_name": "лось",
+            "image_puzzle": "",
+            "image": "assets/animals/images/moose.png",
+            "name": "лось"
+        },
+        {
+            "id": "35",
+            "sound": "animals/sounds/peacock.mp3",
+            "sound_name": "павлин",
+            "image_puzzle": "",
+            "image": "assets/animals/images/peacock.png",
+            "name": "павлин"
+        },
+        {
+            "id": "36",
+            "sound": "animals/sounds/raccoon.mp3",
+            "sound_name": "енот",
+            "image_puzzle": "",
+            "image": "assets/animals/images/raccoon.png",
+            "name": "енот"
+        },
+        {
+            "id": "37",
+            "sound": "animals/sounds/sheep.mp3",
+            "sound_name": "овец",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sheep.png",
+            "name": "овец"
+        },
+        {
+            "id": "38",
+            "sound": "animals/sounds/turtle.mp3",
+            "sound_name": "черепаха",
+            "image_puzzle": "",
+            "image": "assets/animals/images/turtle.png",
+            "name": "черепаха"
+        },
+        {
+            "id": "39",
+            "sound": "animals/sounds/blackbird.mp3",
+            "sound_name": "черный дрозд",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackbird.png",
+            "name": "черный дрозд"
+        },
+        {
+            "id": "40",
+            "sound": "animals/sounds/capybara.mp3",
+            "sound_name": "Капибара",
+            "image_puzzle": "",
+            "image": "assets/animals/images/capybara.png",
+            "name": "Капибара"
+        },
+        {
+            "id": "41",
+            "sound": "animals/sounds/coypu.mp3",
+            "sound_name": "нутрийский",
+            "image_puzzle": "",
+            "image": "assets/animals/images/coypu.png",
+            "name": "нутрийский"
+        },
+        {
+            "id": "42",
+            "sound": "animals/sounds/elephant.mp3",
+            "sound_name": "слон",
+            "image_puzzle": "",
+            "image": "assets/animals/images/elephant.png",
+            "name": "слон"
+        },
+        {
+            "id": "43",
+            "sound": "animals/sounds/gibbon.mp3",
+            "sound_name": "гиббон",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gibbon.png",
+            "name": "гиббон"
+        },
+        {
+            "id": "44",
+            "sound": "animals/sounds/hawk.mp3",
+            "sound_name": "ястреб",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hawk.png",
+            "name": "ястреб"
+        },
+        {
+            "id": "45",
+            "sound": "animals/sounds/jaguar.mp3",
+            "sound_name": "ягуар",
+            "image_puzzle": "",
+            "image": "assets/animals/images/jaguar.png",
+            "name": "ягуар"
+        },
+
+        {
+            "id": "47",
+            "sound": "animals/sounds/mosquito.mp3",
+            "sound_name": "комар",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mosquito.png",
+            "name": "комар"
+        },
+        {
+            "id": "48",
+            "sound": "animals/sounds/penguin.mp3",
+            "sound_name": "пингвин",
+            "image_puzzle": "",
+            "image": "assets/animals/images/penguin.png",
+            "name": "пингвин"
+        },
+        {
+            "id": "49",
+            "sound": "animals/sounds/redpanda.mp3",
+            "sound_name": "Красная панда",
+            "image_puzzle": "",
+            "image": "assets/animals/images/redpanda.png",
+            "name": "Красная панда"
+        },
+        {
+            "id": "50",
+            "sound": "animals/sounds/sloth.mp3",
+            "sound_name": "лень",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sloth.png",
+            "name": "лень"
+        },
+        {
+            "id": "51",
+            "sound": "animals/sounds/anteater.mp3",
+            "sound_name": "муравьед",
+            "image_puzzle": "",
+            "image": "assets/animals/images/anteater.png",
+            "name": "муравьед"
+        },
+        {
+            "id": "52",
+            "sound": "animals/sounds/blackjaguar.mp3",
+            "sound_name": "черный ягуар",
+            "image_puzzle": "",
+            "image": "assets/animals/images/blackjaguar.png",
+            "name": "черный ягуар"
+        },
+        {
+            "id": "53",
+            "sound": "animals/sounds/cardinal.mp3",
+            "sound_name": "кардинал",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cardinal.png",
+            "name": "кардинал"
+        },
+        {
+            "id": "54",
+            "sound": "animals/sounds/crocodile.mp3",
+            "sound_name": "крокодил",
+            "image_puzzle": "",
+            "image": "assets/animals/images/crocodile.png",
+            "name": "крокодил"
+        },
+        {
+            "id": "55",
+            "sound": "animals/sounds/emu.mp3",
+            "sound_name": "эму",
+            "image_puzzle": "",
+            "image": "assets/animals/images/emu.png",
+            "name": "эму"
+        },
+        {
+            "id": "56",
+            "sound": "animals/sounds/giraffe.mp3",
+            "sound_name": "жирафа",
+            "image_puzzle": "",
+            "image": "assets/animals/images/giraffe.png",
+            "name": "жирафа"
+        },
+        {
+            "id": "57",
+            "sound": "animals/sounds/hedgehog.mp3",
+            "sound_name": "еж",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hedgehog.png",
+            "name": "еж"
+        },
+        {
+            "id": "58",
+            "sound": "animals/sounds/loon.mp3",
+            "sound_name": "гагара",
+            "image_puzzle": "",
+            "image": "assets/animals/images/loon.png",
+            "name": "гагара"
+        },
+        {
+            "id": "59",
+            "sound": "animals/sounds/mouse.mp3",
+            "sound_name": "мышь",
+            "image_puzzle": "",
+            "image": "assets/animals/images/mouse.png",
+            "name": "мышь"
+        },
+        {
+            "id": "60",
+            "sound": "animals/sounds/pig.mp3",
+            "sound_name": "свинья",
+            "image_puzzle": "",
+            "image": "assets/animals/images/pig.png",
+            "name": "свинья"
+        },
+        {
+            "id": "61",
+            "sound": "animals/sounds/reindeer.mp3",
+            "sound_name": "олень",
+            "image_puzzle": "",
+            "image": "assets/animals/images/reindeer.png",
+            "name": "олень"
+        },
+        {
+            "id": "62",
+            "sound": "animals/sounds/snake.mp3",
+            "sound_name": "змея",
+            "image_puzzle": "",
+            "image": "assets/animals/images/snake.png",
+            "name": "змея"
+        },
+        {
+            "id": "63",
+            "sound": "animals/sounds/walrus.mp3",
+            "sound_name": "морж",
+            "image_puzzle": "",
+            "image": "assets/animals/images/walrus.png",
+            "name": "морж"
+        },
+        {
+            "id": "64",
+            "sound": "animals/sounds/antelope.mp3",
+            "sound_name": "антилопа",
+            "image_puzzle": "",
+            "image": "assets/animals/images/antelope.png",
+            "name": "антилопа"
+        },
+        {
+            "id": "65",
+            "sound": "animals/sounds/bluejay.mp3",
+            "sound_name": "голубая сойка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bluejay.png",
+            "name": "голубая сойка"
+        },
+        {
+            "id": "66",
+            "sound": "animals/sounds/cat.mp3",
+            "sound_name": "Кот",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cat.png",
+            "name": "Кот"
+        },
+        {
+            "id": "67",
+            "sound": "animals/sounds/deer.mp3",
+            "sound_name": "олень",
+            "image_puzzle": "",
+            "image": "assets/animals/images/deer.png",
+            "name": "олень"
+        },
+        {
+            "id": "68",
+            "sound": "animals/sounds/ferret.mp3",
+            "sound_name": "хорек",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ferret.png",
+            "name": "хорек"
+        },
+        {
+            "id": "69",
+            "sound": "animals/sounds/goat.mp3",
+            "sound_name": "козел",
+            "image_puzzle": "",
+            "image": "assets/animals/images/goat.png",
+            "name": "козел"
+        },
+        {
+            "id": "70",
+            "sound": "animals/sounds/hen.mp3",
+            "sound_name": "курица",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hen.png",
+            "name": "курица"
+        },
+        {
+            "id": "71",
+            "sound": "animals/sounds/kangaroo.mp3",
+            "sound_name": "кенгуру",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kangaroo.png",
+            "name": "кенгуру"
+        },
+        {
+            "id": "72",
+            "sound": "animals/sounds/lynx.mp3",
+            "sound_name": "рысь",
+            "image_puzzle": "",
+            "image": "assets/animals/images/lynx.png",
+            "name": "рысь"
+        },
+        {
+            "id": "73",
+            "sound": "animals/sounds/nightingale.mp3",
+            "sound_name": "соловей",
+            "image_puzzle": "",
+            "image": "assets/animals/images/nightingale.png",
+            "name": "соловей"
+        },
+        {
+            "id": "74",
+            "sound": "animals/sounds/polarbear.mp3",
+            "sound_name": "Полярный медведь",
+            "image_puzzle": "",
+            "image": "assets/animals/images/polarbear.png",
+            "name": "Полярный медведь"
+        },
+        {
+            "id": "75",
+            "sound": "animals/sounds/rhea.mp3",
+            "sound_name": "рея",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhea.png",
+            "name": "рея"
+        },
+        {
+            "id": "76",
+            "sound": "animals/sounds/sparrow.mp3",
+            "sound_name": "воробей",
+            "image_puzzle": "",
+            "image": "assets/animals/images/sparrow.png",
+            "name": "воробей"
+        },
+        {
+            "id": "77",
+            "sound": "animals/sounds/wasp.mp3",
+            "sound_name": "оса",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wasp.png",
+            "name": "оса"
+        },
+        {
+            "id": "78",
+            "sound": "animals/sounds/armadillo.mp3",
+            "sound_name": "броненосец",
+            "image_puzzle": "",
+            "image": "assets/animals/images/armadillo.png",
+            "name": "броненосец"
+        },
+        {
+            "id": "79",
+            "sound": "animals/sounds/boar.mp3",
+            "sound_name": "кабан",
+            "image_puzzle": "",
+            "image": "assets/animals/images/boar.png",
+            "name": "кабан"
+        },
+        {
+            "id": "80",
+            "sound": "animals/sounds/chaffinch.mp3",
+            "sound_name": "зяблик",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chaffinch.png",
+            "name": "зяблик"
+        },
+        {
+            "id": "81",
+            "sound": "animals/sounds/dog.mp3",
+            "sound_name": "собака",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dog.png",
+            "name": "собака"
+        },
+        {
+            "id": "82",
+            "sound": "animals/sounds/flamingo.mp3",
+            "sound_name": "фламинго",
+            "image_puzzle": "",
+            "image": "assets/animals/images/flamingo.png",
+            "name": "фламинго"
+        },
+        {
+            "id": "83",
+            "sound": "animals/sounds/gorilla.mp3",
+            "sound_name": "горилла",
+            "image_puzzle": "",
+            "image": "assets/animals/images/gorilla.png",
+            "name": "горилла"
+        },
+        {
+            "id": "84",
+            "sound": "animals/sounds/hippopotamus.mp3",
+            "sound_name": "бегемот",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hippopotamus.png",
+            "name": "бегемот"
+        },
+        {
+            "id": "85",
+            "sound": "animals/sounds/macaque.mp3",
+            "sound_name": "макака",
+            "image_puzzle": "",
+            "image": "assets/animals/images/macaque.png",
+            "name": "макака"
+        },
+        {
+            "id": "86",
+            "sound": "animals/sounds/orangutan.mp3",
+            "sound_name": "орангутанг",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orangutan.png",
+            "name": "орангутанг"
+        },
+        {
+            "id": "87",
+            "sound": "animals/sounds/porcupine.mp3",
+            "sound_name": "дикобраз",
+            "image_puzzle": "",
+            "image": "assets/animals/images/porcupine.png",
+            "name": "дикобраз"
+        },
+        {
+            "id": "88",
+            "sound": "animals/sounds/rhinoceros.mp3",
+            "sound_name": "носорог",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rhinoceros.png",
+            "name": "носорог"
+        },
+        {
+            "id": "89",
+            "sound": "animals/sounds/whale.mp3",
+            "sound_name": "кит",
+            "image_puzzle": "",
+            "image": "assets/animals/images/whale.png",
+            "name": "кит"
+        },
+        {
+            "id": "90",
+            "sound": "animals/sounds/chameleon.mp3",
+            "sound_name": "хамелеон",
+            "image_puzzle": "",
+            "image": "assets/animals/images/chameleon.png",
+            "name": "хамелеон"
+        },
+        {
+            "id": "91",
+            "sound": "animals/sounds/dolphin.mp3",
+            "sound_name": "дельфин",
+            "image_puzzle": "",
+            "image": "assets/animals/images/dolphin.png",
+            "name": "дельфин"
+        },
+        {
+            "id": "92",
+            "sound": "animals/sounds/fly.mp3",
+            "sound_name": "летать",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fly.png",
+            "name": "летать"
+        },
+        {
+            "id": "93",
+            "sound": "animals/sounds/grasshopper.mp3",
+            "sound_name": "кузнечик",
+            "image_puzzle": "",
+            "image": "assets/animals/images/grasshopper.png",
+            "name": "кузнечик"
+        },
+        {
+            "id": "94",
+            "sound": "animals/sounds/hoopoe.mp3",
+            "sound_name": "удод",
+            "image_puzzle": "",
+            "image": "assets/animals/images/hoopoe.png",
+            "name": "удод"
+        },
+        {
+            "id": "95",
+            "sound": "animals/sounds/kingfisher.mp3",
+            "sound_name": "зимородок",
+            "image_puzzle": "",
+            "image": "assets/animals/images/kingfisher.png",
+            "name": "зимородок"
+        },
+        {
+            "id": "96",
+            "sound": "animals/sounds/marmot.mp3",
+            "sound_name": "сурок",
+            "image_puzzle": "",
+            "image": "assets/animals/images/marmot.png",
+            "name": "сурок"
+        },
+        {
+            "id": "97",
+            "sound": "animals/sounds/orca.mp3",
+            "sound_name": "Orca",
+            "image_puzzle": "",
+            "image": "assets/animals/images/orca.png",
+            "name": "Orca"
+        },
+        {
+            "id": "98",
+            "sound": "animals/sounds/squirrel.mp3",
+            "sound_name": "белка",
+            "image_puzzle": "",
+            "image": "assets/animals/images/squirrel.png",
+            "name": "белка"
+        },
+        {
+            "id": "99",
+            "sound": "animals/sounds/wolf.mp3",
+            "sound_name": "волк",
+            "image_puzzle": "",
+            "image": "assets/animals/images/wolf.png",
+            "name": "волк"
+        },
+        {
+            "id": "100",
+            "sound": "animals/sounds/bear.mp3",
+            "sound_name": "нести",
+            "image_puzzle": "",
+            "image": "assets/animals/images/bear.png",
+            "name": "нести"
+        },
+        {
+            "id": "101",
+            "sound": "animals/sounds/buffalo.mp3",
+            "sound_name": "буйвол",
+            "image_puzzle": "",
+            "image": "assets/animals/images/buffalo.png",
+            "name": "буйвол"
+        },
+        {
+            "id": "102",
+            "sound": "animals/sounds/cheetah.mp3",
+            "sound_name": "гепард",
+            "image_puzzle": "",
+            "image": "assets/animals/images/cheetah.png",
+            "name": "гепард"
+        },
+        {
+            "id": "103",
+            "sound": "animals/sounds/donkey.mp3",
+            "sound_name": "осел",
+            "image_puzzle": "",
+            "image": "assets/animals/images/donkey.png",
+            "name": "осел"
+        },
+        {
+            "id": "104",
+            "sound": "animals/sounds/fox.mp3",
+            "sound_name": "лиса",
+            "image_puzzle": "",
+            "image": "assets/animals/images/fox.png",
+            "name": "лиса"
+        },
+        {
+            "id": "105",
+            "sound": "animals/sounds/greywagtail.mp3",
+            "sound_name": "серый хвост",
+            "image_puzzle": "",
+            "image": "assets/animals/images/greywagtail.png",
+            "name": "серый хвост"
+        },
+
+        {
+            "id": "107",
+            "sound": "animals/sounds/koala.mp3",
+            "sound_name": "коала",
+            "image_puzzle": "",
+            "image": "assets/animals/images/koala.png",
+            "name": "коала"
+        },
+        {
+            "id": "108",
+            "sound": "animals/sounds/meerkat.mp3",
+            "sound_name": "сурикат",
+            "image_puzzle": "",
+            "image": "assets/animals/images/meerkat.png",
+            "name": "сурикат"
+        },
+        {
+            "id": "109",
+            "sound": "animals/sounds/ostrich.mp3",
+            "sound_name": "страус",
+            "image_puzzle": "",
+            "image": "assets/animals/images/ostrich.png",
+            "name": "страус"
+        },
+        {
+            "id": "110",
+            "sound": "animals/sounds/puma.mp3",
+            "sound_name": "пума",
+            "image_puzzle": "",
+            "image": "assets/animals/images/puma.png",
+            "name": "пума"
+        },
+        {
+            "id": "111",
+            "sound": "animals/sounds/rooster.mp3",
+            "sound_name": "петух",
+            "image_puzzle": "",
+            "image": "assets/animals/images/rooster.png",
+            "name": "петух"
+        },
+        {
+            "id": "112",
+            "sound": "animals/sounds/swan.mp3",
+            "sound_name": "лебедь",
+            "image_puzzle": "",
+            "image": "assets/animals/images/swan.png",
+            "name": "лебедь"
+        },
+        {
+            "id": "113",
+            "sound": "animals/sounds/yak.mp3",
+            "sound_name": "як",
+            "image_puzzle": "",
+            "image": "assets/animals/images/yak.png",
+            "name": "як"
+        }
+    ]
+}

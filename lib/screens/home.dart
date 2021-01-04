@@ -36,7 +36,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   String _appStoreId = '7994403312995151606';
   // String _microsoftStoreId = '';
   bool _isAvailable;
-
+  BannerAd _bannerAd;
+  InterstitialAd interstitialAd;
   int backToHomePage = 0;
 
   static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
@@ -52,21 +53,39 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void _playFile() async {
     player =
         await audioCache.loop('audio/background.mp3'); // assign player here
-    // player.setVolume(0.05);
+    player.setVolume(0.50);
   }
 
   void _stopFile() {
     player?.stop(); // stop the file like this
   }
 
-  void _incriment() {
-    backToHomePage++;
-    print("======___+++++++");
-    print(backToHomePage);
-    print("======___+++++++");
-    if (backToHomePage > 5) {
-      _reviewUs();
-      // backToHomePage = 0;
+  void _incriment(bool show) {
+    if (!show) {
+      backToHomePage++;
+        print("=========+++++++=_______");
+        print(backToHomePage);
+      if (backToHomePage == 5) {
+        _reviewUs();
+        // backToHomePage = 0;
+        print("=========+++++++=_______");
+        print(backToHomePage);
+      }
+      if (backToHomePage % 10 == 0) {
+        if (interstitialAd != null) interstitialAd.dispose();
+        interstitialAd = createInterstitialAd()
+          ..load()
+          ..show();
+      }
+    } else {
+      _bannerAd = createBannerAd()
+        ..load()
+        ..show(anchorType: AnchorType.bottom);
+
+      if (interstitialAd != null) interstitialAd.dispose();
+      interstitialAd = createInterstitialAd()
+        ..load()
+        ..show();
     }
   }
 
@@ -89,10 +108,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
-  BannerAd _bannerAd;
-
   BannerAd createBannerAd() {
     return BannerAd(
+      // adUnitId: InterstitialAd.testAdUnitId,
       adUnitId: "ca-app-pub-5934713698863992/5199014923",
       size: AdSize.banner,
       targetingInfo: targetingInfo,
@@ -102,19 +120,35 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
+  InterstitialAd createInterstitialAd() {
+    return InterstitialAd(
+        // adUnitId: InterstitialAd.testAdUnitId,
+      adUnitId: "ca-app-pub-5934713698863992/7337019645",
+
+        //Change Interstitial AdUnitId with Admob ID
+        targetingInfo: targetingInfo,
+        listener: (MobileAdEvent event) {
+          print("IntersttialAd $event");
+        });
+  }
+
   @override
   void initState() {
     FirebaseAdMob.instance
         .initialize(appId: "ca-app-pub-5934713698863992~6512096595");
+        // .initialize(appId: BannerAd.testAdUnitId);
+
     Wakelock.enable();
 
     _bannerAd = createBannerAd()
       ..load()
       ..show();
 
+    // interstitialAd = createInterstitialAd()..load()..show();
+
     BGM.player = player;
     super.initState();
-  _playFile();
+    _playFile();
     WidgetsBinding.instance.addPostFrameCallback((_) {});
   }
 
@@ -129,6 +163,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   @override
   void dispose() {
     _bannerAd?.dispose();
+    interstitialAd?.dispose();
     _playFile();
     super.dispose();
   }
